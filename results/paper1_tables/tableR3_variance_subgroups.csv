@@ -1,0 +1,11 @@
+Basis,Subset,n,Lipid \%,Study \%,Residual \%
+log2 ratio,lipids appearing in >=2 blocks,"2,377",1.3,64.4,34.3
+log difference native base,lipids appearing in >=2 blocks,"14,909",37.6,41.3,21.2
+log2 ratio,blocks with >=2 lipids,"3,490",7.3,49.5,43.1
+log2 ratio,blocks with >=8 lipids,"3,228",0.0,58.1,41.9
+log2 ratio,blocks with >=25 lipids,"3,145",0.0,54.3,45.7
+log2 ratio,blocks with >=50 lipids,"2,919",0.0,61.5,38.4
+log2 ratio,blocks with >=100 lipids,"2,389",0.0,57.6,42.3
+log difference native base,blocks with >=2 lipids,"18,665",40.0,35.7,24.3
+log difference native base,blocks with >=8 lipids,"18,665",40.0,35.7,24.3
+log difference native base,blocks with >=25 lipids,"18,629",39.5,36.5,24.0

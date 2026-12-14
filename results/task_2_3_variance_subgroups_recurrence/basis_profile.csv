@@ -1,0 +1,3 @@
+basis,rows,blocks,lipids,publications,lipids_per_block_median,lipids_per_block_mean,lipids_per_block_max,blocks_ge_50_lipids,frac_rows_in_blocks_ge_50,median_within_block_sd,between_block_sd,within_over_between
+log2_ratio,3490,46,1986,19,5.0,65.52173913043478,635,10,0.8363896848137535,0.5842450969579905,1.5226049014816332,0.3837141837580234
+log_difference_native_base,18665,37,7242,15,96.0,364.35135135135135,2120,30,0.9877846236271096,1.0004571063984193,0.7810009172679596,1.2809935100948988

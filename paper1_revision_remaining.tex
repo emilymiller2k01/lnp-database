@@ -1,0 +1,338 @@
+% ===========================================================================
+% REMAINING WORK against the reviewer's list, keyed to LNP_paper1-9.pdf.
+% Items 1-5 of the major list and the 1-NN work are DONE in v9.
+% Everything below is still outstanding. Paste-ready.
+% ===========================================================================
+
+
+% ###########################################################################
+% A. BROKEN REFERENCES -- visible in the compiled PDF, fix first
+% ###########################################################################
+% "Section ??" appears twice: in 2.2.2 and in 3.9. Both are \ref{sec:p1:future}.
+% Put \label{sec:p1:future} on the Future directions section (Section 5):
+%
+%     \section{Future directions}
+%     \label{sec:p1:future}
+%
+% If your label for it is named something else, change the two \ref{} instead.
+
+
+% ###########################################################################
+% B. CARRY-OVER: fixes agreed earlier that are not in v9
+% ###########################################################################
+
+% --- B1. Section 3 opening: 12,358 vs 13,322 (consistency item 1) ----------
+% REPLACE: "...12,358 lipids and 36 publications. That is 76% of the modellable set,"
+% WITH:
+
+24{,}545 experiments across 55 blocks, 12{,}358 lipids and 36 publications.
+Those 12{,}358 are the luminescence subset of the 13{,}322 resolved entities
+carrying experiments (Section~\ref{sec:p1:res:layer}), not a separate count.
+That is 76\% of the modellable set,
+
+% --- B2 + B3. Section 3.4: below-zero phrasing AND the +0.088 reconciliation
+% REPLACE the paragraph beginning "The relationship is anchored at both ends"
+% down to "...not merely a contrast between the two extreme groups." WITH:
+
+The relationship is anchored at both ends and graded in between. Studies sharing
+no chemistry with training (13 of 34) score a median of $-0.051$ and a mean of
+$-0.086$, with a bootstrap 95\% interval of $[-0.189, +0.015]$ that contains
+zero; ten of the thirteen fall below zero --- no study sits exactly at it ---
+and the remaining three reach $+0.12$ to $+0.25$. Studies sharing all of it
+(10 of 34) score $0.64$ to $0.90$. The two groups are separated at the bottom
+of the range rather than from each other: no study sharing any chemistry
+scores below $+0.088$, but three sharing none score above it. Nor is the
+relationship a contrast between the extremes --- among the eleven studies with
+partial overlap, Spearman is $+0.664$ ($p = 0.026$), so transfer is graded
+within the intermediate range as well.
+
+% --- B4. Figure 3 caption: "at or below zero" -> "below zero" --------------
+% REPLACE "...score at or below zero; their mean of" WITH:
+% "...score below zero; their mean of"
+
+% --- B5. Section 3.3: why the chemistry-grouped row has 32 studies ---------
+% INSERT after "...so the gap is not an artefact of the estimator." and BEFORE
+% "Scrambled-label controls score +0.017..."
+
+The chemistry-grouped row rests on 32 studies where the other two rest on 34.
+Its test partition is a sample of \texttt{chem\_id}, and two publications
+contribute no lipid to that sample, so they have no test rows to score at all.
+They are absent rather than excluded by a threshold, and the two studies are
+small; the denominator differs between rows of Table~\ref{tab:grid} for that
+reason alone.
+
+% --- B6. Table 2 caption: the 111 vs 98 block difference -------------------
+% APPEND to the Table 2 caption:
+
+The 111 blocks in tiers A and B here exceed the 98 used for the connectivity
+analysis, which additionally requires that a direction have been applied to the
+endpoint; the 13-block difference is that filter.
+
+% --- B7. Figure 5 caption: which basis it plots ----------------------------
+% APPEND to the Figure 5 caption:
+
+The single-fold splits are plotted as medians over blocks rather than over
+studies, so the chemistry-grouped bar reads $0.546$ where
+Figure~\ref{fig:leakage} and Table~\ref{tab:grid} read $0.535$; the comparison
+made within this figure is unaffected by that choice.
+
+% --- B8. Section 3.9 typo --------------------------------------------------
+% "and eight of 47 cross all endpoint classes" -> "and eight of 47 across all
+% endpoint classes"
+
+% --- B9. Section 3.9 comma splice ------------------------------------------
+% "giving a standard error of 0.070, A difference of approximately 0.20"
+%   -> "giving a standard error of $0.070$; a difference of approximately $0.20$"
+
+% --- B10. Abstract: controls are not at zero -------------------------------
+% "with scrambled-label controls at zero" -> "with scrambled-label controls at
+% or near zero"   (Section 6 has the same phrase; match it there too, or give
+% the three values: "at or near zero ($+0.017$, $+0.046$ and $-0.004$)")
+
+% --- B11. Discussion 4.1: the +0.088 claim, matching B2 --------------------
+% REPLACE "...has a 95% interval containing zero; every study sharing any
+% chemistry scores at least +0.088, and those sharing all of it score 0.64 to
+% 0.90." WITH:
+
+studies the mean of $-0.086$ has a 95\% interval containing zero. No study
+sharing any chemistry scores below $+0.088$, but the groups are not disjoint:
+three of the zero-overlap studies reach $+0.12$ to $+0.25$, inside the range
+the overlapping ones occupy. What overlap buys is reliability rather than a
+clean separation, and studies sharing all of their chemistry score $0.64$ to
+$0.90$.
+
+% --- B12. Conclusions: the same claim --------------------------------------
+% REPLACE "...indistinguishable from chance, while every study sharing any
+% chemistry scores above it." WITH:
+
+thirteen studies performance is statistically indistinguishable from chance;
+three of them nonetheless reach $+0.12$ to $+0.25$, so the dependence is graded
+rather than a contrast between two separated groups.
+
+
+% ###########################################################################
+% C. NEW: the reviewer's "smaller points"
+% ###########################################################################
+
+% --- C1. Section 2.1.6, the two broken constructions -----------------------
+% REPLACE "Ambiguous labels, twelve library labels map to..." and "Redundant
+% re-encodings, where one measurement is stored under several endpoint names,
+% only the primary is retained." WITH two full sentences:
+
+The first class is ambiguous labels. Twelve library labels map to more than one
+structure within a single source, and both variants of each are withheld rather
+than retaining a majority, because it is the label that is ambiguous: if two
+structures share it, neither can be attributed with confidence. Exclusions are
+scoped to the (source, lipid) pair, since the same structure may be recorded
+unambiguously by a different source. The second class is redundant
+re-encodings, where one measurement is stored under several endpoint names and
+only the primary is retained. Retaining the others would multiply-count the
+measurement and, where the duplicate sits under a different source identifier,
+place identical values on both sides of a study-level split.
+
+% --- C2. Section 2.2.3, restore the splits as a labelled list --------------
+% REPLACE "Random rows assigned at random, ignoring all grouping. The inflated
+% baseline. ... That crossing is the mechanism connecting the scales and is not
+% a leak." WITH:
+
+Three splits are compared, differing from one another in exactly one respect at
+a time.
+
+\begin{description}
+\item[Random.] Rows assigned at random, ignoring all grouping. This is the
+  inflated baseline, generated to match the proportions of the grouped split so
+  that the comparison is not confounded with set size.
+\item[Grouped by chemistry.] \texttt{chem\_id} partitioned so that no structure
+  appears in both training and test. Measures generalisation to an unseen
+  molecule.
+\item[Leave one study out.] One whole publication held out in turn. Measures
+  generalisation to an unseen study. Anchor lipids deliberately cross this
+  boundary; that crossing is the mechanism connecting the scales and is not a
+  leak.
+\end{description}
+
+% --- C3. Section 2.2.7, the surviving colon --------------------------------
+% REPLACE "a third analysis places them on common ground: incremental $R^2$
+% under a random split, with..." WITH:
+
+a third analysis places them on common ground --- incremental $R^2$ under a
+random split, with the magnitude response and block identity available as a
+feature.
+
+% --- C4. Section 3.1, the identity-resolution arithmetic -------------------
+% The reviewer suspects an error here. There is none: 235 and 189 count
+% different populations. VERIFIED against the frozen database:
+%     619,313 records - 619,049 entities = 264 records absorbed
+%     263 groups hold more than one lipid_id (262 pairs and one triple)
+%     235 of those carry experiments under more than one lipid_id
+%     189 is a SEPARATE population: skeleton-key-only candidates referred for
+%         manual decision, of which 24 were merged and 165 kept apart
+% REPLACE "Chemical identity resolution collapses 619,313 lipid records to
+% 619,049 entities. 235 of the collapsed groups carried experiments under more
+% than one identifier, each a molecule that a naive split would have placed on
+% both sides." WITH:
+
+Chemical identity resolution collapses 619{,}313 lipid records to 619{,}049
+entities, absorbing 264 records into 263 groups that share a full InChIKey ---
+262 pairs and one triple. 235 of those groups carry experiments under more than
+one \texttt{lipid\_id}, each a molecule that a naive split would have placed on
+both sides. The 189 candidate groups of Section~\ref{sec:p1:identity} are a
+separate population and are not a subset of these: they share only the
+14-character skeleton key, so they are near-identities referred for individual
+decision rather than automatic collapses, and 24 were merged against 165 kept
+apart as genuine stereoisomers.
+
+% --- C5. Section 4.3, the duplicated clause --------------------------------
+% REPLACE "a size-weighted pooled statistic on the same predictions reads
+% +0.581 --- more than double the median, from identical predictions." WITH:
+
+a size-weighted pooled statistic on the same predictions reads $+0.581$, more
+than double the median.
+
+% --- C6. Section 6, compress by about a third ------------------------------
+% The reviewer wants the last two sentences to land rather than arrive after
+% three paragraphs of recapitulation. Suggested replacement for the WHOLE of
+% Section 6 (cuts roughly a third; keeps every claim, drops the restatement):
+
+Evaluation protocol, not model architecture, accounts for much of the reported
+accuracy of machine learning on aggregated LNP delivery data. Holding data,
+features and model fixed and changing only how the data are divided moves
+within-block Spearman from $0.677$ to $0.261$, consistently across two model
+classes and against scrambled-label controls at or near zero.
+
+The mechanism is chemical overlap. Per-study transfer tracks the fraction of a
+held-out study's lipids already seen in training ($\rho = +0.890$), gradedly
+rather than as a contrast between extremes, and every study that scores below
+zero is one sharing no chemistry with training. A nearest-neighbour lookup over
+the same fingerprints, incapable of generalising, recovers $0.514$ of the
+$0.677$ that gradient boosting reports. Under a random split these models are
+therefore closer to retrieval within a screened library than to inference about
+unseen chemistry --- a useful operation, but not the one implied when a model
+is described as predicting delivery efficiency. Two further findings bound what
+literature-scale modelling can currently deliver: within a study the molecule
+dominates and formulation ratios contribute essentially nothing detectable,
+and between studies the assay contributes variance comparable to the molecule.
+
+No published architecture was evaluated here, since the candidates' training
+data sit inside this benchmark, so the result speaks to evaluation protocol
+rather than to any model or to the learnability of lipid structure. What we
+claim is narrower and, we think, more useful: that the evaluations which
+appeared to demonstrate transferable structure--activity learning were in
+substantial part measuring library overlap, and that until zero-overlap folds
+are reported the distinction cannot be drawn. Those folds are now identifiable.
+Whether any current representation of lipid structure carries information
+across a library boundary remains open, but it has become a question that can
+be answered rather than one that accuracy numbers obscure.
+
+% --- C7. Section 3.4, the dangling "It" ------------------------------------
+% v9 reads "It converts the leakage gap from a description into an
+% explanation..." with no referent (the preceding sentence was cut).
+% REPLACE "It converts" WITH "This is the paper's central result. It converts"
+% or simply "The connectivity result converts".
+
+
+% ###########################################################################
+% D. THE DATABASE PROVENANCE (reviewer's last point)
+% ###########################################################################
+% Your own work; companion paper not yet submitted, so the reference stays
+% unresolved for now. Two things are needed, and they are separate.
+%
+% --- D1. Say in the text where it came from -------------------------------
+% REPLACE "The underlying database is a faithful record. Every row traces to
+% the file and publication it came from, lipids are deduplicated on canonical
+% SMILES, and candidate duplicate formulations are flagged rather than merged
+% [14]." WITH:
+
+The underlying database is our own, assembled for this programme of work and
+described in full in a companion manuscript in preparation
+\cite{Miller2026LNPDatabase}; the present paper adds the comparability layer of
+this section and the evaluation protocol of Section~\ref{sec:p1:protocol}, and
+modifies no row of it. It is a faithful record: every row traces to the file
+and publication it came from, lipids are deduplicated on canonical SMILES, and
+candidate duplicate formulations are flagged rather than merged
+\cite{Fourches2010TrustButVerify}.
+
+% BibTeX entry so the key resolves rather than printing [?]. Replace with the
+% real entry once the companion paper has a preprint DOI or is accepted.
+
+% @unpublished{Miller2026LNPDatabase,
+%   author = {Miller, Emily},
+%   title  = {A provenance-preserving database of lipid nanoparticle delivery
+%             experiments},
+%   note   = {Manuscript in preparation},
+%   year   = {2026}
+% }
+
+% --- D2. Data availability -- the part deferring the citation does NOT fix --
+% Section 2.2.8 says the layer, splits, harness and scripts are released. The
+% database itself is not mentioned, and every number in the paper rests on it,
+% so as written a reader cannot reproduce anything. An editor will raise this
+% even though the reviewer framed it as a citation question.
+%
+% You can settle it without waiting for the companion paper: deposit the frozen
+% database under its recorded hash. Your FREEZE.md already pins
+% SHA-256 26a14769...cb02dd4 and seed 20260928, and the loader refuses to run
+% against anything else, so a deposited copy plus that hash is a complete and
+% checkable reproduction path.
+%
+% SUGGESTED ADDITION to Section 2.2.8 (adjust once you have a DOI):
+
+The frozen database on which every number here was computed is deposited at
+[DOI], under the SHA-256 recorded with the splits; the loader verifies that
+hash on every invocation, so a reproduction either matches the state reported
+here or refuses to run. The comparability layer is additive: the underlying
+database is unmodified, and the layer, the splits, the harness and the analysis
+scripts are released alongside this work, including the nearest-neighbour
+baseline and the neighbour-similarity diagnostic.
+
+
+% ###########################################################################
+% E. NEW FIGURE 6 for Section 3.5
+% ###########################################################################
+% Built as analysis/make_paper1_figures.py :: fig6_lookup
+% Output: figures/paper1/fig6_lookup.pdf (and .png)
+% Every number in it is computed from the frozen results at draw time, so the
+% caption and the figure cannot drift apart.
+%
+% PLACE in Section 3.5, after the paragraph ending "...the representation-level
+% counterpart of the chem_id overlap of Section 3.4." and before "The one split
+% where the models clearly exceed retrieval...".
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/fig6_lookup}
+\caption[What the lookup baseline has to work with]{\textbf{What a lookup has
+to work with, and what it buys.} \emph{Left}, every test row placed by its
+Tanimoto similarity to the nearest training structure, under each split. Under
+the random split 89\% of rows have their exact structure, folded to the same
+Morgan bits, already scored in training. The chemistry-grouped split partitions
+\texttt{chem\_id} and yet still reaches 65\%, with under 1\% of rows having no
+near neighbour at all: the identifier separates those structures but the
+representation does not. Only the study-level split leaves a substantial share
+of rows (24\%) beyond Tanimoto $0.8$. \emph{Right}, per held-out study, the
+within-block Spearman of the full model against the fraction of that fold's
+rows with an exact match ($\rho = +0.83$, $n = 34$); point area is proportional
+to fold size. This is Figure~\ref{fig:mechanism} measured at the level of the
+representation rather than of the resolved identifier, and it gives the same
+answer.}
+\label{fig:lookup}\end{figure}
+
+% AND add a pointer to it in the running text. In the paragraph beginning
+% "The similarity diagnostic says why.", REPLACE
+%   "...and 99.7% have a training structure at Tanimoto >= 0.8."
+% WITH:
+%   "...and 99.7\% have a training structure at Tanimoto $\geq 0.8$
+%    (Figure~\ref{fig:lookup})."
+%
+% and in the paragraph beginning "The one split where the models clearly exceed
+% retrieval", the sentence "But 68.2% of held-out structures carry a
+% fingerprint identical to a training structure" can cite it too:
+%   "...identical to a training structure (Figure~\ref{fig:lookup}), because
+%    the representation cannot separate them."
+%
+% NOTE ON TWO SIMILAR NUMBERS, so a reader is not tripped by them:
+%   65.1% is the share of chemistry-grouped test ROWS with an exact match
+%   68.2% is the share of chemistry-grouped test STRUCTURES with one
+% The figure is row-based throughout (it is about what the model saw); the
+% text's 68.2% is structure-based (it is about the chemistry). Both are in
+% results/nn_similarity_summary_reporter_luminescence.csv. If you would rather
+% not carry both, use the row figure in the text as well and say "of test rows".

@@ -1,0 +1,391 @@
+
+==============================================================================
+A1  JOINT MODEL: cargo AND mixing method as fixed predictors
+==============================================================================
+
+-- Particle size (nm)
+   mixing-method availability and cross-tabulation with cargo:
+cargo              mRNA  RNP
+     mixing                      
+     <unreported>          3   17
+     ethanol_injection    63    0
+     hand_mixing          62    2
+     microfluidic        408   38
+     nanoprecipitation    11    0
+     ugi_reaction         32    0
+   levels after collapsing <10-record methods to 'other': 6 (['<unreported>', 'ethanol_injection', 'hand_mixing', 'microfluidic', 'nanoprecipitation', 'ugi_reaction'])
+  cargo only (published specification):
+  y ~ cargo + (1|source)                         n= 636 src=19 beta=+0.2218 [+0.0400,+0.4036] p=0.0197 ICC=0.776
+                                                 fold=1.667 [1.096,2.533]
+  joint model:
+  y ~ cargo + mixing + (1|source)                n= 636 src=19 beta=+0.2122 [+0.0410,+0.3834] p=0.0181 ICC=0.795
+                                                 fold=1.630 [1.099,2.418]
+   mixing-method coefficients (reference = <unreported>):
+     C(mixing_c)[T.ethanol_injection]             -0.1763 (SE 0.2058, Wald p=0.3917)
+     C(mixing_c)[T.hand_mixing]                   +0.0712 (SE 0.2056, Wald p=0.7293)
+     C(mixing_c)[T.microfluidic]                  -0.1294 (SE 0.2046, Wald p=0.5271)
+     C(mixing_c)[T.nanoprecipitation]             +0.0662 (SE 0.2112, Wald p=0.7540)
+     C(mixing_c)[T.ugi_reaction]                  -0.0166 (SE 0.2070, Wald p=0.9360)
+   change in cargo coefficient on adding mixing: -0.0096 (-4.3% of the cargo-only estimate)
+  reported-mixing records only, cargo only:
+  y ~ cargo + (1|source), mixing reported        n= 616 src=15 beta=+0.1888 [+0.0114,+0.3661] p=0.0387 ICC=0.817
+                                                 fold=1.544 [1.027,2.323]
+  reported-mixing records only, joint:
+  y ~ cargo + mixing + (1|source)                n= 616 src=15 beta=+0.1824 [+0.0192,+0.3456] p=0.0313 ICC=0.831
+                                                 fold=1.522 [1.045,2.216]
+
+-- PDI
+   mixing-method availability and cross-tabulation with cargo:
+cargo              mRNA  RNP
+     mixing                      
+     <unreported>          2   17
+     ethanol_injection    63    0
+     hand_mixing          62    2
+     microfluidic        393   52
+     nanoprecipitation    11    0
+     ugi_reaction         32    0
+   levels after collapsing <10-record methods to 'other': 6 (['<unreported>', 'ethanol_injection', 'hand_mixing', 'microfluidic', 'nanoprecipitation', 'ugi_reaction'])
+  cargo only (published specification):
+  y ~ cargo + (1|source)                         n= 634 src=17 beta=+0.0473 [-0.0435,+0.1380] p=0.2844 ICC=0.406
+  joint model:
+  y ~ cargo + mixing + (1|source)                n= 634 src=17 beta=+0.0439 [-0.0492,+0.1370] p=0.3310 ICC=0.439
+   mixing-method coefficients (reference = <unreported>):
+     C(mixing_c)[T.ethanol_injection]             -0.0310 (SE 0.0822, Wald p=0.7066)
+     C(mixing_c)[T.hand_mixing]                   +0.0157 (SE 0.0819, Wald p=0.8476)
+     C(mixing_c)[T.microfluidic]                  -0.0029 (SE 0.0809, Wald p=0.9711)
+     C(mixing_c)[T.nanoprecipitation]             -0.0255 (SE 0.0882, Wald p=0.7728)
+     C(mixing_c)[T.ugi_reaction]                  -0.0532 (SE 0.0836, Wald p=0.5246)
+   change in cargo coefficient on adding mixing: -0.0034 (-7.2% of the cargo-only estimate)
+  reported-mixing records only, cargo only:
+  y ~ cargo + (1|source), mixing reported        n= 615 src=14 beta=+0.0421 [-0.0632,+0.1474] p=0.4007 ICC=0.540
+  reported-mixing records only, joint:
+  y ~ cargo + mixing + (1|source)                n= 615 src=14 beta=+0.0403 [-0.0633,+0.1440] p=0.4131 ICC=0.524
+
+-- Zeta potential (mV)
+   mixing-method availability and cross-tabulation with cargo:
+cargo              mRNA  RNP
+     mixing                      
+     <unreported>          2   16
+     ethanol_injection     3    0
+     hand_mixing          31    1
+     microfluidic        160   49
+   levels after collapsing <10-record methods to 'other': 4 (['<unreported>', 'hand_mixing', 'microfluidic', 'other'])
+  cargo only (published specification):
+  y ~ cargo + (1|source)                         n= 262 src=12 beta=+0.8268 [-5.1955,+6.8490] p=0.7660 ICC=0.495
+  joint model:
+  y ~ cargo + mixing + (1|source)                n= 262 src=12 beta=+0.2130 [-5.6624,+6.0884] p=0.9372 ICC=0.514
+   mixing-method coefficients (reference = <unreported>):
+     C(mixing_c)[T.hand_mixing]                   -10.9184 (SE 5.4768, Wald p=0.0462)
+     C(mixing_c)[T.microfluidic]                  -3.4292 (SE 5.3639, Wald p=0.5226)
+     C(mixing_c)[T.other]                         -12.1779 (SE 6.4600, Wald p=0.0594)
+   change in cargo coefficient on adding mixing: -0.6138 (-74.2% of the cargo-only estimate)
+  reported-mixing records only, cargo only:
+  y ~ cargo + (1|source), mixing reported        n= 244 src=10 beta=+1.9763 [-4.1640,+8.1166] p=0.4792 ICC=0.395
+  reported-mixing records only, joint:
+  y ~ cargo + mixing + (1|source)                n= 244 src=10 beta=+1.1917 [-4.6589,+7.0423] p=0.6511 ICC=0.394
+
+-- Encapsulation efficiency (%)
+   mixing-method availability and cross-tabulation with cargo:
+cargo              mRNA  RNP
+     mixing                      
+     <unreported>          2   16
+     ethanol_injection    46    0
+     hand_mixing          61    0
+     microfluidic        346   25
+     nanoprecipitation    11    0
+   levels after collapsing <10-record methods to 'other': 5 (['<unreported>', 'ethanol_injection', 'hand_mixing', 'microfluidic', 'nanoprecipitation'])
+  cargo only (published specification):
+  y ~ cargo + (1|source)                         n= 507 src=11 beta=-0.7525 [-12.0708,+10.5658] p=0.8838 ICC=0.029
+  joint model:
+  y ~ cargo + mixing + (1|source)                n= 507 src=11 beta=+0.3124 [-13.2506,+13.8754] p=0.9596 ICC=0.053
+   mixing-method coefficients (reference = <unreported>):
+     C(mixing_c)[T.ethanol_injection]             +25.0537 (SE 8.1519, Wald p=0.0021)
+     C(mixing_c)[T.hand_mixing]                   -0.6767 (SE 8.0182, Wald p=0.9327)
+     C(mixing_c)[T.microfluidic]                  +4.7382 (SE 7.5075, Wald p=0.5280)
+     C(mixing_c)[T.nanoprecipitation]             +13.4168 (SE 9.7176, Wald p=0.1674)
+   change in cargo coefficient on adding mixing: +1.0649 (-141.5% of the cargo-only estimate)
+  reported-mixing records only, cargo only:
+  y ~ cargo + (1|source), mixing reported        n= 489 src= 9 beta=+1.2056 [-14.0441,+16.4553] p=0.8570 ICC=0.035
+  reported-mixing records only, joint:
+  y ~ cargo + mixing + (1|source)                n= 489 src= 9 beta=+0.8887 [-14.5825,+16.3598] p=0.8958 ICC=0.053
+
+==============================================================================
+A2  CHARACTERISATION-COMPLETE SOURCES
+==============================================================================
+
+per-source characterisation coverage (formulations with >=1 phys record):
+                                           source_dataset  n_form  n_char     frac
+                                Li2024_119-23_4CR-MLlipid       6       6 1.000000
+Oberli2017_C12200-LNP-library_LibraryA-formulation-screen      18      18 1.000000
+                           Pardi2017_ZikaVaccine_mRNA-LNP       1       1 1.000000
+                                      akinc2008_lipidoids       1       1 1.000000
+                                   akhter2026_hbv_rnp_lnp       3       3 1.000000
+                                    bend_lnp_padilla_2025      28      28 1.000000
+                                       diant_vs_nano_saxs      54      54 1.000000
+                                          pscas9_lnp_2024       2       2 1.000000
+                               haley2025_acsnano_lung_rnp      51      51 1.000000
+                                hts_lnp_purification_saxs      63      63 1.000000
+                           hts1_concentration_series_saxs       3       3 1.000000
+                                 lu2025_spleen_tropic_lnp      29      29 1.000000
+                                                lnp_atlas    1092    1092 1.000000
+                            mirjalili_mohanna_2022_cornea       1       1 1.000000
+                      masarwy_2025_egfr_targeted_sox2_lnp       7       7 1.000000
+                        moore_nanomedicine_production_log      17      17 1.000000
+                            smart_microfluidics_liposomes     320     320 1.000000
+                              sato2026_sgrna_denaturation       1       1 1.000000
+                              onuma_2024_branched_rnp_lnp      22      22 1.000000
+                                       xue2024_cad_lipids      97      96 0.989691
+                                               sort_paper      85      68 0.800000
+                                    semple2010_dlinkc2dma      18      14 0.777778
+                                     geocas9_rnp_lnp_2024      12       8 0.666667
+                                 walther_2024_rnp_vs_mrna       4       2 0.500000
+                                                nl6c00040       6       3 0.500000
+                                       holubowicz2025_nbe      17       8 0.470588
+                                   im2024_crispr_cas9_lnp      16       3 0.187500
+                                       wei2020_rnp_crispr      12       1 0.083333
+                               walther2022_crispr_rnp_lnp      48       4 0.083333
+                                        crispr_cas13a_lnp     515       2 0.003883
+             Bahl2017_H10N8-H7N9_mRNA-LNP-biodistribution       1       0 0.000000
+                         lummerstorfer2026_cas9_lipidoids      18       0 0.000000
+                                                    lnpdb   19797       0 0.000000
+                                                   lnp_ml   13069       0 0.000000
+                                     lee2022_nanornp_cas9       1       0 0.000000
+                                         iphos_multiclass     572       0 0.000000
+                                 jayaraman2012_dlinmc3dma      57       0 0.000000
+                            mrna_lnp_endothelial_htscreen     409       0 0.000000
+                       lyo_mrna_lnp_excipient_screen_saxs      78       0 0.000000
+
+sources characterising 100% of what they contribute: 19
+  ['Li2024_119-23_4CR-MLlipid', 'Oberli2017_C12200-LNP-library_LibraryA-formulation-screen', 'Pardi2017_ZikaVaccine_mRNA-LNP', 'akinc2008_lipidoids', 'akhter2026_hbv_rnp_lnp', 'bend_lnp_padilla_2025', 'diant_vs_nano_saxs', 'pscas9_lnp_2024', 'haley2025_acsnano_lung_rnp', 'hts_lnp_purification_saxs', 'hts1_concentration_series_saxs', 'lu2025_spleen_tropic_lnp', 'lnp_atlas', 'mirjalili_mohanna_2022_cornea', 'masarwy_2025_egfr_targeted_sox2_lnp', 'moore_nanomedicine_production_log', 'smart_microfluidics_liposomes', 'sato2026_sgrna_denaturation', 'onuma_2024_branched_rnp_lnp']
+
+asymmetry in the published grouping:
+        size  sum      mean
+cargo                      
+RNP      127   76  0.598425
+mRNA   28687  766  0.026702
+
+-- Particle size (nm)
+  all sources (published)                        n= 636 src=19 beta=+0.2218 [+0.0400,+0.4036] p=0.0197 ICC=0.776
+                                                 fold=1.667 [1.096,2.533]
+  characterisation-complete sources only         n= 527 src=11 beta=+0.1949 [-0.0427,+0.4325] p=0.0965 ICC=0.819
+                                                 fold=1.566 [0.906,2.707]
+   arm sizes after restriction: {'mRNA': 479, 'RNP': 48}
+   sources dropped by the restriction (8): ['crispr_cas13a_lnp', 'holubowicz2025_nbe', 'im2024_crispr_cas9_lnp', 'sort_paper', 'walther2022_crispr_rnp_lnp', 'walther_2024_rnp_vs_mrna', 'wei2020_rnp_crispr', 'xue2024_cad_lipids']
+
+-- PDI
+  all sources (published)                        n= 634 src=17 beta=+0.0473 [-0.0435,+0.1380] p=0.2844 ICC=0.406
+  characterisation-complete sources only         n= 529 src=10 beta=+0.0396 [-0.0549,+0.1341] p=0.3624 ICC=0.187
+   arm sizes after restriction: {'mRNA': 463, 'RNP': 66}
+   sources dropped by the restriction (7): ['crispr_cas13a_lnp', 'holubowicz2025_nbe', 'sort_paper', 'walther2022_crispr_rnp_lnp', 'walther_2024_rnp_vs_mrna', 'wei2020_rnp_crispr', 'xue2024_cad_lipids']
+
+-- Zeta potential (mV)
+  all sources (published)                        n= 262 src=12 beta=+0.8268 [-5.1955,+6.8490] p=0.7660 ICC=0.495
+  characterisation-complete sources only         n= 158 src= 7 beta=+0.5454 [-7.2387,+8.3296] p=0.8641 ICC=0.345
+   arm sizes after restriction: {'mRNA': 96, 'RNP': 62}
+   sources dropped by the restriction (5): ['crispr_cas13a_lnp', 'im2024_crispr_cas9_lnp', 'sort_paper', 'walther_2024_rnp_vs_mrna', 'xue2024_cad_lipids']
+
+-- Encapsulation efficiency (%)
+  all sources (published)                        n= 507 src=11 beta=-0.7525 [-12.0708,+10.5658] p=0.8838 ICC=0.029
+  characterisation-complete sources only         n= 406 src= 8 beta=-2.9512 [-17.3926,+11.4902] p=0.6348 ICC=0.034
+   arm sizes after restriction: {'mRNA': 368, 'RNP': 38}
+   sources dropped by the restriction (3): ['crispr_cas13a_lnp', 'im2024_crispr_cas9_lnp', 'xue2024_cad_lipids']
+
+==============================================================================
+A3  THE UNLABELED CARGO CLASS
+==============================================================================
+
+unlabeled experiments by source:
+          source_dataset  n_experiments  n_formulations
+        iphos_multiclass           1144             572
+           iphos_targets            572             572
+                   lnpdb            269             269
+jayaraman2012_dlinmc3dma             56              56
+   semple2010_dlinkc2dma             25               8
+  akhter2026_hbv_rnp_lnp             12               3
+      xue2024_cad_lipids              6               6
+     akinc2008_lipidoids              6               0
+lu2025_spleen_tropic_lnp              2               0
+  total experiments: 2092
+
+verbatim cargo_type strings behind the unlabeled class:
+cargo_type    n
+    <NULL> 2092
+
+formulations whose only linked experiments are unlabeled:
+ n_unlabeled_only  n_with_phys
+              905            6
+
+grouping sizes  published: {'mRNA': 28687, 'RNP': 127}   unlabeled-as-mRNA: {'mRNA': 29592, 'RNP': 127}
+
+-- Particle size (nm)
+  published grouping                             n= 636 src=19 beta=+0.2218 [+0.0400,+0.4036] p=0.0197 ICC=0.776
+                                                 fold=1.667 [1.096,2.533]
+  unlabeled-only formulations called mRNA        n= 642 src=20 beta=+0.2315 [+0.0517,+0.4112] p=0.0145 ICC=0.772
+                                                 fold=1.704 [1.126,2.577]
+   records added: 6
+
+-- PDI
+  published grouping                             n= 634 src=17 beta=+0.0473 [-0.0435,+0.1380] p=0.2844 ICC=0.406
+  unlabeled-only formulations called mRNA        n= 634 src=17 beta=+0.0473 [-0.0435,+0.1380] p=0.2844 ICC=0.406
+   records added: 0
+
+-- Zeta potential (mV)
+  published grouping                             n= 262 src=12 beta=+0.8268 [-5.1955,+6.8490] p=0.7660 ICC=0.495
+  unlabeled-only formulations called mRNA        n= 262 src=12 beta=+0.8268 [-5.1955,+6.8490] p=0.7660 ICC=0.495
+   records added: 0
+
+-- Encapsulation efficiency (%)
+  published grouping                             n= 507 src=11 beta=-0.7525 [-12.0708,+10.5658] p=0.8838 ICC=0.029
+  unlabeled-only formulations called mRNA        n= 507 src=11 beta=-0.7525 [-12.0708,+10.5658] p=0.8838 ICC=0.029
+   records added: 0
+
+flagged pairs in formulation_crossref: 299655
+match_confidence
+exact_smiles_and_ratio    299652
+same_lipid_diff_ratio          3
+distinct formulations in at least one flagged pair: 28808 of 36551
+
+as flagged: 8642 connected components, median size 2, max 2302
+  the largest components are single popular ionizable lipids, not duplicate recipes; this is why the flag is not a resolution.
+
+formulations loaded: 36551
+  of which carry an identified ionizable lipid (matchable): 35149
+
+STRICT DUPLICATE SETS (same lipid in all four roles and all four mol% equal to within 0.5 mol%):
+  duplicate sets:              2274
+  formulations inside them:    7359
+  set size: median 2, max 197
+  sets spanning >1 source:     6 (0.3% of sets)
+  sets inside a single source: 2268
+  largest contributing sources inside duplicate sets:
+source_dataset
+lnpdb                                                        4637
+lnp_ml                                                       1821
+lnp_atlas                                                     420
+mrna_lnp_endothelial_htscreen                                 245
+crispr_cas13a_lnp                                             120
+walther2022_crispr_rnp_lnp                                     48
+lu2025_spleen_tropic_lnp                                       14
+im2024_crispr_cas9_lnp                                         12
+holubowicz2025_nbe                                             11
+Oberli2017_C12200-LNP-library_LibraryA-formulation-screen       8
+
+  strict duplicate pairs already flagged by formulation_crossref: 9
+  strict duplicate pairs the current flag misses:                 34541
+
+DEFAULT RESOLUTION POLICY applied to the strict sets
+  (keep one representative per set: primary-literature source over an aggregator, then a row carrying characterisation, then a row carrying experiments, then the earliest publication year):
+  representatives kept:            2274
+  rows collapsed away:             5085
+  formulations in a resolved view: 36551 - 5085 = 31466
+  characterised rows inside duplicate sets: 466; retained by the policy: 137
+  source of the kept representative:
+source_dataset
+lnpdb                            1180
+lnp_ml                            869
+lnp_atlas                         116
+mrna_lnp_endothelial_htscreen      57
+crispr_cas13a_lnp                  31
+lu2025_spleen_tropic_lnp            6
+holubowicz2025_nbe                  3
+semple2010_dlinkc2dma               3
+Li2024_119-23_4CR-MLlipid           3
+wei2020_rnp_crispr                  1
+sort_paper                          1
+im2024_crispr_cas9_lnp              1
+
+-- Particle size (nm)
+  unresolved (published)                         n= 636 src=19 beta=+0.2218 [+0.0400,+0.4036] p=0.0197 ICC=0.776
+                                                 fold=1.667 [1.096,2.533]
+  after default duplicate resolution             n= 536 src=18 beta=+0.2101 [+0.0204,+0.3998] p=0.0320 ICC=0.752
+                                                 fold=1.622 [1.048,2.511]
+   records dropped by resolution: 100
+
+-- PDI
+  unresolved (published)                         n= 634 src=17 beta=+0.0473 [-0.0435,+0.1380] p=0.2844 ICC=0.406
+  after default duplicate resolution             n= 539 src=16 beta=+0.0288 [-0.0471,+0.1048] p=0.4290 ICC=0.158
+   records dropped by resolution: 95
+
+-- Zeta potential (mV)
+  unresolved (published)                         n= 262 src=12 beta=+0.8268 [-5.1955,+6.8490] p=0.7660 ICC=0.495
+  after default duplicate resolution             n= 245 src=12 beta=+1.6681 [-4.3742,+7.7103] p=0.5522 ICC=0.436
+   records dropped by resolution: 17
+
+-- Encapsulation efficiency (%)
+  unresolved (published)                         n= 507 src=11 beta=-0.7525 [-12.0708,+10.5658] p=0.8838 ICC=0.029
+  after default duplicate resolution             n= 418 src=11 beta=-2.3371 [-17.8832,+13.2091] p=0.7416 ICC=0.115
+   records dropped by resolution: 89
+
+==============================================================================
+A5  COUNT RECONCILIATION
+==============================================================================
+
+raw lipid_class strings containing 'ionizable':
+                           lipid_class     n
+                             ionizable 25533
+     ionizable (structure unconfirmed)     4
+ionizable (protonatable, pH-dependent)     1
+
+ionizable-lipid counts under the two definitions in the manuscript:
+  exact string lipid_class='ionizable'            25533
+  folding parenthetical qualifiers into 'ionizable' 25538
+  difference                                      5
+
+3D-conformer coverage among ionizable lipids (folded definition):
+ n_ionizable  n_with_3d
+       25538      25402
+
+lipids by folded class (parent label before any parenthesis):
+parent
+ionizable          25538
+peg                   89
+helper                30
+sterol                19
+cationic               6
+anionic                2
+fifth component        1
+other                  1
+zwitterionic           1
+  sum over folded classes: 25687
+
+LNP-relevant lipids (linked to >=1 formulation in any role):
+    n
+14590
+
+source_datasets denominator:
+  registered source_datasets rows: 45
+  registered sources contributing zero rows to every table: 2
+   source_dataset  lipids  formulations  phys  experiments  total
+iphos_full_lipids       0             0     0            0      0
+iphos_smiles_pool       0             0     0            0      0
+  registered sources contributing at least one row: 43
+
+  sources contributing at least one FORMULATION: 39
+  sources contributing at least one EXPERIMENT:   30
+  sources contributing at least one PHYS record: 30
+
+fifth-component usage (bears on the single-slot schema limitation):
+ n_with_fifth_lipid  n_with_fifth_molpct
+                558                19860
+                                           source_dataset   n
+                                        crispr_cas13a_lnp 264
+                                               sort_paper  81
+                               haley2025_acsnano_lung_rnp  51
+                               walther2022_crispr_rnp_lnp  48
+                                                    lnpdb  38
+                         lummerstorfer2026_cas9_lipidoids  18
+Oberli2017_C12200-LNP-library_LibraryA-formulation-screen  18
+                                       wei2020_rnp_crispr  12
+                                     geocas9_rnp_lnp_2024  10
+                                 walther_2024_rnp_vs_mrna   4
+                                    bend_lnp_padilla_2025   4
+                                                nl6c00040   3
+                                Li2024_119-23_4CR-MLlipid   3
+                                       xue2024_cad_lipids   1
+                            mirjalili_mohanna_2022_cornea   1
+                                   im2024_crispr_cas9_lnp   1
+                                       holubowicz2025_nbe   1
+
+formulations with all five lipid slots filled:
+  n
+292

@@ -1,0 +1,8 @@
+preset,features,r2,n_test
+block_only,block,0.5361,461
+structure_only,struct,0.4565,461
+formulation_only,form,0.4501,461
+block_structure,struct+block,0.7018,461
+block_formulation,form+block,0.5804,461
+block_full,struct+form+block,0.7222,461
+full,struct+form,0.469,461

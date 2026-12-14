@@ -1,0 +1,730 @@
+% ===========================================================================
+% ROUND 4 REVISIONS, keyed to LNP_paper1-2.pdf (the version sent to the
+% supervisors) and to the reviewer's "Major Revision" list.
+%
+% Order of work, which is not the reviewer's order:
+%   PART A   textual fixes. Minutes. Do them first.
+%   PART B   methods text for the two new experiments. Written before the
+%            results, because it does not depend on them.
+%   PART C   results. Filled from results/representation/ and
+%            results/task_2_3_variance_subgroups/ once the jobs land.
+%   PART D   discussion, limitations, future directions, abstract.
+%
+% The reviewer's five points map onto these as:
+%   1. no SOTA architecture tested    -> PART B.2, PART C.2  (D-MPNN)
+%   2. representation fix untested    -> PART B.1, PART C.1  (sweep)
+%   3. database citation placeholder  -> PART A.3
+%   4. variance ambiguity unresolved  -> PART B.3, PART C.3  (subgroups)
+%   5. minor textual items            -> PART A.1, A.2, A.4
+% ===========================================================================
+
+
+% ###########################################################################
+% PART A. TEXTUAL FIXES
+% ###########################################################################
+
+% --- A1. Introduction, duplicated clause (reviewer's first minor point) ----
+% The sentence in the second paragraph of Section 1's summary currently reads:
+%
+%   "...and the only studies that score below chance are those sharing no
+%    chemistry with training and the only studies that score below chance are
+%    those sharing no chemistry with training."
+%
+% The clause is there twice. It is an artefact of pasting round 3's item 2j
+% (which appended a sentence to this one) without removing the original
+% ending. REPLACE the whole sentence WITH:
+
+Per-study transfer tracks the fraction of held-out chemistry already present
+in training ($\rho = +0.890$), gradedly rather than as a two-group contrast,
+and the only studies that score below chance are those sharing no chemistry
+with training. Feature ablation attributes essentially all within-study signal
+to lipid structure rather than to formulation ratios.
+
+% --- A2. Section 2.1, duplicated sentence ---------------------------------
+% "They are not sufficient for supervised learning, which additionally
+%  requires a stable input identity, an output on a consistent and correctly
+%  oriented scale, and an evaluation split that does not leak."
+% appears twice in succession. Same cause: round 3's replacement text was
+% pasted above the sentence it replaced. DELETE the second copy, so the
+% paragraph ends:
+
+Flagging keeps both records, so a disagreement between two sources stays
+visible and can be audited later, whereas a merge discards it. These are the
+right choices for a record. They are not sufficient for supervised learning,
+which additionally requires a stable input identity, an output on a consistent
+and correctly oriented scale, and an evaluation split that does not leak.
+
+% A NOTE ON BOTH OF THE ABOVE, worth two minutes before the next round: both
+% duplications are paste artefacts in the master document, not in the local
+% sources, and both came from the same mechanism. Before compiling the next
+% version it is worth grepping for any sentence repeated verbatim:
+%
+%   grep -o '[^.]*\.' main.tex | sed 's/^ *//' | sort | uniq -d
+%
+% which would have caught both of these and costs nothing.
+
+% --- A3. THE DATABASE PLACEHOLDER (reviewer's major point 3) --------------
+% "[ADD DATABASE REF HERE]" is still in Section 2.1. It is the single most
+% visible defect in the manuscript and the cheapest to fix.
+% REPLACE "The underlying database is a faithful record [ADD DATABASE REF
+% HERE]." WITH:
+
+The underlying database is our own, assembled for this programme of work and
+described in full in a companion manuscript in preparation
+\cite{Miller2026LNPDatabase}; the present paper adds the comparability layer
+of this section and the evaluation protocol of
+Section~\ref{sec:p1:protocol}, and modifies no row of it. It is a faithful
+record: every row traces to the file and publication it came from, lipids are
+deduplicated on canonical SMILES, and candidate duplicate formulations are
+flagged rather than merged \cite{Fourches2010TrustButVerify}.
+
+% BibTeX stub so the key resolves rather than printing [?]. Replace with the
+% real entry as soon as the companion paper has a preprint DOI.
+
+% @unpublished{Miller2026LNPDatabase,
+%   author = {Miller, Emily},
+%   title  = {A provenance-preserving database of lipid nanoparticle delivery
+%             experiments},
+%   note   = {Manuscript in preparation},
+%   year   = {2026}
+% }
+
+% --- A4. FIGURE 4'S "permitsa" -- there is no typo ------------------------
+% The reviewer reports a trailing character in the left panel title of
+% Figure 4: "How much of a lookup the split permitsa".
+%
+% CHECKED, and there is nothing to fix. The title is set once, in
+% analysis/make_paper1_figures.py, as "How much of a lookup the split
+% permits", and the compiled figures/paper1/fig6_lookup.pdf contains no such
+% string. What the reviewer saw is the PDF text layer: the right panel's
+% rotated y-axis label "Within-block Spearman $\rho$" begins immediately after
+% the left title in reading order, so a text extractor emits "...permits" and
+% the next glyph with no space between them. Copy-and-paste from the PDF
+% reproduces it; the rendered page does not show it.
+%
+% Worth one line in the response letter, since the reviewer will otherwise
+% think it was ignored. Suggested wording:
+%
+%   "We checked the figure source and the compiled PDF: the title is 'How much
+%    of a lookup the split permits' and the extra character comes from the
+%    adjacent rotated axis label being concatenated by the PDF text extractor.
+%    Nothing is mis-rendered on the page, so we have left the figure as it is."
+%
+% If you would rather the extraction be clean as well, adding
+% `labelpad` separation between the panels, or giving the right panel's ylabel
+% to the left of its own axis, removes the adjacency. It is cosmetic.
+
+% --- A5. DATA AVAILABILITY (reviewer's minor point 4) ---------------------
+% Section 2.2.8 says the layer, the splits, the harness and the scripts are
+% released, and says nothing about the database every number rests on. As
+% written a reader cannot reproduce anything, and an editor will raise this
+% even though the reviewer framed it as a citation question.
+%
+% The hash machinery already makes this a complete reproduction path: the
+% frozen SHA-256 is recorded with the splits and the loader refuses to run
+% against anything else. What is missing is a deposit.
+%
+% REPLACE the last two sentences of Section 2.2.8 WITH:
+
+The frozen database on which every number here was computed is deposited at
+[DOI], under the SHA-256 recorded with the splits; the loader verifies that
+hash on every invocation, so a reproduction either matches the state reported
+here or refuses to run. The comparability layer is additive, leaving the
+underlying database unmodified. The layer, the splits, the harness and the
+analysis scripts are released at [REPOSITORY URL], including the
+nearest-neighbour baseline, the neighbour-similarity diagnostic, the
+representation sweep of Section~\ref{sec:p1:res:repsweep} and the
+graph-network baseline of Section~\ref{sec:p1:res:graph}.
+
+% WHAT STILL NEEDS DOING BY HAND, and neither can be done from the analysis
+% side:
+%   (i)  deposit the frozen database (1.1 GB) and tag it with the recorded
+%        hash. Zenodo takes files this size and issues the DOI immediately,
+%        and a restricted-access record can be opened to reviewers without
+%        being public, which is what the reviewer is asking for.
+%   (ii) push the code to an anonymised repository for review. Anonymous
+%        GitHub (anonymous.4open.science) proxies a private repository for
+%        exactly this purpose.
+% Both are outward-facing and are left for you to do; the manuscript text
+% above is written to take the identifiers once they exist.
+
+
+% ###########################################################################
+% PART B. METHODS FOR THE TWO NEW EXPERIMENTS
+% ###########################################################################
+% These do not depend on the results and can be pasted now.
+
+% --- B1. Section 2.2.1 Features: the representation sweep -----------------
+% APPEND to the end of Section 2.2.1, after "...yields matrices whose columns
+% do not correspond."
+
+The structure block is also varied, because Section~\ref{sec:p1:res:representation}
+shows that the one used throughout cannot separate chain-length homologues and
+proposes a fix it does not test. Six encodings are compared, differing from one
+another in the structure block alone: binary Morgan fingerprints at radius 2
+over 2048 bits, which is what the rest of the paper uses; count-based Morgan
+fingerprints at the same radius and width; count-based fingerprints at radius 3,
+and at radius 4 over 4096 bits; an explicit physicochemical vector; and the
+count fingerprint together with that vector. The formulation block, the splits,
+the model, the response and the aggregation are identical across all six, so a
+difference between them is attributable to the encoding.
+
+The physicochemical vector is 38 quantities describing the lipid as the
+formulation literature describes it: the number of acyl tails and the length of
+each, the Tanford volume and extended length implied by those lengths
+\cite{Tanford1972}, a packing parameter formed from them against a head-group
+area taken as topological polar surface area, the count and substitution of
+basic nitrogens with the Gasteiger partial charge on the most basic of them,
+the shortest bond path from that nitrogen to an ester oxygen, counts of ester,
+amide, ether, disulfide and hydroxyl groups, and a topological amphiphilic
+moment formed from Crippen atomic $\log P$ contributions weighted by bond
+distance from the ionisable centre. Three of these are proxies and are reported
+as such: head-group area is a computed surface area rather than an interfacial
+measurement, so the packing parameter preserves the ordering of cone-shapedness
+within a homologous series rather than estimating an absolute value; and
+basicity is represented by the structural determinants of $\mathrm{p}K_a$
+rather than by a predicted $\mathrm{p}K_a$, since no validated predictor was
+available in the frozen environment and a mis-specified one would be worse than
+an honest stand-in. What matters for the question asked here is that every one
+of these quantities distinguishes a C12 tail from a C18 tail, which the binary
+fingerprint does not.
+
+% BibTeX for the Tanford citation, if you do not already carry it:
+%
+% @article{Tanford1972,
+%   author  = {Tanford, Charles},
+%   title   = {Micelle shape and size},
+%   journal = {The Journal of Physical Chemistry},
+%   volume  = {76}, number = {21}, pages = {3020--3024}, year = {1972}}
+
+% --- B2. Section 2.2.2 Models: REPLACE the paragraph declining a GNN ------
+% The paragraph beginning "Two classes spanning different inductive biases are
+% used..." and ending "...is therefore not a claim that representation cannot
+% matter." is replaced in full. The argument it made was right about ranking
+% and wrong about representation, which is what the new experiment settles.
+
+Two classes spanning different inductive biases are used so that an observed
+effect can be attributed to the data rather than to an architecture. Both,
+however, read the same precomputed Morgan vector, so neither can answer the
+objection that the collapse is a property of the fingerprint rather than of the
+data. A third class is therefore fitted that reads the molecular graph itself:
+a directed message-passing network \cite{Yang2019Analyzing}, the architecture
+the chemistry literature has standardised on and the one underlying the
+published LNP models this work does not evaluate
+(Section~\ref{sec:p1:limitations}). Messages are carried on directed bonds and
+the message into a bond excludes its own reverse, which is what allows chain
+length to propagate rather than circulate. It is implemented directly in
+PyTorch at the published defaults --- hidden width 300, depth 3, one 300-unit
+readout layer, no dropout, Adam at $10^{-3}$, batch 64, 30 epochs, mean squared
+error --- fixed and untuned across every split, for the same reason the other
+two classes are. The formulation block and the stored descriptors are
+concatenated onto the learned molecular vector before the readout, so the model
+receives everything gradient boosting receives except the Morgan bits, and the
+graph in their place. Its construction is verified before use against a
+homologous series, which an untrained network must already distinguish, and
+against a synthetic target that is the chain length itself, which it must
+recover; a graph model that has been wired incorrectly fails silently and would
+score near zero on exactly the folds this paper reads as evidence.
+
+It is not included in order to be ranked against the others. This benchmark
+cannot resolve a difference of the size separating two architectures and does
+not claim to (Section~\ref{sec:p1:power}). It is included to answer one
+question, which is the question Section~\ref{sec:p1:future} leaves open:
+whether a learned representation carries information across a library boundary.
+That is asked on the thirteen zero-overlap studies, whose scores cluster
+tightly enough that a shift of $0.152$ in their mean would be detected at 80\%
+power.
+
+% BibTeX:
+% @article{Yang2019Analyzing,
+%   author  = {Yang, Kevin and Swanson, Kyle and Jin, Wengong and Coley, Connor
+%              and Eiden, Philipp and Gao, Hua and Guzman-Perez, Angel and
+%              Hopper, Timothy and Kelley, Brian and Mathea, Miriam and others},
+%   title   = {Analyzing Learned Molecular Representations for Property Prediction},
+%   journal = {Journal of Chemical Information and Modeling},
+%   volume  = {59}, number = {8}, pages = {3370--3388}, year = {2019}}
+
+% --- B3. Section 2.2.7 Variance decomposition: APPEND ---------------------
+% After "...where it is uninformative by construction."
+
+The two scale bases give different partitions, and because basis is a property
+of the endpoint the two models are necessarily fitted on different studies, so
+the difference between them cannot be read as an effect of scale. What the
+difference IS an effect of is tested directly rather than left as a caveat.
+The two subsets are first profiled on the quantity a lipid variance component
+is estimated from, namely how much chemical contrast each block contains. The
+decomposition is then refitted within each basis on progressively larger blocks,
+which holds the basis fixed while the library design varies; refitted on both
+bases restricted to a common window of block sizes, which holds design
+approximately fixed while the basis varies; and refitted dropping one
+publication at a time, which says whether either estimate is stable enough to
+interpret at all. None of this identifies the partition, since no reweighting
+makes the two subsets the same studies, but it distinguishes a difference
+produced by the scale from one produced by what was screened on it.
+
+% --- B4. Section 2.2.8 Software: the added dependency ---------------------
+% The paper claims a single environment. That claim must now be qualified,
+% because torch is not in it. INSERT after "...with thread counts matched to
+% the allocation."
+
+The graph network is the one exception to the single environment: PyTorch 2.5.1
+is not part of it, and rather than add it, that model alone was fitted in a
+separate environment inheriting the first unchanged and adding only PyTorch, so
+that every other number in this paper still derives from the environment it was
+computed in. Both environments are recorded with the frozen hash and the split
+seed.
+
+
+% ###########################################################################
+% PART C.3. RESULTS: WHY THE SCALE BASIS MOVES THE PARTITION
+% (reviewer's major point 4. Written first because its numbers landed first.)
+% ###########################################################################
+% Source: results/task_2_3_variance_subgroups_recurrence/{basis_profile,
+% endpoint_profile,recurrence_profile,variance_recurrent_lipids}.csv
+% and results/task_2_3_variance_subgroups/ for the block-size strata.
+%
+% The headline is better than a hedge: the scale basis CANNOT be the cause,
+% for an arithmetic reason, and the composition difference that is the cause
+% is large and measurable.
+
+% --- C3a. APPEND to Section 3.8, after "...so we report both and draw no
+%          conclusion about which is correct." ------------------------------
+
+The difference is not attributable to the scale. For an endpoint recorded
+linearly, \texttt{anchor\_relative} is $\log_2$ of the ratio to the anchor; for
+one already logarithmic it is a difference of logarithms in that endpoint's own
+base $b$, which is the same ratio divided by $\log_2 b$. The two bases
+therefore differ by a multiplicative constant, and multiplying a response by a
+constant scales every variance component equally and leaves every proportion
+unchanged. Whatever moves the partition from $7.3\%$ to $40.0\%$ for lipid
+identity, it is not the transform.
+
+What does differ is what each basis contains, and it differs by more than the
+partition does. The $\log_2$-ratio subset pools thirteen endpoint classes,
+whose median within-block standard deviations run from $0.18$ for recorded
+$\mathrm{p}K_a$ to $3.56$ for toxicity, a twenty-fold spread in dynamic range
+pooled into one model; it holds a median of five lipids per block, and its
+between-block standard deviation exceeds its median within-block standard
+deviation by a factor of $2.6$ ($1.52$ against $0.58$). The native-base subset
+is 95\% a single endpoint class, holds a median of 96 lipids per block, and has
+the ratio the other way round ($0.78$ against $1.00$). A decomposition
+partitions exactly that ratio, so two subsets differing three-fold in it must
+report different partitions whichever scale they were recorded on. Pooled
+assay heterogeneity raises the between-block term in the first subset, and a
+block of five lipids supplies little of the within-block chemical contrast the
+lipid term is estimated from.
+
+Two checks confirm that the population rather than the scale is doing the work.
+Restricting each basis to lipids measured in two or more blocks --- the
+condition under which a crossed lipid effect is identified at all --- leaves
+the disagreement intact ($1.3\%$ against $37.6\%$ for lipid identity), so it is
+not explained by one subset having more recurrent chemistry than the other;
+recurrence is in fact similar, at 46\% and 56\% of lipids. And refitting within
+the $\log_2$-ratio basis on progressively larger blocks moves its lipid term
+from $7.3\%$ to zero, a movement comparable to the gap between the bases,
+produced while holding the basis fixed and varying only which blocks are
+included. An estimate that moves that far under a change of subset is not
+precise enough to carry a comparison between subsets.
+
+The recommendation that follows is for anyone fitting such a model on
+aggregated data, and it is not the one we followed: decompose variance within a
+single endpoint class, on blocks large enough to contain chemical contrast, and
+report the composition of the subset alongside the partition. Our two bases
+satisfy neither condition, which is why both are reported here and neither is
+interpreted.
+
+% --- C3b. Section 4.2, REPLACE "They do not agree on how the remaining
+%          variance divides between molecule and assay. That division is not
+%          identified by these data, since each basis covers a different set
+%          of studies (Section 3.8)." WITH: ---------------------------------
+
+They do not agree on how the remaining variance divides between molecule and
+assay, and the disagreement is a property of the subsets rather than of the
+scale: the two bases differ by a multiplicative constant, which cannot move a
+variance proportion, while the populations they cover differ three-fold in the
+ratio of within-block to between-block spread that a decomposition partitions
+(Section~\ref{sec:p1:res:variance}). The division is therefore not identified
+by these data, and no reweighting of them would identify it, since basis is a
+property of the endpoint.
+
+% --- C3c. Section 4.4 Limitations, APPEND to the anchor-sensitivity
+%          paragraph ------------------------------------------------------
+
+The variance decomposition is further limited by what each scale basis
+contains rather than by the anchor alone. One pools thirteen endpoint classes
+spanning a twenty-fold range of within-block dispersion and has a median of
+five lipids per block; refitting it on larger blocks moves its lipid term by as
+much as the gap between the two bases. We report the partition as bounded
+rather than estimated, and Section~\ref{sec:p1:res:variance} states what would
+be needed to estimate it.
+
+
+% ###########################################################################
+% PART C.1. RESULTS: THE REPRESENTATION SWEEP
+% (reviewer's major point 2)
+% ###########################################################################
+% Source: results/representation/{collisions_summary,representation_scores,
+% zero_overlap_per_fold}.csv; Table R1; Figure 7.
+%
+% READ THIS BEFORE PASTING. The sweep did not come out the way Section 3.5
+% predicts, and two sentences currently in the paper are now wrong rather
+% than merely unsupported. They are listed in PART C.1d and must be changed
+% in the same pass, or the paper will contradict its own new table.
+
+% --- C1a. NEW SUBSECTION, placed after Section 3.5's representation
+%          subsection (the one round 3 split out) -------------------------
+
+\subsection{Richer representations close the leak, raise accuracy, and do not
+transfer}
+\label{sec:p1:res:repsweep}
+
+The previous section diagnoses a representation defect and proposes a fix it
+does not test. Six encodings are therefore compared under the frozen splits,
+differing from one another in the structure block alone
+(Table~\ref{tab:repsweep}, Figure~\ref{fig:repsweep}): the binary radius-2
+fingerprint used throughout, count-based fingerprints at radius 2, 3 and 4,
+the physicochemical parameterisation of Section~\ref{sec:p1:features}, and the
+count fingerprint together with it.
+
+The diagnosis holds and the fix works. Of the 1{,}851 chemistry-grouped
+held-out structures, the 1{,}262 (68.2\%) whose binary fingerprint is identical
+to a training structure's fall to 226 (12.2\%) under counts at the same radius,
+174 (9.4\%) at radius 3, 127 (6.9\%) at radius 4, and 57 (3.1\%) under the
+physicochemical vector, which separates homologues by construction. Counts and
+that vector together leave 48 (2.6\%). A count-based or longer-radius
+fingerprint does separate these cases, as Section~\ref{sec:p1:res:representation}
+predicts.
+
+Two things about that result need stating rather than passing over.
+
+The first is that the paper overstated the consequence. A collision rate of
+68.2\% is a property of the fingerprint block, and the model is not given the
+fingerprint block alone: Section~\ref{sec:p1:features} puts eight stored
+descriptors beside it, and molecular weight by itself distinguishes a C12 tail
+from a C18 one. Measured over the whole structure block the model actually
+receives, the chemistry-grouped collision rate under the encoding used
+throughout is 12.2\%, not 68.2\%. The representation leak is real at the level
+of the fingerprint and smaller at the level of the feature vector, and the two
+must be reported separately.
+
+The second is that removing the collisions did not lower the chemistry-grouped
+score. It raised it, and raised every other score with it. Against the binary
+fingerprint's $0.677$ under a random split, $0.535$ grouped by chemistry and
+$0.261$ with a study held out, count fingerprints at radius 3 give $0.722$,
+$0.562$ and $0.357$; at radius 4, $0.714$, $0.613$ and $0.355$; and counts with
+the physicochemical vector, $0.739$, $0.578$ and $0.378$. The grouped-split
+figure was therefore not inflated by the collisions in the way
+Section~\ref{sec:p1:res:representation} implies. The collisions were real, and
+what the richer encodings added was information rather than leakage.
+
+What does not change is the gap. Holding the representation fixed and varying
+only the split moves within-block Spearman by between $0.359$ and $0.463$
+across the six encodings, against $0.416$ for the one used throughout. Every
+encoding that scores better under a random split scores proportionately better
+under a study-level split and no better at a library boundary, which is the
+pattern the paper describes rather than an exception to it.
+
+That boundary is where the sweep says something new. On the thirteen studies
+sharing no chemistry with training, the binary fingerprint's mean of $-0.086$
+rises to $+0.011$ under counts, $+0.082$ at radius 3, $+0.043$ at radius 4 and
+$+0.032$ under counts with physicochemical features. The physicochemical vector
+alone reaches $+0.109$, with a bootstrap interval of $[+0.003, +0.203]$ --- the
+only configuration tested here whose interval excludes zero, and a shift of
+$+0.195$ from the binary fingerprint, above the $0.152$ that
+Section~\ref{sec:p1:power} puts at 80\% power on these folds.
+
+Three things keep that from being a result. Eight configurations were examined,
+so a single interval resting on its lower bound is close to what examining
+eight of them produces by chance. The scrambled-label control does not sit at
+zero on these folds either, scoring $+0.019$, so clearing zero is not the same
+as clearing chance. And $+0.109$ is a weak correlation by any reading. What can
+be said is narrower and still worth saying: the first sign of anything crossing
+a library boundary in this benchmark comes from describing the lipid physically
+--- tail lengths, occupied volume, a packing proxy, the basicity of the
+ionisable centre --- and not from a larger or finer fingerprint, which is where
+the field's effort currently goes. It is a lead for the experiment
+Section~\ref{sec:p1:future} describes, not a solution to it.
+
+% --- C1b. NEW FIGURE, place after the paragraph above ---------------------
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figs/fig7_representation}
+\caption[The representation sweep]{\textbf{A representation that separates
+homologues closes the leak, raises accuracy, and still does not transfer.}
+\emph{Left}, the share of chemistry-grouped held-out structures whose feature
+vector is identical to a training structure's; bars are the whole structure
+block the model receives and the open marker is the fingerprint block alone,
+which is the 68.2\% of Section~\ref{sec:p1:res:representation}. \emph{Middle},
+within-block Spearman under the chemistry-grouped and study-level splits,
+median over blocks within a study then over studies. Every richer encoding
+scores higher under both. \emph{Right}, the thirteen studies sharing no
+chemistry with training, with bootstrap intervals over folds; the dashed line
+is the scrambled-label control on the same folds, which is not at zero. Only
+the physicochemical parameterisation clears both, and only just. Luminescence
+endpoints; gradient boosting throughout except the D-MPNN row, which also
+changes architecture.}
+\label{fig:repsweep}\end{figure}
+
+% --- C1c. Table R1 -- generated, do not retype ---------------------------
+% results/paper1_tables/tableR1_representations.csv and the LaTeX for it in
+% results/paper1_tables/round4_tables.tex. Paste that \begin{table} block.
+
+% --- C1d. TWO SENTENCES THAT ARE NOW WRONG. Both must change. ------------
+%
+% (i) Section 3.5 / the representation subsection currently ends:
+%
+%     "The chemistry-grouped figure of 0.535 is therefore an upper bound on
+%      generalisation to a new molecule rather than an estimate of it."
+%
+%     It is not an upper bound. Encodings that remove the collisions score
+%     HIGHER, up to 0.613. REPLACE WITH:
+
+The chemistry-grouped figure of $0.535$ is therefore conditional on the
+representation rather than a property of the split: an encoding that separates
+these structures scores higher, not lower
+(Section~\ref{sec:p1:res:repsweep}), so the figure understates what this split
+measures for a model given a representation able to tell its held-out
+structures apart. A benchmark that groups on chemistry should report the
+collision rate of its representation alongside its score, since the two are
+not independent.
+
+% (ii) The same subsection currently says:
+%
+%     "a model grouped away from a structure is still shown its homologues as
+%      though they were that structure"
+%
+%     True of the fingerprint, false of the feature vector. REPLACE WITH:
+
+a model grouped away from a structure is still shown its homologues as though
+they were that structure, as far as the fingerprint is concerned. The stored
+descriptors beside it recover part of the distinction --- over the whole
+structure block the collision rate is 12.2\% rather than 68.2\%
+(Section~\ref{sec:p1:res:repsweep}) --- so the leak is a property of the
+fingerprint specifically, and a benchmark relying on fingerprint identity
+alone would be leakier than this one.
+
+% (iii) Section 4.4 Limitations carries the same "bounds from above"
+%       construction. REPLACE "Separately, the chemistry-grouped split is
+%       clean in chem_id but not in the representation (Section 3.5), so its
+%       figure bounds generalisation to a new molecule from above rather than
+%       estimating it." WITH:
+
+Separately, the chemistry-grouped split is clean in \texttt{chem\_id} but not
+in the fingerprint (Section~\ref{sec:p1:res:representation}), and its figure is
+conditional on the representation in a direction we had predicted wrongly:
+encodings that separate the colliding structures score higher rather than lower
+(Section~\ref{sec:p1:res:repsweep}). The number is therefore specific to the
+representation it was computed with, and is neither an upper nor a lower bound
+on what this split measures in general.
+
+
+% ###########################################################################
+% PART C.2. RESULTS: THE GRAPH NETWORK
+% (reviewer's major point 1)
+% ###########################################################################
+% Source: results/representation/reporter_luminescence_dmpnn_*; Table R1.
+
+% --- C2a. APPEND to the new Section 3.11, after the representation sweep,
+%          or place as its own short subsection ----------------------------
+
+\subsection{A graph network collapses the same way}
+\label{sec:p1:res:graph}
+
+Both model classes so far read the same precomputed fingerprint, so neither
+can separate a property of the data from a property of that fingerprint. A
+directed message-passing network over the molecular graph can, and is fitted
+under the same frozen splits with the same response and aggregation, at
+published defaults and untuned (Section~\ref{sec:p1:models}).
+
+It behaves like the others. Within-block Spearman is $0.568$ under a random
+split, $0.555$ grouped by chemistry and $0.244$ with a study held out, against
+$0.677$, $0.535$ and $0.261$ for gradient boosting over the binary fingerprint.
+The split-to-split gap is $0.324$ where gradient boosting's is $0.416$ and the
+six encodings of Section~\ref{sec:p1:res:repsweep} span $0.359$ to $0.463$. Its
+scrambled-label control is at chance, with a median of $-0.006$ across 34 folds
+and a bootstrap interval of $[-0.028, +0.035]$, so the learned representation
+is not encoding block identity despite having the capacity to.
+
+On the thirteen zero-overlap studies it scores $-0.042$, with an interval of
+$[-0.193, +0.124]$ and five of thirteen folds above zero, which is the
+scrambled control's performance on the same folds. A learned molecular
+representation, trained end to end on the graph, therefore carries no more
+across a library boundary than a binary fingerprint does.
+
+None of the differences between architectures above is resolvable here. The
+benchmark detects a difference of approximately $0.20$ in mean correlation
+(Section~\ref{sec:p1:power}) and the three architectures sit within $0.11$ of
+one another on every split, so the ordering between them should not be read.
+What is resolvable is the gap each of them shows between splits, which is two
+to four times that bound, and the zero-overlap result, where the detectable
+shift is $0.152$ and the graph model moves nothing.
+
+This settles the objection the paper could not previously answer. The collapse
+is not an artefact of Morgan fingerprints or of tree ensembles: it survives a
+learned representation and a different optimisation entirely. It does not
+settle the published architectures themselves, whose training data remain
+inside this benchmark (Section~\ref{sec:p1:limitations}); what it removes is
+the possibility that the architecture class they belong to escapes the problem
+by construction.
+
+% --- C2b. Section 2.2.2's old claim must go with it ----------------------
+% Already handled in PART B.2, which replaces the paragraph declining a graph
+% network. Check it has been pasted before this section goes in, or the
+% methods will say the model was not implemented while the results report it.
+
+% --- C2c. Section 4.1, APPEND to the paragraph on zero-overlap folds -----
+% The sentence "on them no configuration using lipid structure beats chance"
+% is no longer true as stated. REPLACE "The zero-overlap folds are the only
+% folds that test the second claim, and on them no configuration using lipid
+% structure beats chance." WITH:
+
+The zero-overlap folds are the only folds that test the second claim, and on
+them almost nothing using lipid structure beats chance. Gradient boosting over
+the binary fingerprint has a bootstrap interval containing zero, and the
+structure-only, ridge, nearest-neighbour and graph-network configurations sit
+below it. The one exception is the physicochemical parameterisation, at
+$+0.109$ with an interval of $[+0.003, +0.203]$ and ten of thirteen folds above
+zero, a one-sided sign test at $p = 0.046$ (Section~\ref{sec:p1:res:repsweep}); with eight
+configurations examined and a scrambled-label control at $+0.019$ on the same
+folds, that is a lead rather than a demonstration, and it is the only one in
+the benchmark.
+
+
+% ###########################################################################
+% PART D. ABSTRACT, INTRODUCTION, DISCUSSION, FUTURE DIRECTIONS
+% ###########################################################################
+% The two new experiments change what the paper can claim in four places.
+% Doing C without D leaves the abstract promising less than the results
+% deliver and Section 5 asking a question Section 3.11 has partly answered.
+
+% --- D1. ABSTRACT. INSERT after "...because binary Morgan fingerprints do
+%         not distinguish chain-length homologues." ----------------------
+
+Testing that diagnosis directly, count-based and higher-radius fingerprints and
+an explicit physicochemical parameterisation cut the identical-fingerprint
+share from 68.2\% to between 2.6\% and 12.2\%, but they raise accuracy under
+every split rather than lowering the grouped-split figure, and they leave
+transfer across a library boundary at chance. A directed message-passing
+network over the molecular graph, fitted under the same splits, collapses
+identically (0.568 random, 0.244 study-level) with its scrambled control at
+zero, so the effect is not a property of fingerprints or of tree ensembles.
+Only an explicit physical description of the lipid --- tail lengths, occupied
+volume, a packing proxy, basicity --- shows any transfer at all across the
+thirteen zero-overlap studies (+0.109, 95\% CI +0.003 to +0.203, against
+$-0.086$ for the fingerprint used throughout), and with eight configurations
+examined that is a lead rather than a result.
+
+% --- D2. ABSTRACT, the architecture caveat needs narrowing ---------------
+% REPLACE "We do not evaluate published LNP architectures, whose training data
+% lie inside this benchmark, so the claim concerns evaluation protocol rather
+% than any specific published model." WITH:
+
+We do not evaluate the released weights of published LNP architectures, whose
+training data lie inside this benchmark, so the claim concerns evaluation
+protocol rather than any specific published model --- though the architecture
+class those models belong to is now fitted from scratch under this protocol and
+collapses with the rest.
+
+% --- D3. INTRODUCTION. INSERT into the results summary paragraph, after
+%         "...and scrambled-label controls sit at or near zero." ----------
+
+Neither a different representation nor a different architecture removes it. Six
+structural encodings, including count-based and radius-4 fingerprints and an
+explicit physical parameterisation, and a graph neural network reading the
+molecule itself, all reproduce the collapse; the richer encodings raise
+accuracy under every split while leaving the zero-overlap studies at chance.
+
+% --- D4. Section 4.3, benchmark design. APPEND a fourth recommendation
+%         after the three reporting changes. --------------------------------
+
+A fourth change belongs to whoever builds the benchmark rather than to whoever
+publishes the screen. A split that groups on chemical identity should report
+the share of its held-out structures whose representation is identical to a
+training structure's, because identity and representation are different
+partitions and the gap between them is large: the split used here is clean in
+\texttt{chem\_id} while 68.2\% of its held-out structures carry an identical
+fingerprint (Section~\ref{sec:p1:res:repsweep}). The diagnostic costs one pass
+over the feature matrix and is released with the rest.
+
+% --- D5. Section 5, Future directions. REPLACE the second question --------
+% "The second is whether any richer representation, three-dimensional
+%  conformers, headgroup pKa, learned chemical embeddings, carries information
+%  across a library boundary. Only the thirteen zero-overlap studies can settle
+%  that, and no amount of additional within-library accuracy will, which is
+%  precisely the confusion this benchmark exists to prevent."
+% WITH:
+
+The second has a partial answer and a direction.
+Section~\ref{sec:p1:res:repsweep} asked it of six representations and a graph
+network: richer fingerprints and a learned graph embedding buy accuracy within
+a library and nothing across one, while an explicit physical description of the
+lipid is the single configuration showing any transfer, weakly. If that holds,
+the useful axis is not a finer structural index but a parameterisation closer
+to the mechanism --- measured rather than computed
+$\mathrm{p}K_a$, conformer-derived volumes and areas in place of the
+topological proxies used here, and ionisation behaviour at endosomal pH. Only
+the thirteen zero-overlap studies can settle it, and no amount of additional
+within-library accuracy will, which is precisely the confusion this benchmark
+exists to prevent. The experiment is now specified: thirteen folds, a
+detectable shift of $0.152$, and a baseline of $-0.086$ to beat.
+
+% --- D6. Section 5, first question. The graph model narrows it. ----------
+% APPEND to the first question, after "That would turn a claim about
+% evaluation protocol into one about specific models.":
+
+What can now be said is that the architecture class is not the escape: a
+message-passing network fitted from scratch under these splits collapses with
+the rest (Section~\ref{sec:p1:res:graph}). What remains untested is whether
+AGILE's pretraining, rather than its architecture, carries anything across a
+library boundary --- which is a question about the pretraining corpus and
+therefore about contamination again.
+
+% --- D7. CONCLUSIONS. REPLACE "Grouping on chemical identity does not prevent
+%         this, because the representation is coarser than the identifier."
+%         WITH: -----------------------------------------------------------
+
+Grouping on chemical identity does not prevent this, because the
+representation is coarser than the identifier: 68.2\% of the held-out
+structures in that split carry a fingerprint identical to a training one.
+Repairing the representation repairs the collision and not the collapse.
+Count-based, radius-3 and radius-4 fingerprints, an explicit physical
+parameterisation, and a graph neural network trained on the molecule itself all
+raise accuracy within a library and leave transfer across a library boundary at
+or near chance.
+
+% --- D8. CONCLUSIONS, the closing. The open question is now narrower, and
+%         saying so is a stronger finish than leaving it fully open.
+% REPLACE "Whether any current representation of lipid structure carries
+% information across a library boundary remains open, but it has become a
+% question that can be answered rather than one that accuracy numbers
+% obscure." WITH:
+
+Whether any representation of lipid structure carries information across a
+library boundary is no longer fully open: of eight configurations asked, seven
+do not, and the one that shows a signal describes the lipid physically rather
+than structurally. That is a lead at the edge of what thirteen folds can
+resolve, and it is the kind of answer accuracy numbers under a random split
+cannot give at all.
+
+
+% ###########################################################################
+% PART F. WHAT IS STILL RUNNING
+% ###########################################################################
+% Every number cited above is on disk. Two further pieces of the variance
+% analysis are still computing and will only strengthen Part C.3 rather than
+% change it, since they test the same hypothesis on further subsets:
+%
+%   results/task_2_3_variance_subgroups/variance_matched_block_size.csv
+%       both bases refitted on a common window of 8-100 lipids per block
+%   results/task_2_3_variance_subgroups/variance_leave_one_publication_out.csv
+%       each basis refitted dropping one publication at a time, which gives
+%       the spread an estimate has within a basis and so the right yardstick
+%       for the gap between them
+%
+% If the matched-window fits bring the two bases closer, say so in C.3 after
+% "...produced while holding the basis fixed and varying only which blocks are
+% included." If the leave-one-publication-out spread within a basis is
+% comparable to the between-basis gap, that is the single most quotable
+% sentence in the section and belongs right after it.
+%
+% Job: squeue -u em3g20 -n lnp_varsub     Log: logs/lnp_varsub_2038550.out

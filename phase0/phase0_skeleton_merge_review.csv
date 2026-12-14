@@ -1,0 +1,190 @@
+skeleton_inchikey,chem_ids,names,source_datasets,any_carries_experiments,decision_merge_yes_no,reason
+ABLGURHIPHNCLR,7531;23783;23784,A4_B4_C5;A4_B5_C5;AGILE_3CR_A4_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ACKWHPYNVVFISW,7718;23804,A8_B5_C2;AGILE_3CR_A8_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AJAPCNOVYAHVBS,7872;23821,A11_B5_C1;AGILE_3CR_A11_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AJDCMGPJOWUQHD,7333;23762,A1_B5_C2;AGILE_3CR_A1_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AJFWREUFUPEYII,30916;619097,1-octadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine;SOPS (18:0-18:1 PS),holubowicz2025_nbe;swisslipids,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AOFBVMLQHAQANF,7861;23819;23820,A10_B4_C5;A10_B5_C5;AGILE_3CR_A10_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AOSAWBXJJDVKHZ,7112;7119,Lee_unsat_dendrimer_4A3-4C;Lee_unsat_dendrimer_4A3-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AQEGYWBAFDHARX,21658;21679,Li_A3_coupling_A11_B7;Li_A3_coupling_A12_B7,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ASOWYNTWICNFAK,8048;23840,A14_B5_C2;AGILE_3CR_A14_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+AXTKXHBGCSEQAD,21659;21680,Li_A3_coupling_A11_B8;Li_A3_coupling_A12_B8,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+BAHNSDYHBUZBBI,21277;619253,BP-40125;DLin-MeOH 3-(dimethylamino)propanoate (Table 1 ID 15),jayaraman2012_dlinmc3dma;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+BSWFZXUQQJQNQB,8136;23849;23850,A15_B4_C5;A15_B5_C5;AGILE_3CR_A15_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+BTJLTCAQNLLMNJ,7762;23809,A9_B5_C1;AGILE_3CR_A9_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+BUMGQNKIKLPUDU,8059;23841,A14_B5_C3;AGILE_3CR_A14_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+BVDFQNGIFCGAJQ,7685;23800,A7_B5_C4;AGILE_3CR_A7_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+BWBFGXNOSYDNHZ,8411;23879;23880,A20_B4_C5;A20_B5_C5;AGILE_3CR_A20_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CAYLCVWCTDSGSG,21670;21689,Li_A3_coupling_A11_B19;Li_A3_coupling_A12_B19,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CITHEXJVPOWHKC,37235;619312,"1,2-ditetradecanoyl-sn-glycero-3-phosphocholine;DMPC",Oberli2017_C12200-LNP-library_LibraryA-formulation-screen;swisslipids,no,yes,same molecule: one record lacks stereochemistry
+CJNZJJQYVOYWNV,8224;23859,A17_B5_C3;AGILE_3CR_A17_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CLYMACFZNLSRRD,7138;7145,Lee_unsat_dendrimer_3A4-2C;Lee_unsat_dendrimer_3A4-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CTRBIKZRGGRWMI,7111;7118,Lee_unsat_dendrimer_4A1-4C;Lee_unsat_dendrimer_4A1-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CWWICWOKASVVRE,7553;23786,A5_B5_C2;AGILE_3CR_A5_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CZEPXVMCMSJXEW,21666;21686,Li_A3_coupling_A11_B15;Li_A3_coupling_A12_B15,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+CZTLLNFQNJKOJT,7085;7092,Lee_unsat_dendrimer_2A2-3C;Lee_unsat_dendrimer_2A2-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DAGJGNGLVYHWBP,7817;23815,A10_B5_C1;AGILE_3CR_A10_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DBFKTYWAJUDXRW,1143;1144,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DCDUINZCMPGBAT,7140;7147,Lee_unsat_dendrimer_4A3-2C;Lee_unsat_dendrimer_4A3-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DIEMOWDYJUNRCL,21657;21678,Li_A3_coupling_A11_B6;Li_A3_coupling_A12_B6,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DIQYDYNIXIBAGO,7839;23817,A10_B5_C3;AGILE_3CR_A10_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DNOPDRHZVZAMTO,21667;21687,Li_A3_coupling_A11_B16;Li_A3_coupling_A12_B16,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DWMPNZISOIQAKB,7344;23763,A1_B5_C3;AGILE_3CR_A1_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+DXAGOJPZLFJTLR,20594;20621,116C18;117C18,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FHQVHHIBKUMWTI,25744;619311,1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphoethanolamine;POPE,Oberli2017_C12200-LNP-library_LibraryA-formulation-screen;swisslipids,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FIXAMIXTIGMFNL,7938;23828,A12_B5_C2;AGILE_3CR_A12_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FJUINRMQOFNLCW,4166;21309,BP-40861;IR_sting_3cr_amine_3_iso_2_tail_8,lnp_ml;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+FKGAYWKJXQCUKT,7108;7115,Lee_unsat_dendrimer_2A9-4C;Lee_unsat_dendrimer_2A9-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FNNZTSAVZSMDSB,8125;23848,A15_B5_C4;AGILE_3CR_A15_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FNQDMKTWHKNYLY,7674;23799,A7_B5_C3;AGILE_3CR_A7_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FSHVYTVPZYVORK,666;668,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FVJZSBGHRPJMMA,20904;66044,"1,2-dioctadecanoyl-sn-glycero-3-phospho-(1'-sn-glycerol);18PG",lnpdb;swisslipids,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+FZYJLWGMZHSIPE,8070;23842,A14_B5_C4;AGILE_3CR_A14_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+GAKXFRBSCXIUNN,7509;23781,A4_B5_C3;AGILE_3CR_A4_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+GBPKDIVFBSPMCY,8081;23843;23844,A14_B4_C5;A14_B5_C5;AGILE_3CR_A14_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+GGKYMLROEICNEL,7089;7096,Lee_unsat_dendrimer_4A1-3C;Lee_unsat_dendrimer_4A1-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+GLGLUQVVDHRLQK,21285;25332,BP-25707;DODMA;DODMA (2),crispr_cas13a_lnp;lnp_atlas;lnpdb,yes,yes,"BP-25707 = DODMA (CAS 104162-47-2), racemic -> merge with DODMA (2) [cis,cis, stereocentre unspecified]; single-enantiomer DODMA 25412 stays separate"
+GVINJNOAKZZDST,7465;23776,A3_B5_C4;AGILE_3CR_A3_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HBQBVNAREONVGD,21656;21677,Li_A3_coupling_A11_B5;Li_A3_coupling_A12_B5,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HCOIAKVOTZOVLT,8213;23858,A17_B5_C2;AGILE_3CR_A17_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HMUPPEKROXIJKU,8290;23866,A18_B5_C4;AGILE_3CR_A18_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HNUIVJDPTCDHPV,21660;21681,Li_A3_coupling_A11_B9;Li_A3_coupling_A12_B9,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HPJZVAVDWGTRSN,7136;7143,Lee_unsat_dendrimer_2A9-2C;Lee_unsat_dendrimer_2A9-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HUJKAHASOUGTHH,8114;23847,A15_B5_C3;AGILE_3CR_A15_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+HVYWMOMLDIMFJA,20497;619086,Cholesterol,im2024_crispr_cas9_lnp;mirjalili_mohanna_2022_cornea,no,yes,same molecule: one record lacks stereochemistry
+IDOCXQMAVLSXHR,7109;7116,Lee_unsat_dendrimer_2A9V-4C;Lee_unsat_dendrimer_2A9V-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+IETRRFUWECYSDE,7828;23816,A10_B5_C2;AGILE_3CR_A10_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+IJSBFPKBIFZASD,7137;7144,Lee_unsat_dendrimer_2A9V-2C;Lee_unsat_dendrimer_2A9V-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ILYVEWGVXXYJGI,434;436,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+IPVIIVKCOQDVEZ,8345;23872,A19_B5_C4;AGILE_3CR_A19_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+IQTUNCPRZOCLJE,224;225,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+IRUZEZBZVWBRFF,20582;20609,116C6;117C6,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ISIDIDLDIMBFHA,21652;21673,Li_A3_coupling_A11_B1;Li_A3_coupling_A12_B1,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+IWGFYQFIIRJPKO,8268;23864,A18_B5_C2;AGILE_3CR_A18_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+JCIRPTKXUPBAKU,7883;23822,A11_B5_C2;AGILE_3CR_A11_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+JDZZDXMNXGMOOF,7388;23768,A2_B5_C2;AGILE_3CR_A2_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+JKXLTAYAENHGEW,7971;23831;23832,A12_B4_C5;A12_B5_C5;AGILE_3CR_A12_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+JMVNVGUQGRHVRN,7586;23789;23790,A5_B4_C5;A5_B5_C5;AGILE_3CR_A5_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+JPGYCUAIRNKSQU,7597;23791,A6_B5_C1;AGILE_3CR_A6_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+JSEHICQDRFOIFV,7905;23824,A11_B5_C4;AGILE_3CR_A11_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+KBKGQLYYLFRHDH,7110;7117,Lee_unsat_dendrimer_3A4-4C;Lee_unsat_dendrimer_3A4-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+KILNVBDSWZSGLL,25260;619235,DPPC,lnp_atlas;semple2010_dlinkc2dma,no,yes,same molecule: one record lacks stereochemistry
+KQXNJDHJZFOUBF,223;4607,Akinc_Michael_Amine_21_O14,lnp_ml,yes,yes,same molecule: one record lacks stereochemistry
+KYZBKCPOKFBUSU,1341;21308,BP-41404;LM_3CR_A12Iso52DC18,lnp_ml;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+KZOVPJQEMZDODL,8356;23873;23874,A19_B4_C5;A19_B5_C5;AGILE_3CR_A19_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+LEWNLYBEHKHVOQ,7139;7146,Lee_unsat_dendrimer_4A1-2C;Lee_unsat_dendrimer_4A1-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+LLTCPPLXQGQHBH,7608;23792,A6_B5_C2;AGILE_3CR_A6_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+LRFJOIPOPUJUMI,21280;25261,(R)-DLin-KC2-DMA-type dioxolane (single enantiomer) (Table 1 ID 4);(S)-DLin-KC2-DMA-type dioxolane (single enantiomer) (Table 1 ID 5);BP-25708;DLin-KC2-DMA (KC2),jayaraman2012_dlinmc3dma;lnp_atlas;lnpdb,yes,yes,"BP-25708 = DLin-KC2-DMA (CAS 1190197-97-7), racemic -> merge with KC2 25261 [cis,cis, ring centre unspecified]; Jayaraman (R)/(S) enantiomers stay separate"
+LTQGQNDIRXVFLD,7113;7120,Lee_unsat_dendrimer_6A3-4C;Lee_unsat_dendrimer_6A3-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+LVGACBATFLXSFD,1123;1125,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+LVNGJLRDBYCPGB,25251;59650,"1,2-dioctadecanoyl-sn-glycero-3-phosphoethanolamine;DSPE",lnp_atlas;swisslipids,no,yes,same molecule: one record lacks stereochemistry
+LXEBVDLMCCKNTC,619244;619245,"cyclopentane-fused dioxolan-5-amine, diastereomer A (Table 1 ID 6);cyclopentane-fused dioxolan-5-amine, diastereomer B (Table 1 ID 7)",jayaraman2012_dlinmc3dma,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+MBJYLIITSAGWOM,7377;23767,A2_B5_C1;AGILE_3CR_A2_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+MLHJOYCWKNFBRB,8367;23875,A20_B5_C1;AGILE_3CR_A20_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+MPJIWIQOKGDQJE,20883;25347,"Heptadecan-9-yl 8-((2-hydroxyethyl)((9Z,12Z)-octadeca-9,12-dien-1-yl)amino)octanoate;Moderna_lipid4",lnp_atlas;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+MPMVAJNXJWJJAJ,7399;23769,A2_B5_C3;AGILE_3CR_A2_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+MTNRFFKNPBPCPE,7476;23777;23778,A3_B4_C5;A3_B5_C5;AGILE_3CR_A3_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+MWRBNPKJOOWZPW,1;20878,DOPE,lnp_ml;lnpdb,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NEZDNQCXEZDCBI,25331;59655,"1,2-ditetradecanoyl-sn-glycero-3-phosphoethanolamine;PEG-DMPE",lnp_atlas;swisslipids,no,yes,same molecule: one record lacks stereochemistry
+NFQBIAXADRDUGK,21279;25330,BP-29593;DLinDMA (1),lnp_atlas;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NFTRVEYNSRCDHY,21668;21688,Li_A3_coupling_A11_B17;Li_A3_coupling_A12_B17,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NIQHSFNOVGGVPD,7107;7114,Lee_unsat_dendrimer_2A2-4C;Lee_unsat_dendrimer_2A2-4T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NJPCIBWGPUQXHA,8092;23845,A15_B5_C1;AGILE_3CR_A15_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NLUTYCAVIORYPC,8158;23852,A16_B5_C2;AGILE_3CR_A16_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NQQYMDLEICAKBC,7663;23798,A7_B5_C2;AGILE_3CR_A7_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NRCGSGWWIVVWIC,8246;23861;23862,A17_B4_C5;A17_B5_C5;AGILE_3CR_A17_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NRJAVPSFFCBXDT,3;20500,DSPC,im2024_crispr_cas9_lnp;lnp_ml,no,yes,same molecule: one record lacks stereochemistry
+NSPOOULKKRZXAT,7564;23787,A5_B5_C3;AGILE_3CR_A5_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NZCKHWVVDKJZIS,7421;23771;23772,A2_B4_C5;A2_B5_C5;AGILE_3CR_A2_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+NZRAYPRYDKKKEI,8147;23851,A16_B5_C1;AGILE_3CR_A16_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+OBJVYQNNLPAIOB,7707;23803,A8_B5_C1;AGILE_3CR_A8_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+OEJXYDAWAXGNGE,7773;23810,A9_B5_C2;AGILE_3CR_A9_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+OHADMAATHMQBAD,7949;23829,A12_B5_C3;AGILE_3CR_A12_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+OHGMBGAZJHQIMT,21366;25256,BP-40958;DODAP,lnp_atlas;lnpdb,no,yes,same molecule: one record lacks stereochemistry
+OWGRPJSMTUQDSW,7432;23773,A3_B5_C1;AGILE_3CR_A3_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+OZSITQMWYBNPMW,20903;619154,14PA;14PA (DMPA),lnpdb;lu2025_spleen_tropic_lnp,no,yes,same molecule: one record lacks stereochemistry
+PGZUPEGMJVPZRN,8279;23865,A18_B5_C3;AGILE_3CR_A18_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+PLIJAGLWEWHYGD,8004;23835,A13_B5_C3;AGILE_3CR_A13_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+PNKQDZFXTCLERS,8257;23863,A18_B5_C1;AGILE_3CR_A18_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+PWUOWEJTSAJNCV,21661;21682,Li_A3_coupling_A11_B10;Li_A3_coupling_A12_B10,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+PYOUDGASCOQENW,7086;7093,Lee_unsat_dendrimer_2A9-3C;Lee_unsat_dendrimer_2A9-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+PYPBOEUEVXMXNM,454;455,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+PYUVRWBLSBDIAU,1142;4574,Akinc_Michael_Amine_21_O10,lnp_ml,yes,yes,same molecule: one record lacks stereochemistry
+QBABVYBQIOIPOX,8169;23853,A16_B5_C3;AGILE_3CR_A16_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QBQKEHDDUJVDNO,8323;23870,A19_B5_C2;AGILE_3CR_A19_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QEHDSUPWWMKFJY,8389;23877,A20_B5_C3;AGILE_3CR_A20_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QFTMJZRBQCCDFV,619257;619258,"cyclopentane-fused dioxolane-CH2NMe2, diastereomer A (Table 1 ID 20);cyclopentane-fused dioxolane-CH2NMe2, diastereomer B (Table 1 ID 21)",jayaraman2012_dlinmc3dma,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QIPKDHWEQFHUBU,7630;23794,A6_B5_C4;AGILE_3CR_A6_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QKGPZVYTKHQTNB,20584;20611,116C8;117C8,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QMUJYRMUWQVYRR,8026;23837;23838,A13_B4_C5;A13_B5_C5;AGILE_3CR_A13_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QNUBVWOFCJNYJO,21278;619254,BP-40126;DLin-MeOH 5-(dimethylamino)pentanoate (Table 1 ID 17),jayaraman2012_dlinmc3dma;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+QRNSPJSJRRNJMN,7091;7098,Lee_unsat_dendrimer_6A3-3C;Lee_unsat_dendrimer_6A3-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QTHXJLINIQLPMY,7894;23823,A11_B5_C3;AGILE_3CR_A11_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+QWNGWGVVAZJBLB,24115;24131,KIST_I97,lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+QYSXJUFSXHHAJI,20890;25609,Calciol;Vitamin D2,lnpdb;swisslipids,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RBSDEBYQIGJURQ,7729;23805,A8_B5_C3;AGILE_3CR_A8_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RCZBOKHANSJDKY,21664;21685,Li_A3_coupling_A11_B13;Li_A3_coupling_A12_B13,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RCZXEQNCJKZFIC,8400;23878,A20_B5_C4;AGILE_3CR_A20_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RDPAIUAMTIAJPL,7443;23774,A3_B5_C2;AGILE_3CR_A3_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RKEVCOXJKZCYBG,686;687,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RNQCHYPMAQCJRQ,7087;7094,Lee_unsat_dendrimer_2A9V-3C;Lee_unsat_dendrimer_2A9V-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+RYEPYBBXHWHRQI,8312;23869,A19_B5_C1;AGILE_3CR_A19_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SABGBLYBBKZAHB,915;916,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SCYPZNQHDWRACN,21662;21683,Li_A3_coupling_A11_B11;Li_A3_coupling_A12_B11,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SEBXADXVAGBDTB,8301;23867;23868,A18_B4_C5;A18_B5_C5;AGILE_3CR_A18_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SFPVWIDKNSIRPP,8015;23836,A13_B5_C4;AGILE_3CR_A13_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SIJPIIZSGPXYIV,7850;23818,A10_B5_C4;AGILE_3CR_A10_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SLKDGVPOSSLUAI,25303;59646,"1,2-dihexadecanoyl-sn-glycero-3-phosphoethanolamine;DPPE",lnp_atlas;swisslipids,no,yes,same molecule: one record lacks stereochemistry
+SQDJREMSROHWQF,7696;23801;23802,A7_B4_C5;A7_B5_C5;AGILE_3CR_A7_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SQNGNMNFEJUWGO,7960;23830,A12_B5_C4;AGILE_3CR_A12_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SSBBABZUDIDDHL,21663;21684,Li_A3_coupling_A11_B12;Li_A3_coupling_A12_B12,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+STKFEUQCGLXQTG,7090;7097,Lee_unsat_dendrimer_4A3-3C;Lee_unsat_dendrimer_4A3-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SWNXHVMRNUCLQF,7322;23761,A1_B5_C1;AGILE_3CR_A1_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SXIHLOZEXNGFMG,619246;619247;619288,"cyclohexane-fused dioxolan-5-amine, diastereomer A (Table 1 ID 8);cyclohexane-fused dioxolan-5-amine, diastereomer B (Table 1 ID 9);cyclohexane-fused dioxolan-5-amine, diastereomer C (Table 1 ID 51)",jayaraman2012_dlinmc3dma,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+SZZQAFJAMZAHOM,7498;23780,A4_B5_C2;AGILE_3CR_A4_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UFDLLRORTCOEMQ,7575;23788,A5_B5_C4;AGILE_3CR_A5_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UIHMRZOKXSZWHJ,7806;23813;23814,A9_B4_C5;A9_B5_C5;AGILE_3CR_A9_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UMQVMUWAPMKGGZ,8180;23854,A16_B5_C4;AGILE_3CR_A16_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UQOQYSDOZHHRJK,8191;23855;23856,A16_B4_C5;A16_B5_C5;AGILE_3CR_A16_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+URKKQRDYLAFPEQ,7993;23834,A13_B5_C2;AGILE_3CR_A13_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UTYYQNJNTBYWOM,7355;23764,A1_B5_C4;AGILE_3CR_A1_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UXGMZZVMMXOCTJ,7751;23807;23808,A8_B4_C5;A8_B5_C5;AGILE_3CR_A8_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+UYQYRSWVECCFED,895;897,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+VAUARAOREQZODP,21672;21690,Li_A3_coupling_A11_B21;Li_A3_coupling_A12_B21,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+VAUILAQEWJSHGZ,7542;23785,A5_B5_C1;AGILE_3CR_A5_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+VGJWDGFHPWBPGQ,8378;23876,A20_B5_C2;AGILE_3CR_A20_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+VHFVFEIQUCUIOM,20880;25346,"2-(Di((9Z,12Z)-octadeca-9,12-dien-1-yl)amino)ethan-1-ol;Moderna_lipid1",lnp_atlas;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+VUYDESHRJIAGQD,7795;23812,A9_B5_C4;AGILE_3CR_A9_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+VXVBGVDMPVZHOV,7088;7095,Lee_unsat_dendrimer_3A4-3C;Lee_unsat_dendrimer_3A4-3T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WCDXERUYVDMLLT,7487;23779,A4_B5_C1;AGILE_3CR_A4_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WHLXIVOIULDYMN,8103;23846,A15_B5_C2;AGILE_3CR_A15_C2_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WOFLEWBMTJAPHD,7927;23827,A12_B5_C1;AGILE_3CR_A12_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WOUCSTZPYOIQFX,7619;23793,A6_B5_C3;AGILE_3CR_A6_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WSCUEHPPRJKPTI,8202;23857,A17_B5_C1;AGILE_3CR_A17_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WTBFLCSPLLEDEM,25742;619313,"1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine;DOPS",Oberli2017_C12200-LNP-library_LibraryA-formulation-screen;swisslipids,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WUJLJDWEYQMEIS,7641;23795;23796,A6_B4_C5;A6_B5_C5;AGILE_3CR_A6_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WVFSFAFCXNQZPU,20590;20617,116C14;117C14,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WVYWVOUMXJKIOU,7784;23811,A9_B5_C3;AGILE_3CR_A9_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+WZASRROGDSTGJD,619262;619263,"cyclohexane-fused dioxolane-CH2NMe2 (iso tail), diastereomer A (Table 1 ID 25);cyclohexane-fused dioxolane-CH2NMe2 (iso tail), diastereomer B (Table 1 ID 26)",jayaraman2012_dlinmc3dma,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+XBZCYXVHWKBZHG,21655;21676,Li_A3_coupling_A11_B4;Li_A3_coupling_A12_B4,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+XKIGTRMIBLTPPD,7740;23806,A8_B5_C4;AGILE_3CR_A8_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+XOVXJSRCVCLEDF,7135;7142,Lee_unsat_dendrimer_2A2-2C;Lee_unsat_dendrimer_2A2-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+XQISRJBGVSKFOT,8334;23871,A19_B5_C3;AGILE_3CR_A19_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+XQNCKGNQAVNSGC,7982;23833,A13_B5_C1;AGILE_3CR_A13_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+XSQVIMUGWPVECK,3131;21303,BP-41396;RM_branched_ester_M3_R8,lnp_ml;lnpdb,yes,yes,same molecule: one record lacks stereochemistry
+YEBXVNCYRXQZBK,7141;7148,Lee_unsat_dendrimer_6A3-2C;Lee_unsat_dendrimer_6A3-2T,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+YFQIZRQBXBLZFE,7916;23825;23826,A11_B4_C5;A11_B5_C5;AGILE_3CR_A11_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+YFVNEFVJPLSDMU,685;4586,Akinc_Michael_Amine_21_O12,lnp_ml,yes,yes,same molecule: one record lacks stereochemistry
+YJSJQUSPRBKKMU,7366;23765;23766,A1_B4_C5;A1_B5_C5;AGILE_3CR_A1_C5_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+YKPIFGYSDOUCKG,453;4528,Akinc_Michael_Amine_21_O13,lnp_ml,yes,yes,same molecule: one record lacks stereochemistry
+YRSYUGJVAJXULG,7652;23797,A7_B5_C1;AGILE_3CR_A7_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+YVSURCQLQDKECX,8037;23839,A14_B5_C1;AGILE_3CR_A14_C1_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZAIGWDJJBLOGHW,21653;21674,Li_A3_coupling_A11_B2;Li_A3_coupling_A12_B2,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZEFGRNLJASLRBZ,25768;619155,1-octadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol);18PG (SOPG),lu2025_spleen_tropic_lnp;swisslipids,no,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZLGYVWRJIZPQMM,25255;59641,"1,2-didodecanoyl-sn-glycero-3-phosphoethanolamine;DLPE",lnp_atlas;swisslipids,no,yes,same molecule: one record lacks stereochemistry
+ZNFAXOPKFSBIPY,21654;21675,Li_A3_coupling_A11_B3;Li_A3_coupling_A12_B3,lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZPPQOCBFELXYRP,7410;23770,A2_B5_C4;AGILE_3CR_A2_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZQUCRQZOMNLGHR,7454;23775,A3_B5_C3;AGILE_3CR_A3_C3_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZSKJNETYDPVEEO,7520;23782,A4_B5_C4;AGILE_3CR_A4_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZUPLAHBHSIHRAO,204;206,,lnp_ml,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate
+ZVQDIZMWJZBHMZ,8235;23860,A17_B5_C4;AGILE_3CR_A17_C4_B4,lnp_ml;lnpdb,yes,no,distinct stereoisomers (e.g. cis/trans tails) - keep separate

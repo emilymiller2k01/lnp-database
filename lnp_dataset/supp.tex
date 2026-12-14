@@ -1,0 +1,190 @@
+\section*{Supplementary Information}
+\addcontentsline{toc}{section}{Supplementary Information}
+\label{sec:supplementary}
+
+This section provides supporting detail for claims made in Results (Section~\ref{sec:results}) and Methods (Section~\ref{sec:methodology}) that are referenced there but not shown in full: per-source record coverage, lipid functional-class and 3D-structure-coverage breakdowns, the quantitative benefit of InChIKey-based cross-dataset deduplication, the free-text-to-controlled-vocabulary harmonisation outcome, and RNP-specific detail underlying the cross-cargo contrast in Section~\ref{sec:results:contrast}.
+
+%,------------------------------------------------------------------
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.8\textwidth]{figs/supp_S1_lipid_class_distribution.png}
+ \caption[Lipid entities by functional class]{Curated lipids by functional class (log scale). Ionizable lipids dominate ($n=25{,}538$); PEG-lipid ($n=89$), helper ($n=30$), and sterol ($n=19$) classes are comparatively small because most sources report only one or two helper/PEG/sterol species per formulation, reused across many formulations, whereas ionizable-lipid libraries are the object of combinatorial screening. Bars are the folded classes: each label carrying a parenthetical qualifier (for example \texttt{ionizable (structure unconfirmed)}, $n=4$) is counted under its parent class, which is why the ionizable bar reads $25{,}538$ rather than the $25{,}533$ returned by the bare string \texttt{lipid\_class = 'ionizable'} (Section~\ref{sec:methodology:cheminformatics}). Only the folded classes sum to the $25{,}687$ LNP-relevant lipid count reported in Section~\ref{intro}, which they do exactly.}
+ \label{fig:supp:lipid_class}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figs/supp_S2_dataset_coverage_heatmap.png}
+ \caption[Per-source record coverage heatmap]{Record counts per source dataset across the \texttt{lipids}, \texttt{formulations}, \texttt{physicochemical\_measurements}, and \texttt{experiments} tables ($\log_{10}(\text{count}+1)$ color scale). Complements Table~\ref{tab:results:sources}: the heatmap makes visible at a glance which sources contribute structural coverage only (e.g.\ \texttt{swisslipids}, \texttt{agile\_candidates}, both lipids-only), which contribute the bulk of formulation/experiment volume (\texttt{lnpdb}, \texttt{lnp\_ml}, \texttt{lnp\_atlas}), and which are small, hand-curated RNP-specific additions.}
+ \label{fig:supp:coverage_heatmap}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.8\textwidth]{figs/supp_S3_3d_structure_coverage_by_class.png}
+ \caption[3D conformer coverage by lipid class]{Percentage of lipids with a generated 3D conformer (Section~\ref{sec:methodology:cheminformatics}), broken down by functional class. Coverage is near-complete for ionizable ($99.5\%$, $25{,}402$ of $n=25{,}538$) and sterol (100\%, $n=19$) lipids but markedly lower for PEG-lipids (46\%, $n=89$) and cationic lipids (50\%, $n=6$), with helper lipids intermediate ($80.0\%$, $24$ of $n=30$), reflecting embedding failures on the larger, more flexible PEG polymer backbone that ETKDGv3 struggles to converge on even with the random-coordinate re-embed fallback. This qualifies the aggregate ``near-complete coverage of helper, PEG, and sterol lipids'' statement in Section~\ref{sec:methodology:cheminformatics}: it holds for ionizable and sterol lipids, is partial for helper lipids, and does not hold for PEG-lipids. Downstream work that needs a conformer for every component of a formulation, rather than for the ionizable lipid alone, is therefore constrained by PEG-lipid coverage.}
+ \label{fig:supp:structure_coverage}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.7\textwidth]{figs/supp_S4_lipid_crossmatch_resolution.png}
+ \caption[Cross-dataset lipid identity resolution]{Number of lipid entities matched across $\geq 2$ source datasets under three identity criteria: naive canonical-SMILES string equality (0 matches), full InChIKey (240 matches), and 14-character skeleton InChIKey, stereochemistry/isotope-invariant (365 matches). Naive SMILES matching finds zero cross-dataset duplicates because sources encode the same structure with different atom ordering, salt form, or protonation state; standardisation plus full-InChIKey matching recovers 240 of these, and the skeleton-level match recovers a further 125 near-identical structures differing only in stereochemistry. Quantifies the benefit of design principle~\ref{goal:dedup} and the standardisation pipeline in Section~\ref{sec:methodology:cheminformatics}.}
+ \label{fig:supp:crossmatch}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.8\textwidth]{figs/supp_S5_formulation_composition_overall.png}
+ \caption[Database-wide formulation composition]{Ionizable-lipid ($n=35{,}688$) and PEG-lipid ($n=35{,}702$) mol\% across every formulation in the database, unsplit by cargo. The ionizable-lipid distribution is distinctly bimodal, with modes near 37 mol\% and 50 mol\%, corresponding to the two dominant formulation families in the aggregated repositories (four-component mRNA-style ratios vs.\ simpler two- to three-component ratios); PEG-lipid content is concentrated below 10 mol\% with a long right tail. Provides database-wide context for the narrower mRNA-vs-RNP composition comparison in Figure~\ref{fig:results:contrast_context}.}
+ \label{fig:supp:composition_overall}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.7\textwidth]{figs/supp_S6_publication_timeline.png}
+ \caption[Formulations by publication year]{Number of formulations contributed per publication year (formulations lacking linked publication metadata excluded). The distribution is heavily right-skewed toward 2025 ($n=13{,}800$), which reflects when the two largest aggregator resources, LNPDB and LNP\_ML, were compiled and ingested, not a genuine surge in 2025 LNP publications; readers should not interpret this panel as literature growth over time. Earlier years (2010--2024) are dominated by the smaller, hand-curated primary-literature sources, including most RNP-cargo studies.}
+ \label{fig:supp:timeline}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figs/supp_S7_ontology_harmonisation.png}
+ \caption[Controlled-vocabulary distributions after harmonisation]{Delivery target ($n=33{,}560$), model system ($n=31{,}811$), and mixing method ($n=34{,}443$) after mapping the verbatim free-text fields (\texttt{model\_type}, \texttt{delivery\_target}, \texttt{mixing\_method}) onto controlled vocabularies (Section~\ref{sec:methodology:ingestion}). \emph{in\_vitro} dominates all three delivery-target and model-system panels; among mixing methods, hand-mixing (the majority class referenced in Section~\ref{sec:results:contrast}) is followed by microfluidic, ethanol-injection, and a long tail of specialised methods (T-junction, coaxial turbulent jet, SNALP one-step) drawn from the SAXS and process-development sources.}
+ \label{fig:supp:ontology}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.8\textwidth]{figs/supp_S8_rnp_cargo_description_detail.png}
+ \caption[RNP experiments by exact cargo description]{The 24 distinct verbatim \texttt{cargo\_type} strings that collapse into the controlled \emph{RNP} class (Table~\ref{tab:results:cargo}), ranked by experiment count. A generic \texttt{"RNP"} label accounts for 244 of 541 RNP experiments; the remainder specify the guide target (e.g.\ \texttt{Cas9 RNP + sgTTR}, $n=36$), a labelling or tracer conjugate (e.g.\ \texttt{Cas9-AF647 conjugate}, $n=9$), or a co-delivered HDR template ($n=38$). Shows the raw heterogeneity that \texttt{classify\_cargo()} (Section~\ref{sec:methodology:cargo}) resolves into a single class, and that ``RNP'' in this database is predominantly Cas9-guide complexes rather than other nucleases.}
+ \label{fig:supp:rnp_cargo_detail}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figs/supp_S9_rnp_deep_dive.png}
+\caption[RNP-linked formulations: size and delivery target]{Left: particle-size
+ distribution for mRNA-linked ($n=676$ records from 579 formulations) versus
+ RNP-linked ($n=97$ records from 57 formulations) formulations, using the same
+ mutually exclusive grouping as Table~\ref{tab:results:contrast} but shown as
+ raw overlaid counts rather than rank statistics. The axis is logarithmic
+ because particle size is strongly right-skewed and the RNP arm contains
+ QA-confirmed aggregates above 1~$\mu$m (Section~\ref{sec:methodology:qa});
+ this panel therefore shows the full range, including the tail that
+ Figure~\ref{fig:results:contrast_context} omits. Dashed lines mark group
+ medians, $123$ and $160$~nm. Right: RNP experiments by delivery target; after
+ the large ``unclassified'' bucket, \emph{in vitro} and unspecified \emph{in
+ vivo} dominate, with liver, spleen and tumour the largest named \emph{in vivo}
+ targets and lung, kidney, heart, eye and CNS in low single or double digits.
+ RNP-LNP delivery-target coverage in this database is comparatively broad in
+ intent but shallow in per-target sample size.}
+ \label{fig:supp:rnp_deep_dive}
+\end{figure}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.7\textwidth]{figs/supp_S10_sgrna_target_genes.png}
+ \caption[sgRNA target genes across editing experiments]{Genes targeted by sgRNA across all editing experiments in the database, restricted to genes targeted at least twice (31 further genes are targeted once each and are omitted). IL-10 ($n=12$) and EGFP ($n=7$) are the most common targets, reflecting reporter/knockdown validation studies rather than therapeutic endpoints; AAVS1, Rosa26/tdTomato, and EMX1 (each $n=4$) are standard safe-harbour or fluorescent-reporter loci used for editing-efficiency benchmarking. Disease-relevant targets (TTR, PD-L1, PCSK9, CFTR) each appear 2--3 times. Provides gene-level provenance for the editing-frequency experiments referenced throughout Section~\ref{sec:results:contrast}.}
+ \label{fig:supp:sgrna_genes}
+\end{figure}
+
+\clearpage
+
+\subsection*{Leave-one-source-out sensitivity, per source}
+
+Table~\ref{tab:supp:loso} gives the source-adjusted cargo coefficient for every refit of the four mixed models with one source withheld, summarised in the main text as Table~\ref{tab:results:loso}. The 59 refits comprise 19 for particle size, 17 for PDI, 12 for zeta potential and 11 for encapsulation efficiency, one per source contributing a non-null value of that measure. Two readings are supported. First, no single source is load-bearing for the particle-size result: all 19 refits remain significant at $\alpha=0.05$, including those withholding the two clusters flagged by outlier QA (Section~\ref{sec:methodology:qa}) and the one withholding \texttt{lnp\_atlas}, which alone supplies 77\% of the mRNA-linked formulations carrying a size value. Second, the three null contrasts are null at every refit, so none is an artefact of one discrepant source.
+
+As noted in Section~\ref{sec:results:sensitivity}, this analysis speaks to influence and to the stability of a REML fit over few clusters. It does not test the exchangeability assumption underlying the cross-study comparison, and stability here should not be read as evidence against confounding.
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} p{6.2cm} r r c r @{}}
+\caption[Per-source leave-one-out values]{Source-adjusted cargo coefficient with each source withheld in turn, by measure. $\beta$ is the RNP-versus-mRNA coefficient in that measure's own units, with particle size on $\log_{10}$; $p$ is the cluster-df $t$-test. Sources marked \textsuperscript{\ddag} carry both cargo groups and so supply the within-source evidence of Table~\ref{tab:results:matched}. Summarised in Table~\ref{tab:results:loso}.}
+\label{tab:supp:loso} \\
+\toprule
+  \textbf{Source withheld} & \textbf{Formulations} & \textbf{Sources} & \textbf{$\beta$ [95\% CI]} & \textbf{$p$} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\textit{(continued from previous page)}} \\
+\toprule
+  \textbf{Source withheld} & \textbf{Formulations} & \textbf{Sources} & \textbf{$\beta$ [95\% CI]} & \textbf{$p$} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+  \multicolumn{5}{@{}l}{\textit{Particle size ($\log_{10}$ nm)}} \\*
+  \texttt{\footnotesize Oberli2017\_\allowbreak{}C12200-\allowbreak{}LNP-\allowbreak{}library\_\allowbreak{}LibraryA-\allowbreak{}formulation-\allowbreak{}screen} & 618 & 18 & $+0.214$ $[+0.029, +0.398]$ & $0.0259$ \\
+  \texttt{\footnotesize Pardi2017\_\allowbreak{}ZikaVaccine\_\allowbreak{}mRNA-\allowbreak{}LNP} & 635 & 18 & $+0.214$ $[+0.030, +0.398]$ & $0.0257$ \\
+  \texttt{\footnotesize akhter2026\_\allowbreak{}hbv\_\allowbreak{}rnp\_\allowbreak{}lnp} & 633 & 18 & $+0.228$ $[+0.042, +0.413]$ & $0.0195$ \\
+  \texttt{\footnotesize crispr\_\allowbreak{}cas13a\_\allowbreak{}lnp} & 634 & 18 & $+0.217$ $[+0.032, +0.402]$ & $0.0244$ \\
+  \texttt{\footnotesize haley2025\_\allowbreak{}acsnano\_\allowbreak{}lung\_\allowbreak{}rnp} & 627 & 18 & $+0.214$ $[+0.059, +0.369]$ & $0.0097$ \\
+  \texttt{\footnotesize holubowicz2025\_\allowbreak{}nbe} & 633 & 18 & $+0.223$ $[+0.038, +0.409]$ & $0.0214$ \\
+  \texttt{\footnotesize im2024\_\allowbreak{}crispr\_\allowbreak{}cas9\_\allowbreak{}lnp} & 633 & 18 & $+0.223$ $[+0.037, +0.408]$ & $0.0215$ \\
+  \texttt{\footnotesize lnp\_\allowbreak{}atlas} & 189 & 18 & $+0.242$ $[+0.022, +0.463]$ & $0.0333$ \\
+  \texttt{\footnotesize lu2025\_\allowbreak{}spleen\_\allowbreak{}tropic\_\allowbreak{}lnp} & 620 & 18 & $+0.203$ $[+0.034, +0.372]$ & $0.0218$ \\
+  \texttt{\footnotesize masarwy\_\allowbreak{}2025\_\allowbreak{}egfr\_\allowbreak{}targeted\_\allowbreak{}sox2\_\allowbreak{}lnp} & 629 & 18 & $+0.213$ $[+0.028, +0.398]$ & $0.0264$ \\
+  \texttt{\footnotesize mirjalili\_\allowbreak{}mohanna\_\allowbreak{}2022\_\allowbreak{}cornea} & 635 & 18 & $+0.224$ $[+0.039, +0.409]$ & $0.0207$ \\
+  \texttt{\footnotesize onuma\_\allowbreak{}2024\_\allowbreak{}branched\_\allowbreak{}rnp\_\allowbreak{}lnp}\textsuperscript{\ddag} & 614 & 18 & $+0.426$ $[+0.119, +0.732]$ & $0.0096$ \\
+  \texttt{\footnotesize pscas9\_\allowbreak{}lnp\_\allowbreak{}2024} & 634 & 18 & $+0.212$ $[+0.028, +0.396]$ & $0.0264$ \\
+  \texttt{\footnotesize sato2026\_\allowbreak{}sgrna\_\allowbreak{}denaturation} & 635 & 18 & $+0.225$ $[+0.040, +0.410]$ & $0.0202$ \\
+  \texttt{\footnotesize sort\_\allowbreak{}paper} & 635 & 18 & $+0.215$ $[+0.030, +0.399]$ & $0.0251$ \\
+  \texttt{\footnotesize walther2022\_\allowbreak{}crispr\_\allowbreak{}rnp\_\allowbreak{}lnp} & 635 & 18 & $+0.211$ $[+0.030, +0.392]$ & $0.0250$ \\
+  \texttt{\footnotesize walther\_\allowbreak{}2024\_\allowbreak{}rnp\_\allowbreak{}vs\_\allowbreak{}mrna}\textsuperscript{\ddag} & 634 & 18 & $+0.219$ $[+0.024, +0.414]$ & $0.0298$ \\
+  \texttt{\footnotesize wei2020\_\allowbreak{}rnp\_\allowbreak{}crispr} & 635 & 18 & $+0.218$ $[+0.034, +0.403]$ & $0.0233$ \\
+  \texttt{\footnotesize xue2024\_\allowbreak{}cad\_\allowbreak{}lipids} & 540 & 18 & $+0.230$ $[+0.033, +0.427]$ & $0.0250$ \\
+  \addlinespace\midrule
+  \multicolumn{5}{@{}l}{\textit{PDI}} \\*
+  \texttt{\footnotesize Oberli2017\_\allowbreak{}C12200-\allowbreak{}LNP-\allowbreak{}library\_\allowbreak{}LibraryA-\allowbreak{}formulation-\allowbreak{}screen} & 616 & 16 & $+0.051$ $[-0.047, +0.148]$ & $0.2816$ \\
+  \texttt{\footnotesize akhter2026\_\allowbreak{}hbv\_\allowbreak{}rnp\_\allowbreak{}lnp} & 631 & 16 & $+0.052$ $[-0.043, +0.147]$ & $0.2571$ \\
+  \texttt{\footnotesize crispr\_\allowbreak{}cas13a\_\allowbreak{}lnp} & 632 & 16 & $+0.046$ $[-0.050, +0.142]$ & $0.3254$ \\
+  \texttt{\footnotesize haley2025\_\allowbreak{}acsnano\_\allowbreak{}lung\_\allowbreak{}rnp} & 607 & 16 & $+0.032$ $[-0.054, +0.118]$ & $0.4387$ \\
+  \texttt{\footnotesize holubowicz2025\_\allowbreak{}nbe} & 632 & 16 & $+0.059$ $[-0.030, +0.149]$ & $0.1758$ \\
+  \texttt{\footnotesize lnp\_\allowbreak{}atlas} & 202 & 16 & $+0.050$ $[-0.043, +0.143]$ & $0.2705$ \\
+  \texttt{\footnotesize lu2025\_\allowbreak{}spleen\_\allowbreak{}tropic\_\allowbreak{}lnp} & 618 & 16 & $+0.042$ $[-0.055, +0.139]$ & $0.3663$ \\
+  \texttt{\footnotesize masarwy\_\allowbreak{}2025\_\allowbreak{}egfr\_\allowbreak{}targeted\_\allowbreak{}sox2\_\allowbreak{}lnp} & 627 & 16 & $+0.041$ $[-0.055, +0.137]$ & $0.3739$ \\
+  \texttt{\footnotesize mirjalili\_\allowbreak{}mohanna\_\allowbreak{}2022\_\allowbreak{}cornea} & 633 & 16 & $+0.041$ $[-0.051, +0.133]$ & $0.3590$ \\
+  \texttt{\footnotesize onuma\_\allowbreak{}2024\_\allowbreak{}branched\_\allowbreak{}rnp\_\allowbreak{}lnp}\textsuperscript{\ddag} & 612 & 16 & $+0.100$ $[-0.028, +0.229]$ & $0.1157$ \\
+  \texttt{\footnotesize pscas9\_\allowbreak{}lnp\_\allowbreak{}2024} & 632 & 16 & $+0.040$ $[-0.053, +0.133]$ & $0.3751$ \\
+  \texttt{\footnotesize sato2026\_\allowbreak{}sgrna\_\allowbreak{}denaturation} & 633 & 16 & $+0.053$ $[-0.040, +0.146]$ & $0.2417$ \\
+  \texttt{\footnotesize sort\_\allowbreak{}paper} & 633 & 16 & $+0.045$ $[-0.050, +0.139]$ & $0.3278$ \\
+  \texttt{\footnotesize walther2022\_\allowbreak{}crispr\_\allowbreak{}rnp\_\allowbreak{}lnp} & 633 & 16 & $+0.029$ $[-0.042, +0.100]$ & $0.3911$ \\
+  \texttt{\footnotesize walther\_\allowbreak{}2024\_\allowbreak{}rnp\_\allowbreak{}vs\_\allowbreak{}mrna}\textsuperscript{\ddag} & 632 & 16 & $+0.039$ $[-0.061, +0.138]$ & $0.4176$ \\
+  \texttt{\footnotesize wei2020\_\allowbreak{}rnp\_\allowbreak{}crispr} & 633 & 16 & $+0.049$ $[-0.045, +0.143]$ & $0.2813$ \\
+  \texttt{\footnotesize xue2024\_\allowbreak{}cad\_\allowbreak{}lipids} & 538 & 16 & $+0.050$ $[-0.048, +0.148]$ & $0.2896$ \\
+  \addlinespace\midrule
+  \multicolumn{5}{@{}l}{\textit{Zeta potential (mV)}} \\*
+  \texttt{\footnotesize akhter2026\_\allowbreak{}hbv\_\allowbreak{}rnp\_\allowbreak{}lnp} & 259 & 11 & $+0.999$ $[-5.337, +7.336]$ & $0.7295$ \\
+  \texttt{\footnotesize crispr\_\allowbreak{}cas13a\_\allowbreak{}lnp} & 260 & 11 & $+1.565$ $[-4.243, +7.373]$ & $0.5572$ \\
+  \texttt{\footnotesize haley2025\_\allowbreak{}acsnano\_\allowbreak{}lung\_\allowbreak{}rnp} & 238 & 11 & $+0.775$ $[-5.398, +6.947]$ & $0.7829$ \\
+  \texttt{\footnotesize im2024\_\allowbreak{}crispr\_\allowbreak{}cas9\_\allowbreak{}lnp} & 259 & 11 & $+0.956$ $[-5.313, +7.224]$ & $0.7381$ \\
+  \texttt{\footnotesize lnp\_\allowbreak{}atlas} & 177 & 11 & $+1.754$ $[-3.984, +7.493]$ & $0.5066$ \\
+  \texttt{\footnotesize lu2025\_\allowbreak{}spleen\_\allowbreak{}tropic\_\allowbreak{}lnp} & 246 & 11 & $+1.230$ $[-5.107, +7.566]$ & $0.6710$ \\
+  \texttt{\footnotesize masarwy\_\allowbreak{}2025\_\allowbreak{}egfr\_\allowbreak{}targeted\_\allowbreak{}sox2\_\allowbreak{}lnp} & 255 & 11 & $+0.777$ $[-5.697, +7.251]$ & $0.7922$ \\
+  \texttt{\footnotesize onuma\_\allowbreak{}2024\_\allowbreak{}branched\_\allowbreak{}rnp\_\allowbreak{}lnp}\textsuperscript{\ddag} & 240 & 11 & $-1.909$ $[-11.328, +7.509]$ & $0.6574$ \\
+  \texttt{\footnotesize sato2026\_\allowbreak{}sgrna\_\allowbreak{}denaturation} & 261 & 11 & $+1.073$ $[-5.172, +7.318]$ & $0.7066$ \\
+  \texttt{\footnotesize sort\_\allowbreak{}paper} & 261 & 11 & $+0.545$ $[-5.716, +6.806]$ & $0.8483$ \\
+  \texttt{\footnotesize walther\_\allowbreak{}2024\_\allowbreak{}rnp\_\allowbreak{}vs\_\allowbreak{}mrna}\textsuperscript{\ddag} & 260 & 11 & $+0.143$ $[-5.839, +6.124]$ & $0.9581$ \\
+  \texttt{\footnotesize xue2024\_\allowbreak{}cad\_\allowbreak{}lipids} & 166 & 11 & $+0.782$ $[-5.919, +7.484]$ & $0.7977$ \\
+  \addlinespace\midrule
+  \multicolumn{5}{@{}l}{\textit{Encapsulation efficiency (\%)}} \\*
+  \texttt{\footnotesize Oberli2017\_\allowbreak{}C12200-\allowbreak{}LNP-\allowbreak{}library\_\allowbreak{}LibraryA-\allowbreak{}formulation-\allowbreak{}screen} & 489 & 10 & $+1.540$ $[-6.983, +10.064]$ & $0.6879$ \\
+  \texttt{\footnotesize akhter2026\_\allowbreak{}hbv\_\allowbreak{}rnp\_\allowbreak{}lnp} & 504 & 10 & $-1.872$ $[-14.344, +10.599]$ & $0.7382$ \\
+  \texttt{\footnotesize crispr\_\allowbreak{}cas13a\_\allowbreak{}lnp} & 505 & 10 & $-1.042$ $[-13.058, +10.973]$ & $0.8465$ \\
+  \texttt{\footnotesize im2024\_\allowbreak{}crispr\_\allowbreak{}cas9\_\allowbreak{}lnp} & 504 & 10 & $-0.523$ $[-12.672, +11.625]$ & $0.9233$ \\
+  \texttt{\footnotesize lnp\_\allowbreak{}atlas} & 168 & 10 & $-4.752$ $[-15.059, +5.556]$ & $0.3188$ \\
+  \texttt{\footnotesize lu2025\_\allowbreak{}spleen\_\allowbreak{}tropic\_\allowbreak{}lnp} & 491 & 10 & $+1.412$ $[-13.086, +15.910]$ & $0.8279$ \\
+  \texttt{\footnotesize masarwy\_\allowbreak{}2025\_\allowbreak{}egfr\_\allowbreak{}targeted\_\allowbreak{}sox2\_\allowbreak{}lnp} & 502 & 10 & $+0.384$ $[-10.427, +11.195]$ & $0.9367$ \\
+  \texttt{\footnotesize onuma\_\allowbreak{}2024\_\allowbreak{}branched\_\allowbreak{}rnp\_\allowbreak{}lnp}\textsuperscript{\ddag} & 485 & 10 & $-1.711$ $[-15.203, +11.781]$ & $0.7774$ \\
+  \texttt{\footnotesize pscas9\_\allowbreak{}lnp\_\allowbreak{}2024} & 505 & 10 & $+0.791$ $[-8.782, +10.363]$ & $0.8537$ \\
+  \texttt{\footnotesize sato2026\_\allowbreak{}sgrna\_\allowbreak{}denaturation} & 506 & 10 & $+0.093$ $[-10.106, +10.292]$ & $0.9838$ \\
+  \texttt{\footnotesize xue2024\_\allowbreak{}cad\_\allowbreak{}lipids} & 411 & 10 & $-3.016$ $[-15.813, +9.780]$ & $0.6016$ \\
+\end{longtable}

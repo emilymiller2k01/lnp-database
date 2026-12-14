@@ -1,0 +1,19 @@
+target_category,count
+in_vitro,15369
+generic_cell,8441
+lung_epithelium,3759
+other (free-text description),3572
+unlabeled,2973
+liver,1863
+macrophage,1236
+muscle,892
+spleen,593
+multiorgan,192
+lung,148
+bone_marrow,141
+heart,105
+kidney,104
+ear,60
+tumor,32
+dendritic_cell,12
+whole_body,10

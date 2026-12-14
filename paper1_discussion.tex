@@ -1,0 +1,165 @@
+\section{Discussion}
+\label{sec:p1:discussion}
+
+\subsection{What the collapse means}
+\label{sec:p1:disc:collapse}
+
+The headline number of this paper is a gap, not a score. Holding data,
+features and model fixed and changing only how the data are divided moves
+within-block Spearman from $0.677$ to $0.261$. Both model classes move the same
+way, and the scrambled-label controls sit at or near zero: $+0.017$ under the
+random split, $+0.046$ under the chemistry-grouped split, which is a single
+fold and so carries no interval, and $-0.004$ under leave-one-study-out. The
+gap is therefore a property of the dataset's structure rather than of an
+architecture or of a feature bug.
+
+The connectivity result (Section~\ref{sec:p1:res:mechanism}) says what the gap
+consists of. Per-fold accuracy tracks the fraction of a held-out study's lipids
+that also appear in training at $\rho = +0.890$, and the dependence is graded
+rather than a contrast between two extremes: it holds among the eleven
+partially overlapping studies alone ($\rho = +0.664$). Every study that scores
+below zero is one sharing no chemistry with training, and across those thirteen
+studies the mean of $-0.086$ has a 95\% interval containing zero. No study
+sharing any chemistry scores below $+0.088$, but the groups are not disjoint:
+three of the zero-overlap studies reach $+0.12$ to $+0.25$, inside the range
+the overlapping ones occupy. What overlap buys is reliability rather than a
+clean separation, and studies sharing all of their chemistry score $0.64$ to
+$0.90$. Under a random
+split the model is therefore doing something closer to lookup than to
+inference. It identifies molecules it has already been scored on and reports
+their known behaviour. That is a useful operation --- it interpolates within a
+screened library --- but it is not the operation the field claims when it
+reports that a model predicts delivery efficiency.
+
+This distinction matters because the two operations fail differently. A model
+that interpolates within a library degrades gracefully as the library is
+extended and catastrophically when it is replaced. A model that has learned
+transferable structure--activity relationships should do neither. The
+zero-overlap folds are the only folds in this benchmark that test the second
+claim, and on those folds no configuration we tried performs better than
+chance. We do not read this as evidence that lipid structure is unlearnable; we
+read it as evidence that it has not yet been shown to have been learned, and
+that the evaluations which appeared to show it were measuring overlap.
+
+\subsection{Chemistry, formulation, and the level at which each acts}
+\label{sec:p1:disc:levels}
+
+The ablation and the variance decomposition initially appear to disagree, and
+reconciling them yields the more useful statement. Removing all formulation
+features costs $+0.001$ in paired within-block correlation, with the full model
+ahead in 18 of 34 folds. Removing structure costs $+0.164$, on the 14 folds
+where a structure-free model can be scored at all. On the variance
+side, the study term is $49.5\%$ under one scale basis and $35.7\%$ under the
+other, against $7.3\%$ and $40.0\%$ for lipid identity.
+
+The resolution is that the two analyses see different levels. A within-block
+rank has the block mean removed before the model receives it, so a rank-based
+ablation is blind to the study effect by construction. Placed on a common
+footing --- magnitude response, random split, incremental $R^2$ --- block
+identity alone reaches $0.536$ against $0.457$ for structure on the $\log_2$
+ratio basis, while on the native-base log difference structure reaches $0.500$
+against $0.278$ for block. Both routes agree that the study term is
+substantial, which is the claim this section needs; they do not agree on how
+the remaining variance divides between molecule and assay, and because each
+basis covers a different set of studies that division is not identified by
+these data (Section~\ref{sec:p1:res:variance}). We take from this the level at
+which each factor acts, not a partition of variance between them.
+
+Read at both levels, the finding is: \emph{between} studies, the assay
+contributes as much variance as the molecule and sometimes more; \emph{within} a
+study, the molecule dominates and the formulation ratio contributes
+essentially nothing detectable. The second half deserves emphasis because it
+runs against a common design intuition. Within the ranges these libraries
+actually explore, ionisable-to-helper-to-sterol-to-PEG ratios and mixing method
+carry almost no information about which lipid in a screen will outperform
+another. This is a statement about the reported ranges, not about formulation in
+principle: most studies optimise formulation once and then hold it fixed while
+varying chemistry, so the data contain little formulation contrast to learn
+from. The negligible contribution is a property of how the field reports, and it
+bounds what any model trained on literature data can be expected to say about
+formulation.
+
+\subsection{Implications for reporting and for benchmark design}
+\label{sec:p1:disc:reporting}
+
+Two structural facts limit what any aggregation of this literature can do, and
+both are fixable at the point of publication rather than the point of analysis.
+
+First, endpoints do not travel: 269 of 273 mRNA endpoint names occur in exactly
+one publication, and a shared name does not imply a shared scale. Second,
+libraries are chemically disjoint: linking blocks through shared lipids, the
+largest connected component covers $65.2\%$ of experiments at one shared lipid
+but $29.5\%$ at two. Pooling across studies is therefore not available, which
+is why this work equates through anchors instead.
+
+Three changes in reporting practice would remove most of the difficulty. Report
+at least two reference lipids per screen under the same conditions as the
+library, which turns a study from an isolated block into a connected one and
+makes magnitude --- not merely rank --- transferable. Report raw endpoint values
+alongside any normalisation, since a normalised value cannot be re-anchored
+afterwards. And state the measurement scale explicitly with the endpoint, since
+scale type cannot be reliably inferred from an endpoint's name: during curation
+67 endpoints were mis-typed by name-based inference alone, in one case producing
+an apparent fold-change of $3.4 \times 10^{7}$ before value-range checks caught
+it. None of these is burdensome, and together they would convert a literature
+that is comparable only by rank into one comparable by magnitude.
+
+The same argument applies to how models are evaluated. We would discourage
+reporting a single pooled correlation on this kind of data. The pooled $0.261$
+conceals per-fold values from $-0.412$ to $+0.898$ with ten of 34 studies below
+zero, and because the largest folds happen to be easy ones a size-weighted
+pooled statistic on the same predictions reads $+0.581$ --- more than double
+the median, from identical predictions. The distribution over held-out studies,
+with its spread, is the honest summary.
+
+\subsection{Limitations}
+\label{sec:p1:disc:limitations}
+
+The benchmark's resolution is limited and should be stated before it is
+misused. With 34 held-out studies and a fold-level standard deviation of
+$0.408$, a difference of approximately $0.20$ in mean correlation is detectable
+at $80\%$ power. The leakage gap sits comfortably inside that bound; a
+difference of the size that typically separates two model architectures does
+not, and we make no such comparison. This benchmark is built to test whether an
+evaluation protocol is sound, not to rank models against each other.
+
+Claims are scoped to reporter-luminescence endpoints, which are $76\%$ of the
+modellable set. Whether the same collapse occurs for endpoints closer to
+therapeutic readouts --- protein expression, editing efficiency, survival ---
+cannot be answered at the current evidence density, and the smaller endpoint
+classes are reported separately rather than pooled in.
+
+Tier B rests on an assumption we cannot yet test. Blocks admitted on rank alone
+are assumed to have screened libraries of comparable difficulty, and no
+source dataset records library size or design strategy, so that assumption
+remains unverified. Separately, the magnitude response is conditional on the
+anchor preference: re-anchoring within a block leaves the ordering unchanged in
+every case examined ($\rho = 1.0000$), but shifts the median relative value by
+up to $3.6$ $\log_2$ units. Rank-based conclusions are invariant to that choice;
+the variance decomposition is not, and should be read as conditional on it.
+
+We do not evaluate the released weights of published delivery models. AGILE was
+trained on data that are inside this benchmark, and LipoBART on the iPhos
+library, which is also inside it, so any score we obtained would be
+contaminated in a way we could not quantify from the outside. A fair comparison
+requires either retraining those architectures under these splits or an
+externally held-out library, and we regard the first as the tractable route.
+Relatedly, the graph-neural baseline is deliberately left unfitted: adding a
+third architecture would not change a conclusion that is already consistent
+across two, and would invite exactly the architecture ranking the power
+analysis says this data cannot support.
+
+\subsection{Outlook}
+\label{sec:p1:disc:outlook}
+
+The practical value of this work is a protocol and the infrastructure to apply
+it: an identity-resolved, endpoint-typed, anchor-equated view of 43 source
+datasets in which $88.4\%$ of standardised experiments sit in blocks that admit
+a cross-lipid comparison, with study-aware splits and a scrambled-label control
+attached. On that footing the interesting question becomes a positive one.
+Zero-overlap folds are now identifiable, which means genuine generalisation is
+measurable rather than assumed, and improvements can be attributed to method
+rather than to coverage. Whether any current representation of lipid structure
+can carry information across a library boundary is, on this evidence, still
+open --- but it is now a question that can be answered rather than one that
+accuracy numbers obscure.

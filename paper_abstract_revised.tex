@@ -1,0 +1,25 @@
+% ============================================================================
+% ABSTRACT -- revised.
+%
+% TWO CHANGES, both forced by the revised Results and Discussion:
+%
+%  1. The old version listed zeta potential among the measures "statistically
+%     indistinguishable between cargo classes once study-level clustering is
+%     accounted for". Section 4.5 now treats zeta potential as the one measure
+%     left genuinely open: null across studies, but +2.98 mV and reversed in
+%     sign within the sources able to test it (p=0.002 robust). The abstract
+%     cannot keep claiming it is settled.
+%
+%  2. 1.67-fold appeared alone. It is now given with the 1.39-fold
+%     within-source estimate, and with the fact that the headline figure's
+%     significance depends on a cross-study assumption.
+%
+% Length: 9 words longer than the original (271 vs 262). If a hard limit bites,
+% the sentence to cut is the "machine-learning screening sets, and more than 30
+% hand-curated primary-literature sources" apposition, which repeats detail
+% that Table 1 and Section 3.1 both carry.
+% ============================================================================
+
+\begin{abstract}
+Lipid nanoparticles (LNPs) are the leading non-viral delivery vehicle for nucleic acid and protein therapeutics, but their design remains unpredictable, particularly for ribonucleoprotein (RNP) cargo. We introduce a unified, provenance-preserving LNP database that consolidates 43 source datasets, large formulation repositories, machine-learning screening sets, and more than 30 hand-curated primary-literature sources, into 36{,}551 formulations, 39{,}502 bioactivity experiments, and 619{,}313 lipid entities, with RNP and other protein cargo deliberately curated to a usable sample size. Using this resource, we built a cross-cargo benchmark of mRNA- and RNP-linked formulations (n=28{,}687 and n=127, respectively). An unadjusted comparison suggested differences in particle size, polydispersity, and zeta potential, but because records cluster by source study rather than varying independently, we repeated each contrast with source dataset modeled as a random effect. Only particle size survives this adjustment: RNP-linked formulations are larger by a factor of 1.67 (95\% CI 1.10--2.53), or 1.39-fold when the estimate is restricted to the two of 43 sources that characterise both cargo classes and so require no cross-study assumption. Polydispersity and encapsulation efficiency are statistically indistinguishable between cargo classes; zeta potential is null across studies but unresolved within them. This narrower result still shows that mRNA design rules do not transfer to RNP cargo on the measure that most robustly separates them, while identifying matched-condition characterisation as the binding constraint on resolving the rest. With full source provenance and a persisted cargo class on every record, the database lets machine-learning LNP design tools, currently trained and validated on mRNA alone, be retrained and evaluated on other cargo classes.
+\end{abstract}

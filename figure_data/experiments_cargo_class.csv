@@ -1,0 +1,10 @@
+cargo_class,count
+mRNA,29668
+siRNA,3869
+unlabeled,2092
+Barcode/tracer,2036
+pDNA/plasmid,909
+RNP,541
+AMBIGUOUS,262
+Protein (non-RNP),89
+ASO,36

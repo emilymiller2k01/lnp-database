@@ -1,0 +1,344 @@
+\section{Methods}
+\label{sec:p1:methods}
+
+The evaluation reported here rests on two components: a comparability layer that
+converts a provenance-preserving record of the literature into a modelling
+substrate (Section~\ref{sec:p1:comparability}), and a frozen evaluation protocol
+built on top of it (Section~\ref{sec:p1:protocol}). The two are described
+separately because they fail in different ways, and because the first is
+reusable independently of the second.
+
+Throughout, the \emph{assay block} is the unit of analysis. A block is one
+publication, one endpoint, one model system and one cargo class: the finest
+grouping within which two lipids were measured in the same way. It is defined
+formally in Section~\ref{sec:p1:blocks}, and the choice is tested in
+Section~\ref{sec:p1:blocksens}.
+
+\subsection{The comparability problem}
+\label{sec:p1:comparability}
+
+The underlying database \cite{Miller2026LNPDatabase} is a faithful record: every
+row traces to the file and publication it came from, lipids are deduplicated on
+canonical SMILES, and candidate duplicate formulations are flagged rather than
+merged, since an incorrect merge is harder to detect than an unresolved
+duplicate \cite{Wallach2018Memorization}. Those are the right choices for a
+record. They are not sufficient for supervised learning, which additionally
+requires a stable input identity, an output on a consistent and correctly
+oriented scale, and an evaluation split that does not leak.
+
+Three properties of the assembled literature make this non-trivial, and each is
+quantified in Section~\ref{sec:p1:results}.
+
+\begin{enumerate}
+  \item \label{p1:prob:endpoints} \textbf{Endpoints are study-private.} Of 273
+    distinct mRNA endpoint names, 269 appear in exactly one publication. There
+    is no common scale on which to pool.
+  \item \label{p1:prob:disjoint} \textbf{Libraries are chemically disjoint.}
+    Requiring two shared lipids, the largest connected component of blocks
+    covers under a third of experiments. Studies rarely test the same molecules.
+  \item \label{p1:prob:identity} \textbf{Chemical identity is not resolved.}
+    Because duplicates are deliberately flagged rather than merged, the same
+    molecule can hold several \texttt{lipid\_id} values, and 235 such groups
+    carry experiments under more than one identifier.
+\end{enumerate}
+
+\subsubsection{Chemical identity}
+\label{sec:p1:identity}
+
+A resolved entity identifier, \texttt{chem\_id}, is added to the lipid table
+while the source-local \texttt{lipid\_id} is retained. Lipids sharing a full
+InChIKey are collapsed automatically. Lipids sharing only the 14-character
+skeleton key are \emph{not}: stereochemistry can alter apparent p$K_a$ and
+packing, and the libraries aggregated here were in several cases built
+specifically to vary it. Those cases are decided individually from the InChIKey
+itself. The second InChIKey block is \texttt{UHFFFAOYSA} exactly when no
+stereochemistry was recorded, so a group holding one unannotated key and one
+stereo-specified key is one molecule written twice and is merged, whereas a group
+holding two different stereo-specified keys is a genuine stereoisomer pair and is
+kept apart. This decided 187 of 189 candidate groups; the remainder were resolved
+against supplier catalogue entries.
+
+All splits group on \texttt{chem\_id}. Grouping on \texttt{lipid\_id} would place
+the same structure in both training and test sets, which is the failure mode this
+work is concerned with.
+
+\subsubsection{Endpoint ontology}
+\label{sec:p1:ontology}
+
+Each of 689 raw endpoint strings is mapped to a controlled vocabulary recording
+its class, modality, direction and scale type. Two fields carry most of the
+weight.
+
+\textbf{Direction} determines orientation. Silencing, ED$_{50}$, viral load and
+colony counts all invert: a lower value is better delivery. Pooling an inverted
+endpoint with an expression endpoint without flipping one produces a model that
+trains normally, reports a plausible loss, and ranks lipids backwards in part of
+the data.
+
+\textbf{Scale type} determines how a value may be transformed. This cannot be
+inferred from the endpoint name. A rule assigning \texttt{log\_ratio} to
+luminescence is correct for \texttt{log luminescence}, whose values span
+approximately $-3$ to $+3$, and wrong for \texttt{Fluc expression (RLU/mg
+protein)}, whose values run from $1.5\times10^{6}$ to $3.7\times10^{7}$. Scale
+type is therefore validated against the recorded values: an endpoint declared
+logarithmic whose values are strictly positive and span more than two orders of
+magnitude, or whose magnitude exceeds 50, is reclassified. Sixty-seven endpoints
+were corrected this way, and the override is recorded so it remains auditable.
+
+\subsubsection{Assay blocks and comparability tiers}
+\label{sec:p1:blocks}
+
+Experiments are grouped into blocks of one publication, endpoint, model system
+and cargo class. Blocking at the publication alone would be too coarse, since a
+single study may report dozens of distinct endpoints; comparing a luminescence
+value against an editing percentage within one paper is no more meaningful than
+comparing across papers.
+
+Each block is assigned a tier according to what it can support:
+
+\begin{description}
+  \item[Tier A] contains an anchor lipid and at least one other, and so supports
+    both an anchored magnitude and a rank.
+  \item[Tier B] contains eight or more lipids but no anchor, and supports a rank
+    only.
+  \item[Tier C] contains two to seven lipids and no anchor: too few to rank
+    reliably.
+  \item[Tier D] contains a single lipid. No contrast is possible; these are
+    dose-response, time-course and biodistribution series, and are excluded from
+    all structure-activity analysis while remaining available for other
+    questions.
+\end{description}
+
+\subsubsection{Anchors}
+\label{sec:p1:anchors}
+
+Given problem~\ref{p1:prob:disjoint}, blocks must be connected by something.
+Where two blocks contain the same lipid, expressing every other lipid relative
+to it removes the assay's gain, in the manner of common-item equating.
+
+Anchors are assigned at two levels. Fifteen benchmark lipids, each verified by
+comparing the computed molecular formula against its CAS registry entry, are
+preferred wherever present, because a statement such as ``four-fold more active
+than DLin-MC3-DMA'' is interpretable. Restricting anchors to those benchmarks
+alone, however, placed only 29.5\% of experiments in tier A. Equating requires
+the same structure in two blocks, not a widely known one, so any lipid recurring
+in at least three blocks is accepted as a fallback anchor. This raises tier A to
+76.7\% and empties tier C. The kind of anchor used is recorded per row so that
+results can be reported separately for each: a combinatorial library member
+recurs because one aggregated source reused a library, not because the field
+independently adopted it, which is a weaker form of common item.
+
+\subsubsection{Response variables}
+\label{sec:p1:response}
+
+Two responses are derived, both oriented so that a higher value indicates better
+delivery.
+
+\texttt{rank\_pct\_in\_block} is the within-block rank of the direction-adjusted
+value, scaled to $[0,1]$. It is defined for every tier A and B row and is the
+primary response.
+
+\texttt{anchor\_relative} expresses a value against its block's anchor, and is
+defined for tier A only. For an endpoint already on a logarithmic scale this is
+a difference; otherwise it is $\log_2$ of the ratio. The two are not
+interchangeable units, and which was used is recorded per row. Mixing them
+within one regression would partition variance across a change of scale.
+
+These two responses induce the \emph{same ordering}. Within a block the anchor
+is a constant, so \texttt{anchor\_relative} is a strictly monotone transform of
+the value that \texttt{rank\_pct\_in\_block} ranks; measured within every block
+their Spearman correlation is exactly $1.0000$, as is that of a within-block
+$z$-score. Any rank-based metric therefore returns identical values on all
+three. They are one construction viewed three ways, and agreement among them is
+not evidence of robustness. Robustness to the construction is instead tested by
+varying the blocking (Section~\ref{sec:p1:blocksens}), and the magnitude
+response is used only where a magnitude is required
+(Section~\ref{sec:p1:variance}).
+
+\subsubsection{Exclusions and corrections}
+\label{sec:p1:exclusions}
+
+Two classes of record are withheld from the modelling layer while remaining in
+the database, so that provenance is unaffected and the decision is reversible.
+
+\textbf{Ambiguous labels.} Twelve library labels map to more than one structure
+within a single source. Both variants of each are withheld rather than retaining
+a majority, because it is the label that is ambiguous: if two structures share
+it, neither can be attributed with confidence. Exclusions are scoped to the
+(source, lipid) pair, since the same structure may be recorded unambiguously by
+a different source.
+
+\textbf{Redundant re-encodings.} Where one measurement is stored under several
+endpoint names, only the primary is retained. Retaining the others would
+multiply-count the measurement and, where the duplicate sits under a different
+source identifier, place identical values on both sides of a study-level split.
+
+Separately, two records carrying a demonstrably incorrect structure are
+repointed at the correct one. These are applied as a remap rather than an edit:
+both lipid rows are retained, since editing one to match the other would violate
+the uniqueness constraint on canonical SMILES and would destroy the evidence
+that a source recorded something different.
+
+\subsection{Evaluation protocol}
+\label{sec:p1:protocol}
+
+\subsubsection{Features}
+\label{sec:p1:features}
+
+Three feature blocks are built independently so that any can be withheld without
+changing the others.
+
+\emph{Structure} comprises Morgan fingerprints (radius 2, 2048 bits) over the
+canonical SMILES of the ionizable lipid, together with stored molecular
+descriptors. \emph{Formulation} comprises the four component mole percentages,
+the N:P ratio, the lipid-to-cargo mass ratio and the mixing method.
+\emph{Context} comprises the model system, delivery target, cargo class and
+endpoint class.
+
+Context is excluded by default. Those fields may jointly identify a block almost
+uniquely, allowing a model to learn the block's mean response and disregard the
+lipid entirely; such a model scores well without having learned anything about
+chemistry. It is retained as an explicit configuration for the structure-free
+baseline (Section~\ref{sec:p1:ablation}).
+
+Categorical vocabularies and numerical imputation values are fitted on the
+training fold alone and applied unchanged to the test fold. Fitting either on the
+combined data would leak, and fitting them separately on each fold yields
+matrices whose columns do not correspond.
+
+\subsubsection{Models}
+\label{sec:p1:models}
+
+Two model classes are used: gradient boosting over fingerprints and descriptors,
+and ridge regression on the same features. Hyperparameters are fixed and
+identical across all splits; tuning per split would confound the comparison,
+since a split permitting more tuning gain would appear better for a reason
+unrelated to the question. A noise baseline and a constant baseline are included
+as controls.
+
+Two classes spanning different inductive biases are used so that an observed
+effect can be attributed to the data rather than to an architecture. A
+graph neural network was not implemented: the two classes already agree, and the
+power analysis in Section~\ref{sec:p1:power} shows that differences of the size
+separating architectures would not be detectable here. That bound is about
+ranking architectures on these folds and does not extend to the representation
+question left open in Section~\ref{sec:p1:future}, which is asked on the
+thirteen zero-overlap studies and concerns a much larger effect: those folds
+are tightly clustered near zero, and a representation moving them off chance
+would be several times the detectable shift there
+(Section~\ref{sec:p1:power}). Declining a third architecture is therefore not a
+claim that representation cannot matter.
+
+\subsubsection{Splits}
+\label{sec:p1:splits}
+
+Three splits are compared. They differ from one another in exactly one respect
+at a time.
+
+\begin{description}
+  \item[Random] rows assigned at random, ignoring all grouping. The inflated
+    baseline. Generated to match the proportions of the grouped split so that
+    the comparison is not confounded with set size.
+  \item[Grouped by chemistry] \texttt{chem\_id} partitioned so that no structure
+    appears in both training and test. Measures generalisation to an unseen
+    molecule.
+  \item[Leave one study out] one whole publication held out in turn. Measures
+    generalisation to an unseen study. Anchor lipids deliberately cross this
+    boundary; that crossing is the mechanism connecting the scales and is not a
+    leak.
+\end{description}
+
+Splits are frozen before any model is fitted, and recorded together with the
+database hash, the seed and the software environment. The data loader verifies
+the hash on every invocation and refuses to proceed on a mismatch. A changed
+database produces no visible symptom otherwise: the code runs, the metrics
+compute, and the numbers are not reproducible.
+
+\subsubsection{Metrics}
+\label{sec:p1:metrics}
+
+The primary metric is Spearman correlation computed \emph{within each block} and
+then aggregated across blocks. Because the response is a rank defined within a
+block, correlating predictions pooled across blocks would ask the model to order
+lipids never measured against one another, which is the comparison this work
+argues is unavailable. Both the median across blocks and the size-weighted mean
+are reported; disagreement between them indicates that a single large block is
+carrying the result.
+
+Blocks of fewer than five rows are not scored. Folds of fewer than 30 rows or
+eight distinct lipids are not scored, and the sensitivity of the conclusions to
+that threshold is reported in Section~\ref{sec:p1:power}.
+
+Confidence intervals are obtained by bootstrapping over \emph{folds}. Rows
+within a fold share a study and often a block and are not independent; the
+held-out study is the unit of replication.
+
+\subsubsection{Controls}
+\label{sec:p1:controls}
+
+A scrambled-label control accompanies every split. The response is permuted
+within each block and the experiment re-run; any apparent skill afterwards
+indicates that the features encode block identity, in which case no other result
+from that configuration is interpretable. These controls are part of the
+standard run rather than a separate check.
+
+\subsubsection{Ablation and sensitivity analyses}
+\label{sec:p1:ablation}
+
+Feature blocks are withheld in turn to estimate their contributions. Ablated
+configurations score fewer folds than the full model, because formulation and
+context vary little within a block and their predictions approach a constant,
+leaving the within-block correlation undefined; the folds they can score are
+systematically the easier ones. All ablation comparisons are therefore made on
+paired folds, not on marginal means.
+
+\paragraph{Block definition.}
+\label{sec:p1:blocksens}
+The blocking is the one substantively arbitrary choice in the comparability
+layer, and is tested by repeating the analysis under five definitions ranging
+from publication alone to publication, endpoint, model system, cargo class,
+delivery target and dose. These span 32 to 57 blocks while retaining
+essentially every row.
+
+\paragraph{Anchor choice.}
+Where a block contains more than one anchor, the analysis is repeated against
+each in turn. Re-anchoring shifts a block's values by a constant and therefore
+cannot alter the ordering; the magnitude response, however, is affected, and the
+size of that shift is reported.
+
+\subsubsection{Variance decomposition}
+\label{sec:p1:variance}
+
+The partition of variance between lipid identity, formulation and study is
+estimated on \texttt{anchor\_relative}, by restricted maximum likelihood with
+crossed random effects for \texttt{chem\_id} and \texttt{block\_id}. The rank
+response cannot be used: a within-block rank has the between-block term
+normalised away before the model sees it, so the study effect would be estimated
+as approximately zero by construction.
+
+Models are fitted separately for each scale basis, for the reason given in
+Section~\ref{sec:p1:response}. The formulation term is estimated only on blocks
+in which composition actually varies, and is reported against that denominator
+rather than the full row count.
+
+Because the rank-based ablation and the variance decomposition measure different
+quantities --- the former is blind to the between-block term by construction ---
+a third analysis places them on common ground: incremental $R^2$ under a random
+split, with the magnitude response and block identity available as a feature.
+Block identity is informative only where test blocks also appear in training,
+and is therefore not used under the study-level split, where it is uninformative
+by construction.
+
+\subsubsection{Software and reproducibility}
+\label{sec:p1:software}
+
+All analysis used a single environment: Python 3.11, RDKit 2025.09.6,
+scikit-learn 1.9.1, LightGBM 4.7.0, statsmodels 0.15.0, pandas and NumPy.
+Model fitting was performed under a job scheduler with thread counts matched to
+the allocation.
+
+The frozen database hash, the split seed and the environment are recorded
+together, and every reported number derives from a single frozen state. The
+comparability layer is additive: the underlying database is unmodified, and the
+layer, the splits, the harness and the analysis scripts are released alongside
+this work.

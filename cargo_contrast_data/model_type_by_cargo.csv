@@ -1,0 +1,27 @@
+model_type_clean,n,cargo_group
+mouse,386,RNP
+HEK293T,62,RNP
+(unclassified),60,RNP
+HeLa,29,RNP
+not_applicable_characterization_only,25,RNP
+TODO_RESOLVE,13,RNP
+"in_vitro - cell line (H1299, human NSCLC)",4,RNP
+in_vitro - cell line (NIH/3T3),1,RNP
+RAW264.7,1,RNP
+BMDC,1,RNP
+in_vitro,17028,mRNA
+mouse,3928,mRNA
+HeLa,3420,mRNA
+A549,1801,mRNA
+in_vivo,1310,mRNA
+RAW264.7,1200,mRNA
+(unclassified),1013,mRNA
+IGROV1,882,mRNA
+HEK293T,150,mRNA
+BMDM,48,mRNA
+in_vitro - bacteria,42,mRNA
+HBEC_ALI,29,mRNA
+"in_vitro - cell line (UMSCC-104, human HNSCC)",20,mRNA
+in_vivo - invertebrate (Galleria mellonella),6,mRNA
+cotton_rat,1,mRNA
+BMDC,1,mRNA

@@ -1,0 +1,550 @@
+\section{Results}
+\label{sec:p1:results}
+
+Unless stated otherwise, results are for reporter-luminescence endpoints:
+24{,}545 experiments across 55 blocks, 12{,}358 lipids and 36 publications.
+Those 12{,}358 are the luminescence subset of the 13{,}322 resolved entities
+carrying experiments (Section~\ref{sec:p1:res:layer}), not a separate count.
+That is 76\% of the modellable set, and reporting it separately keeps the claim
+scoped --- this is a benchmark for reporter-based delivery prediction rather
+than for delivery in general. Results on the full set are given where they
+differ.
+
+Three block counts appear in what follows and are not interchangeable. The
+comparability layer defines 758 blocks in total; 98 of these are tier A or B
+with a direction applied, spanning eleven endpoint classes, and are the set the
+connectivity analysis covers; 55 of those 98 are reporter-luminescence and are
+the set the models are fitted on. Counts in Table~\ref{tab:grid} are smaller
+again, being the blocks a given split could score.
+
+Throughout, the unit of replication is the held-out study, not the experiment,
+and the row count is not the sample size. The luminescence set spans 36
+publications. Leave-one-study-out holds out 37 units: those 36 publications,
+plus the iPhos combinatorial library, which is an aggregated source carrying no
+single publication identifier and is therefore held out whole rather than split
+across folds. Three fall below the fold-size threshold of
+Section~\ref{sec:p1:metrics}, leaving the 34 on which all study-level claims
+rest.
+
+\subsection{What the comparability layer yields}
+\label{sec:p1:res:layer}
+
+Applying the layer of Section~\ref{sec:p1:comparability} to 43 source datasets
+gives 35{,}987 standardised experiments, of which 31{,}827 (88.4\%) sit in
+blocks that admit a cross-lipid comparison (Table~\ref{tab:tiers}). Chemical
+identity resolution collapses 619{,}313 lipid records to 619{,}049 entities; 235
+of the collapsed groups carried experiments under more than one identifier, each
+a molecule that a naive split would have placed on both sides.
+
+The lipid table is far larger than the experimental set because it is a
+structural reference rather than a record of what was assayed. SwissLipids
+contributes 593{,}626 entries (95.9\%) and enumerated virtual candidate
+libraries a further 11{,}296, so 97.7\% of lipid records carry no experiment at
+all and exist to support structure lookup and deduplication. The 35{,}987
+standardised experiments are distributed over 13{,}322 resolved entities, and
+it is that figure, not the table size, that bounds the chemical diversity
+available to a model.
+
+The two-level anchor scheme places 76.7\% of experiments in tier A. Restricting
+anchors to the fifteen verified benchmarks alone would have placed 29.5\% there,
+and the difference is carried by lipids that recur across blocks without being
+widely known reference compounds.
+
+\begin{table}[htbp]
+\centering
+\caption[Comparability tiers]{Comparability tiers and what each supports.
+Tiers A and B together are the 31{,}827 experiments (88.4\%) that admit a
+cross-lipid comparison. Tier C (two to seven lipids, no anchor) is empty under
+the two-level anchor scheme and is omitted. The 111 blocks in tiers A and B
+here exceed the 98 used for the connectivity analysis, which additionally
+requires that a direction have been applied to the endpoint; the 13-block
+difference is that filter.}
+\label{tab:tiers}
+\footnotesize
+\begin{tabular}{@{}lrrrr p{4.8cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Blocks} & \textbf{Experiments} & \textbf{Lipids} & \textbf{Share (\%)} & \textbf{Supports} \\
+\midrule
+A & 88  & 27{,}612 & 9{,}916 & 76.7 & Anchored magnitude and rank \\
+B & 23  & 4{,}215  & 3{,}586 & 11.7 & Rank only; eight or more lipids, no anchor \\
+D & 647 & 4{,}160  & 33      & 11.6 & No contrast possible; excluded from all structure--activity work \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The literature is not poolable as reported}
+\label{sec:p1:res:connectivity}
+
+Two structural facts constrain what any cross-study analysis can do.
+
+First, endpoint names do not travel. Of 273 distinct mRNA endpoint names, 269
+(98.5\%) appear in exactly one publication (Figure~\ref{fig:S1}). Even the
+single harmonised endpoint spanning 31 publications is not thereby comparable:
+its largest connected component covers 36.6\% of core experiments at one shared
+lipid, and 18.8\% at two. A shared endpoint name does not imply a shared scale.
+
+Second, libraries are chemically disjoint. Linking blocks that share lipids
+(Table~\ref{tab:connectivity}), the largest connected component covers 65.2\% of
+experiments at one shared lipid but only 29.5\% at two, across 98 blocks. Most
+studies simply do not test the same molecules, which is why anchors rather than
+pooling are required.
+
+\begin{table}[htbp]
+\centering
+\caption[Block connectivity]{Block connectivity through shared lipids. Blocks
+are linked when they share at least the stated number of lipids; the largest
+resulting component is reported. Requiring a third shared lipid removes no
+further experiments, so the connectivity has saturated by two.}
+\label{tab:connectivity}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{Blocks} & \textbf{Min.\ shared lipids} & \textbf{Components} & \textbf{Largest (blocks)} & \textbf{Experiments} & \textbf{\% of data} \\
+\midrule
+98 & 1 & 22 & 51 & 20{,}558 & 65.2 \\
+98 & 2 & 32 & 13 & 9{,}292  & 29.5 \\
+98 & 3 & 36 & 13 & 9{,}292  & 29.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Performance collapses under a study-aware split}
+\label{sec:p1:res:leakage}
+
+Holding data, features and model constant and varying only the split
+(Figure~\ref{fig:leakage}, Table~\ref{tab:grid}), within-block Spearman falls
+from $0.677$ under a random split to $0.535$ when chemistry is grouped and
+$0.261$ when a whole study is held out. Ridge regression gives the same
+ordering at a lower level: $0.441$, $0.383$, $0.223$. The effect is therefore a
+property of the data rather than of one architecture.
+
+All three splits are aggregated identically. Spearman is computed within each
+block, blocks are collapsed to a median within each study, and the reported
+figure is the median over studies. This matters because the random and
+chemistry-grouped splits yield a single fold while leave-one-study-out yields
+34, so a comparison made at fold level would contrast a one-fold statistic
+against a 34-fold one and the split would not be the only thing varying.
+Aggregating the single-fold splits by study instead moves the chemistry-grouped
+figure from $0.546$ to $0.535$ and leaves the random split unchanged, so the
+gap is not an artefact of the estimator.
+
+The chemistry-grouped row rests on 32 studies where the other two rest on 34.
+Its test partition is a sample of \texttt{chem\_id}, and two publications
+contribute no lipid to that sample, so they have no test rows to score at all.
+They are absent rather than excluded by a threshold, and the two studies are
+small; the denominator differs between rows of Table~\ref{tab:grid} for that
+reason alone.
+
+Scrambled-label controls score $+0.017$, $+0.046$ and $-0.004$ respectively.
+Nothing leaks through the features, and the remaining results are interpretable.
+
+The median and the size-weighted mean diverge sharply under the study-level
+split alone. Weighting studies by the number of experiments they contribute
+raises the same gradient-boosting predictions from $+0.261$ to $+0.581$, while
+on the two single-fold splits the two statistics agree to within $0.02$. This
+is the diagnostic of Section~\ref{sec:p1:metrics} firing: a handful of large,
+chemically well-covered studies carry the pooled figure, and the distortion is
+a property of aggregating across heterogeneous held-out studies rather than of
+the metric itself.
+
+The weighted statistic is not a second opinion on the same quantity. The three
+largest folds carry 53\% of the test rows between them, and each shares
+between 82\% and 97\% of its chemistry with training, against a median of
+21\% across the 34 studies; the folds sharing no chemistry at all contribute
+12\% of rows. Weighting by size therefore weights by coverage, and the
+$+0.581$ reports how much of the held-out chemistry was already available
+rather than how well the model generalises to a study it has not seen ---
+which is why the median over studies is the figure carried forward.
+
+\begin{table}[htbp]
+\centering
+\caption[Performance by split and model class]{Within-block Spearman by split
+and model class, with scrambled-label controls. Luminescence endpoints only.
+Every row is aggregated identically: Spearman within each block, median over
+blocks within a study, median over studies, so that the split is the only
+quantity varying between rows. $\rho_{\text{wtd}}$ is the corresponding mean
+over studies weighted by the number of experiments each contributes; its
+divergence from the median indicates that a few large studies carry the pooled
+figure, and it diverges only under the study-level split. The interquartile
+range is taken over studies. Scrambled-label controls were run for gradient
+boosting only.}
+\label{tab:grid}
+\footnotesize
+\begin{tabular}{@{}llrrrrcrc@{}}
+\toprule
+\textbf{Model} & \textbf{Split} & \textbf{Studies} & \textbf{Blocks} & \textbf{Rows} & \textbf{$\rho$ (median)} & \textbf{IQR} & \textbf{$\rho_{\text{wtd}}$} & \textbf{$\rho$ scrambled} \\
+\midrule
+Gradient boosting & Random              & 34 & 46 & 3{,}663  & 0.677 & $+0.505$ to $+0.798$ & $0.672$ & $+0.017$ \\
+Gradient boosting & Grouped by chemistry& 32 & 44 & 3{,}607  & 0.535 & $+0.352$ to $+0.673$ & $0.554$ & $+0.046$ \\
+Gradient boosting & Leave one study out & 34 & 52 & 24{,}507 & 0.261 & $-0.039$ to $+0.732$ & $\mathbf{0.581}$ & $-0.004$ \\
+\addlinespace
+Ridge             & Random              & 34 & 46 & 3{,}663  & 0.441 & $+0.299$ to $+0.566$ & $0.465$ & --- \\
+Ridge             & Grouped by chemistry& 32 & 44 & 3{,}607  & 0.383 & $+0.263$ to $+0.488$ & $0.374$ & --- \\
+Ridge             & Leave one study out & 34 & 52 & 24{,}507 & 0.223 & $-0.021$ to $+0.380$ & $0.348$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{figs/fig1_leakage_gap}
+\caption[Performance under three splits]{\textbf{Performance collapses when the
+split respects study structure.} Within-block Spearman correlation for two model
+classes under three splits of identical data and features. Luminescence
+endpoints, 24{,}545 experiments. Random and chemistry-grouped splits yield one
+fold each; leave-one-study-out yields 34 (see Figure~\ref{fig:foldspread}).}
+\label{fig:leakage}\end{figure}
+
+The pooled figure conceals wide variation. Across the 34 held-out studies,
+per-fold correlation ranges from $-0.412$ to $+0.898$, and ten studies score
+below zero (Figure~\ref{fig:foldspread}). The three largest folds score $0.85$,
+$0.61$ and $0.87$, which is what the weighted statistic above reflects.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{figs/fig2_fold_spread}
+\caption[Per-fold spread]{\textbf{Ten of 34 held-out studies score below zero.}
+Per-study within-block Spearman under leave-one-study-out, sorted. The dashed
+line marks the median. Weighting studies by size rather than taking their
+median raises the same predictions to $+0.581$, since the three largest folds
+score $0.85$, $0.61$ and $0.87$.}
+\label{fig:foldspread}\end{figure}
+
+\subsection{Shared chemistry explains the collapse}
+\label{sec:p1:res:mechanism}
+
+The variation between studies is not noise. For each held-out study, the
+fraction of its lipids also present in the training set predicts its score with
+$\rho = +0.890$ across 34 studies ($\rho = +0.891$ by fraction of rows;
+Figure~\ref{fig:mechanism}).
+
+The relationship is anchored at both ends and graded in between. Studies sharing
+no chemistry with training (13 of 34) score a median of $-0.051$ and a mean of
+$-0.086$, with a bootstrap 95\% interval of $[-0.189, +0.015]$ that contains
+zero; ten of the thirteen fall below zero --- no study sits exactly at it ---
+and the remaining three reach $+0.12$ to $+0.25$. Studies sharing all of it
+(10 of 34) score $0.64$ to $0.90$. The two groups are separated at the bottom
+of the range rather than from each other: no study sharing any chemistry
+scores below $+0.088$, but three sharing none score above it. Nor is the
+relationship a contrast between the extremes --- among the eleven studies with
+partial overlap, Spearman is $+0.664$ ($p = 0.026$), so transfer is graded
+within the intermediate range as well. Performance is
+therefore a function of how much of the test chemistry the model has already
+seen, not of how well structure--activity has been learned.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{figs/fig3_mechanism}
+\caption[Transfer tracks shared chemistry]{\textbf{Transfer tracks shared
+chemistry.} For each held-out study, within-block Spearman against the fraction
+of its lipids also present in the training set ($\rho = +0.89$, $n = 34$
+studies). Point area is proportional to fold size. Ten of the thirteen studies
+sharing no chemistry with training score below zero; their mean of
+$-0.086$ has a bootstrap 95\% interval containing zero.}
+\label{fig:mechanism}\end{figure}
+
+This is the paper's central result. It converts the leakage gap from a
+description into an explanation: under a random or chemistry-grouped split the
+model is largely recognising molecules, and the apparent accuracy is the
+recognition rather than the chemistry.
+
+\subsection{The result is not an artefact of the blocking}
+\label{sec:p1:res:blocking}
+
+The block definition is the one substantively arbitrary choice in the
+comparability layer. Repeating the comparison under five definitions
+(Table~\ref{tab:blocking}, Figure~\ref{fig:blocking}) spans 32 to 57 blocks
+while retaining essentially every row, and the gap between the
+chemistry-grouped and study-level splits remains between $+0.274$ and $+0.356$
+throughout. Neither split moves by more than $0.05$ across the whole range.
+
+The definition used gives the \emph{smallest} gap of the five, so the headline is
+not favoured by that choice: four alternatives would strengthen it. Adding dose
+on top of delivery target changes nothing, indicating that the partition has
+saturated.
+
+\begin{table}[htbp]
+\centering
+\caption[Blocking sensitivity]{Sensitivity to the block definition. Each row
+repeats the chemistry-grouped and study-level comparison under a progressively
+finer block definition, aggregated by study throughout as in
+Table~\ref{tab:grid}. The definition used, marked, gives the smallest gap of
+the five.}
+\label{tab:blocking}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Block definition} & \textbf{Blocks (grouped / LOSO)} & \textbf{Grouped $\rho$} & \textbf{LOSO $\rho$} & \textbf{Gap} \\
+\midrule
+Publication only              & 32 / 34 & 0.584 & 0.227 & 0.356 \\
+$+$ endpoint                  & 35 / 39 & 0.566 & 0.223 & 0.343 \\
+$+$ model $+$ cargo (used)    & 44 / 52 & 0.535 & 0.261 & \textbf{0.274} \\
+$+$ delivery target           & 47 / 57 & 0.550 & 0.213 & 0.338 \\
+$+$ dose                      & 47 / 57 & 0.550 & 0.213 & 0.338 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{figs/fig4_blocking_sensitivity}
+\caption[Blocking sensitivity]{\textbf{The gap survives every block
+definition.} Chemistry-grouped and study-level splits under five block
+definitions spanning 32 to 57 blocks while retaining essentially every
+experiment. Arrows and labels give the gap. The definition used throughout gives
+the smallest gap of the five.}
+\label{fig:blocking}\end{figure}
+
+\subsection{Chemistry matters; formulation does not}
+\label{sec:p1:res:ablation}
+
+Withholding feature blocks in turn, and comparing on folds that both
+configurations could score (Table~\ref{tab:ablation_paired},
+Figure~\ref{fig:ablation}), removing formulation entirely costs $+0.001$ --- the
+full model is better in 18 of 34 folds, which is a coin flip. Removing structure
+costs $+0.164$ on the 14 folds a formulation-only model can score, or $+0.136$
+on the 15 it can score with context retained in structure's place. The two
+drops rest on different fold sets, for the reason given below, and are not two
+measurements of one quantity.
+
+Pairing is necessary here. Formulation-only and structure-free configurations
+score 14 and 15 folds against the full model's 34
+(Table~\ref{tab:ablation_marginal}), because their features vary
+little within a block and their predictions approach a constant, leaving the
+within-block correlation undefined. The folds they can score are systematically
+the easier ones --- the full model's median on those subsets is $0.353$ and
+$0.458$ rather than its overall $0.261$ --- so a marginal comparison would
+understate the contribution of structure.
+
+\begin{table}[htbp]
+\centering
+\caption[Feature ablation, marginal]{Feature ablation, marginal. Scored fold
+counts in parentheses, aggregated by study throughout as in
+Table~\ref{tab:grid}. The formulation-only and formulation-plus-context
+configurations score far fewer studies than the full model under every split,
+and those they can score are systematically the easier ones, which is why the
+paired comparison in Table~\ref{tab:ablation_paired} is the one used in the
+text.}
+\label{tab:ablation_marginal}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Features} & \textbf{Random} & \textbf{Grouped by chemistry} & \textbf{Leave one study out} \\
+\midrule
+Structure $+$ formulation & $+0.677$ (34) & $+0.535$ (32) & $+0.261$ (34) \\
+Structure only            & $+0.692$ (34) & $+0.520$ (32) & $+0.294$ (34) \\
+Formulation only          & $+0.320$ (13) & $+0.216$ (12) & $+0.212$ (14) \\
+Formulation $+$ context   & $+0.325$ (14) & $+0.301$ (13) & $+0.213$ (15) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[Feature ablation, paired]{Feature ablation, paired on the folds both
+configurations scored. Drop is the median of the per-fold differences, not the
+difference of the two medians; the median is not additive, so removing
+formulation yields a drop of $+0.001$ even though the ablated median
+($0.294$) exceeds the full median ($0.261$). The final column gives the number
+of paired folds on which the full model scored higher.}
+\label{tab:ablation_paired}
+\footnotesize
+\begin{tabular}{@{}llcccc c@{}}
+\toprule
+\textbf{Removed} & \textbf{Remaining} & \textbf{Paired folds} & \textbf{Full $\rho$} & \textbf{Ablated $\rho$} & \textbf{Drop} & \textbf{Full better in} \\
+\midrule
+Formulation & Structure only          & 34 & 0.261 & 0.294 & $+0.001$ & 18/34 \\
+Structure   & Formulation only        & 14 & 0.353 & 0.212 & $+0.164$ & 9/14 \\
+Structure   & Formulation $+$ context & 15 & 0.458 & 0.213 & $+0.136$ & 9/15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\textwidth]{figs/fig5_ablation}
+\caption[Feature ablation]{\textbf{Removing formulation costs nothing; removing
+structure costs a great deal.} Within-block Spearman with feature blocks
+withheld. Formulation-only and formulation-plus-context configurations score
+fewer folds, because their predictions approach a constant within a block;
+comparisons in the text are made on paired folds rather than on these
+marginals. The single-fold splits are plotted as medians over blocks rather
+than over studies, so the chemistry-grouped bar reads $0.546$ where
+Figure~\ref{fig:leakage} and Table~\ref{tab:grid} read $0.535$; the comparison
+made within this figure is unaffected by that choice.}
+\label{fig:ablation}\end{figure}
+
+\subsection{Partitioning delivery variance}
+\label{sec:p1:res:variance}
+
+Variance components fitted on the magnitude response give different partitions
+on the two scale bases. Under $\log_2$ ratio (3{,}490 experiments, 46 blocks,
+1{,}986 lipids, 19 publications) the study term is $49.5\%$ and lipid identity
+$7.3\%$; under native-base log difference (18{,}665 experiments, 37 blocks,
+7{,}242 lipids, 15 publications) the study term is $35.7\%$ and lipid identity
+$40.0\%$.
+
+These are not two estimates of the same quantity. Scale basis is a property of
+the endpoint, so a study contributes to one basis or the other rather than to
+both: the two models are fitted on different studies, different endpoints and
+different libraries, the 19 and 15 publications together accounting for the 34
+in the benchmark. Both fits converged, but convergence establishes only that
+each is well defined on its own subset. It does not identify the
+lipid-versus-study partition, because the contrast between the two bases is
+confounded with the change in study composition that accompanies it. We
+therefore report both and draw no conclusion about which partition is correct.
+What the two agree on is that the study term is substantial either way: between
+study variance is of the same order as the molecular term at minimum, and
+roughly seven times larger under $\log_2$ ratio.
+
+Placing the two analyses on common ground resolves the apparent conflict with
+Section~\ref{sec:p1:res:ablation}. Measured as incremental $R^2$ under a random
+split with the magnitude response, block identity alone explains $R^2 = 0.536$
+under $\log_2$ ratio against $0.457$ for structure, while under log difference
+structure explains $0.500$ against $0.278$ for block. The ablation therefore
+reproduces the variance decomposition independently on both bases: the two
+routes agree with each other, and the difference between bases is a property of
+which studies each covers.
+
+Formulation is negligible on every route. Added to block and structure together
+it contributes $+0.020$ and $+0.042$ incremental $R^2$ on the two bases,
+consistent with the $+0.001$ from the rank-based ablation.
+
+The apparent disagreement between the rank and magnitude analyses is not a
+contradiction but a consequence of what each can see. A within-block rank has the
+between-block term normalised away before the model receives it, so a rank-based
+analysis is blind to the study effect by construction and speaks only to what
+varies inside a block. Within a block, chemistry dominates formulation on both
+bases and both metrics. Between blocks, the study effect is comparable to or
+larger than chemistry, with the balance depending on the studies covered.
+
+\subsection{Statistical basis}
+\label{sec:p1:power}
+
+The fold-size threshold excludes three of 37 study folds in the luminescence set
+(24, 10 and 4 experiments; 38 in total, $0.15\%$ of the data) and eight of 47
+across all endpoint classes ($0.41\%$). The excluded folds are small rather than
+systematically different.
+
+Conclusions do not depend on where that threshold falls
+(Figure~\ref{fig:S3}). Raising it
+from no filter to 200 experiments and 40 lipids discards 40\% of folds and moves
+the median from $+0.261$ to $+0.247$, passing through $+0.276$. The
+interquartile range narrows as the threshold rises, indicating that small folds
+contribute noise rather than bias.
+
+Bootstrapping over studies rather than rows, the mean across 34 folds is
+$+0.324$ with a 95\% interval of $[+0.190, +0.460]$, and the probability that the
+mean exceeds zero is $1.0000$. The fold-level standard deviation is $0.408$,
+giving a standard error of $0.070$; a difference of approximately $0.20$ in mean
+correlation is detectable at 80\% power.
+
+That figure bounds what this benchmark can support. The leakage gap, $0.677$
+against $0.261$, is comfortably within it. A difference of the size separating
+two model architectures is not, and is not claimed.
+
+The resolution is different on the thirteen zero-overlap studies, which is
+where the representation question of Section~\ref{sec:p1:future} would be
+settled. Those folds vary far less than the benchmark as a whole, with a
+fold-level standard deviation of $0.196$ against $0.408$, because they are all
+close to zero; a shift of $0.152$ in their mean is detectable at 80\% power. A
+representation that moved them from the $-0.086$ reported here to even $+0.40$
+would exceed that threshold threefold. What this benchmark cannot do is rank
+architectures against one another; what it can do is see a representation that
+crosses a library boundary.
+
+\subsection{Sensitivity of the comparability layer}
+\label{sec:p1:res:sensitivity}
+
+Where a block contains more than one anchor, re-anchoring against each in turn
+leaves the within-block ordering unchanged in every case examined
+($\rho = 1.0000$; Figure~\ref{fig:S2}, Table~\ref{tab:anchor}). The magnitude
+response is affected: the
+median anchor-relative value shifts by up to $3.6$ $\log_2$ units between
+anchors. Rank-based conclusions are therefore invariant to the anchor choice,
+while the variance decomposition is conditional on it.
+
+Of the 88 tier-A blocks, 28 are anchored by one of the fifteen verified
+benchmark lipids and the remaining 60 by a recurrent fallback anchor; only the
+former support the spot-check, since only there is the alternative anchor also
+a reference compound. Six of those 28 hold more than one reference lipid and at
+least ten experiments; the remaining multi-anchor blocks hold two to five
+experiments and are not informative. This is a spot-check reported with its
+sample size, not a systematic analysis.
+
+% =====================================================================
+% SUPPLEMENTARY FIGURES
+% Move this block into the Supplementary Information file. It is kept
+% here only so the document compiles with every \ref resolved; left in
+% place, these three number as ordinary figures rather than S1--S3.
+% The \thefigure redefinition below produces the S-prefixed numbering
+% and must sit after the last main-text float.
+% =====================================================================
+
+\clearpage
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{table}[htbp]
+\centering
+\caption[Anchor sensitivity]{Anchor sensitivity spot-check on the six tier-A
+blocks holding more than one reference lipid and at least ten experiments. All
+rows are on the $\log_2$ ratio basis. $\dagger$ marks the anchor selected by
+the preference order. The median anchor-relative value shifts by up to $3.6$
+$\log_2$ units between anchors within a block, while the correlation against
+the rank response is $1.0000$ in every case.}
+\label{tab:anchor}
+\footnotesize
+\begin{tabular}{@{}llrlrr@{}}
+\toprule
+\textbf{Block} & & \textbf{$n$} & \textbf{Anchor} & \textbf{Median rel.} & \textbf{$\rho$ vs.\ rank} \\
+\midrule
+\texttt{05200881f0dd} & $\dagger$ & 18 & C12-200       & $-0.003$ & 1.0000 \\
+\texttt{05200881f0dd} &           & 18 & DOTAP         & $+0.027$ & 1.0000 \\
+\texttt{05200881f0dd} &           & 18 & DODAP         & $+0.866$ & 1.0000 \\
+\addlinespace
+\texttt{310abaf76e67} & $\dagger$ & 24 & DLin-MC3-DMA  & $+2.636$ & 1.0000 \\
+\texttt{310abaf76e67} &           & 24 & SM-102        & $-0.948$ & 1.0000 \\
+\addlinespace
+\texttt{456ba40b7eb5} & $\dagger$ & 56 & DLin-MC3-DMA  & $+0.051$ & 1.0000 \\
+\texttt{456ba40b7eb5} &           & 56 & DLin-KC2-DMA  & $-0.002$ & 1.0000 \\
+\texttt{456ba40b7eb5} &           & 56 & DLinDMA       & $+0.064$ & 1.0000 \\
+\texttt{456ba40b7eb5} &           & 56 & DLin-KC2-DMA  & $+0.004$ & 1.0000 \\
+\texttt{456ba40b7eb5} &           & 56 & DLin-KC2-DMA  & $-0.026$ & 1.0000 \\
+\addlinespace
+\texttt{d20366d9b724} & $\dagger$ & 18 & C12-200       & $-0.147$ & 1.0000 \\
+\texttt{d20366d9b724} &           & 18 & DOTAP         & $+2.724$ & 1.0000 \\
+\texttt{d20366d9b724} &           & 18 & DODAP         & $+2.402$ & 1.0000 \\
+\addlinespace
+\texttt{d9eb61f6ee2e} & $\dagger$ & 17 & C12-200       & $-1.418$ & 1.0000 \\
+\texttt{d9eb61f6ee2e} &           & 17 & DLin-MC3-DMA  & $-1.582$ & 1.0000 \\
+\texttt{d9eb61f6ee2e} &           & 17 & 5A2-SC8       & $+0.899$ & 1.0000 \\
+\addlinespace
+\texttt{f757c28f1f0f} & $\dagger$ & 22 & DLin-MC3-DMA  & $-1.384$ & 1.0000 \\
+\texttt{f757c28f1f0f} &           & 22 & SM-102        & $-1.392$ & 1.0000 \\
+\texttt{f757c28f1f0f} &           & 22 & ALC-0315      & $-0.984$ & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\textwidth]{figs/figS1_endpoint_uniqueness}
+\caption[Endpoint-name uniqueness]{\textbf{Endpoint names do not travel between
+studies.} Distribution of the number of publications reporting each mRNA
+endpoint name (log scale). 269 of 273 names appear in exactly one publication.}
+\label{fig:S1}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figs/figS2_anchor_sensitivity}
+\caption[Anchor sensitivity]{\textbf{Anchor choice moves magnitude but not
+ordering.} Left: median anchor-relative value under each available anchor, for
+the six benchmark-anchored blocks holding more than one reference lipid and at
+least ten experiments. Green marks the anchor selected by the preference order.
+Right: Spearman correlation against the rank response, which is $1.0000$ in
+every case.}
+\label{fig:S2}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{figs/figS3_threshold_sensitivity}
+\caption[Threshold sensitivity]{\textbf{Conclusions do not depend on the
+fold-size threshold.} Median and interquartile range of per-study Spearman as
+the minimum fold size is raised. Raising it until 40\% of folds are discarded
+moves the median only between $+0.247$ and $+0.276$.}
+\label{fig:S3}\end{figure}

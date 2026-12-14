@@ -1,0 +1,149 @@
+\section{Methods}
+\label{sec:methodology}
+
+This section describes the construction of a unified, provenance-preserving database of LNP formulations, their physicochemical characterisation, and their measured biological activity. The database consolidates data across cargo classes and studies to support cross-cargo, cross-study comparison. The resulting resource is described in Results (Section~\ref{sec:results:overview}).
+
+\subsection{Design principles}
+\label{sec:methodology:designgoals}
+
+\begin{enumerate}
+  \item \label{goal:mlfit} \textbf{ML applicability.} Every field a structure-property model would consume, component identities as canonical structures, mole/mass ratios, process parameters, physicochemical readouts, and both a raw and a normalised efficacy value, is stored so a feature matrix can be produced by query rather than re-parsing.
+  \item \label{goal:provenance} \textbf{Full provenance.} Every row traces back to the file and publication it came from, following standard FAIR data-stewardship practice \cite{Wilkinson2016FAIR}.
+  \item \label{goal:printedonly} \textbf{Printed values only.} A value is entered only if it appears as text or in a table in the source. A value read off a bar or point in a figure is left null.
+  \item \label{goal:dedup} \textbf{Entity-level deduplication, with a shipped default resolution.} Lipids are deduplicated on canonical SMILES and cross-matched on InChIKey, publications on DOI, and candidate formulation-level duplicates are flagged with a stated match confidence rather than merged automatically, since unflagged duplicates would double-count formulations and let near-identical entries appear in both training and test splits \cite{Wallach2018Memorization}. Because a resource that only flags is harder to use than one that resolves, a default resolution policy is shipped alongside the flags (Section~\ref{sec:methodology:dedup_policy}), so that a user who needs one canonical row per recipe gets it without writing their own rule.
+  \item \label{goal:cargo} \textbf{Deliberate RNP/protein-cargo curation.} RNP and protein studies were curated by hand, alongside the mRNA aggregates, specifically to bring cross-cargo comparison to a usable sample size (Table~\ref{tab:results:cargo}, Results).
+\end{enumerate}
+
+\subsection{Literature curation and source selection}
+\label{sec:methodology:sources}
+
+A candidate source was included only if it reported at least one of two kinds of record: (i) \textbf{physicochemical characterisation}, particle size, PDI, zeta potential, or encapsulation efficiency, for a formulation whose lipid components and ratios were identifiable; or (ii) \textbf{efficacy data} from an \emph{in vitro} or \emph{in vivo} delivery experiment, expression, knockdown, editing frequency, biodistribution, tied to an identifiable formulation. Both are subject throughout to the printed-values-only rule (design principle~\ref{goal:printedonly}). A source was excluded if its formulations could not be resolved to component lipids, if all its quantitative values existed only in figures, or if it duplicated a dataset already included from a more primary source. The complete list of source datasets, their cargo coverage, and per-table record counts are reported in Results (Table~\ref{tab:results:sources}).
+
+%,------------------------------------------------------------------
+\subsection{Database schema}
+\label{sec:methodology:schema}
+
+\begin{figure}[ht!]
+ \centering
+ \includegraphics[width=\textwidth]{figs/er_lnp_db.png}
+ \caption[Unified LNP database schema]{Entity-relationship diagram of the unified LNP database. Deduplicated entity tables (\texttt{lipids},
+  \texttt{publications}) are referenced by \texttt{formulations};
+  \texttt{physicochemical\_measurements} and \texttt{experiments} reference \texttt{formulations}. Every table carries a \texttt{source\_dataset} key into \texttt{source\_datasets}.}
+ \label{fig:methodology:schema}
+\end{figure}
+
+The schema (Figure~\ref{fig:methodology:schema}) is a normalised relational design organised around deduplication. Lipids and publications are deduplicated entities (Section~\ref{sec:methodology:cheminformatics}), formulations reference them, and measurements and experiments in turn reference formulations, with every row carrying a \texttt{source\_dataset} tag. Formulations from different sources whose ionizable lipid shares a full InChIKey are automatically flagged as candidate duplicates in a \texttt{formulation\_crossref} table rather than merged. Formulations suspected identical on other grounds (matching ratio, manual inspection) are added to the same table by a separate manual-review step.
+
+\paragraph{Known schema limitation: single-slot lipid roles.}
+\label{sec:methodology:schema_limit}
+\texttt{formulations} carries one lipid foreign key per functional role (ionizable, helper, sterol, PEG, and one generic fifth component) rather than a variable-length component list. This fixes the arity of a formulation at five lipids and, more consequentially, cannot represent two distinct lipids occupying the \emph{same} role: a blend of two helper phospholipids, or the dual-ionizable-lipid compositions that COMET's LANCE dataset was built to cover \cite{Chan2025COMET}, must either be forced into one slot or split across the fifth-component slot, which then no longer means what it means elsewhere. The limitation is live in the present data rather than hypothetical: 558 formulations populate the fifth-component slot and 292 fill all five, including the 81 SORT-style five-component formulations of Cheng et al.\ \cite{cheng2020}, where the fifth lipid is a functional targeting component and not a second instance of an existing role. A component-list design (a \texttt{formulation\_components} table keyed by (\texttt{formulation\_id}, \texttt{lipid\_id}, \texttt{role}, \texttt{mol\_pct})) removes the restriction at the cost of making the common four-component query a join rather than a row read. The present schema was chosen for the latter, and the trade-off is recorded here so that users building feature matrices over multi-lipid-per-role formulations know the representation is lossy for those rows. Role-level mol\% is preserved in every case; what is lost is the identity split within a shared role.
+
+\texttt{physicochemical\_measurements} and \texttt{experiments} are single wide tables with nullable typed columns (size, PDI, zeta, EE\%, dose, route, model, delivery target, $\ldots$), since no two studies report the same set of measurements. Measurements and experiments are kept separate from the formulation recipe so a single recipe can carry multiple batches, replicates, or initial-versus-validation runs without duplication. Wide ML feature blocks are kept out of the relational core. AGILE-style descriptor tables sit in a separate \texttt{lipid\_descriptors\_*} table keyed by \texttt{lipid\_id}, with the long tail of descriptors stored as JSON, and SAXS curves (millions of $(q, I)$ points) are kept as files with only metadata in the database, so adding a paper doesn't altering an existing table.
+
+\subsection{Duplicate flagging and the default resolution policy}
+\label{sec:methodology:dedup_policy}
+
+Two mechanisms populate \texttt{formulation\_crossref}. An automatic rule flags pairs of formulations from \emph{different} sources whose ionizable lipid shares a full InChIKey; a separate manual-review step adds pairs suspected identical on other grounds. The automatic rule is deliberately loose, since its purpose is to surface candidates for inspection, and its match confidence is recorded on every row.
+
+Two properties of what it yields need stating, because they determine how the table should be used. First, because the rule matches on ionizable-lipid identity alone, a connected component of flagged pairs is the set of all formulations built on one popular ionizable lipid, not a set of duplicate recipes: the largest component holds 2{,}302 members. The table is therefore a candidate list, not a resolution, and collapsing it directly would destroy legitimately distinct formulations. Second, because the rule is restricted to cross-source pairs, it cannot see duplicate recipes that a single source reports more than once, which is where nearly all of them are.
+
+The shipped default policy therefore defines a duplicate recipe by composition rather than by lipid identity. Two formulations are duplicates when they name the same lipid in all four principal roles (matched on full InChIKey, with an unpopulated role matching only another unpopulated role) \emph{and} their ionizable, helper, sterol and PEG mol\% each agree to within $0.5$~mol\%. Within each resulting set one representative is kept, preferring in order: a primary-literature source over an aggregated repository, a row carrying physicochemical characterisation, a row carrying linked experiments, and the earliest publication year, with the formulation identifier as a final deterministic tie-break. Collapsing re-points the experiments and measurements of the removed rows onto the representative rather than discarding them, so no readout is lost; the policy reduces the number of formulation rows, not the amount of evidence. Counts and the policy's effect on the cross-cargo contrast are reported in Section~\ref{sec:results:duplicates}.
+
+The policy is a default, not a correction. It is applied as a published sensitivity analysis and shipped as a script, while the distributed database retains every row and every flag, so a user who disagrees with the $0.5$~mol\% tolerance or the representative-preference order can substitute their own.
+
+\subsection{Data extraction and loading pipeline}
+\label{sec:methodology:ingestion}
+
+Because sources share no common format, each one has its own loader script, which resolves each lipid to a canonical SMILES and inserts the corresponding information into the database. Free-text fields (\texttt{model\_type}, \texttt{delivery\_target}, \texttt{mixing\_method}, \texttt{cargo\_type}) are inserted verbatim at this stage. \texttt{cargo\_type} is later mapped onto a controlled taxonomy (Section~\ref{sec:methodology:cargo}).
+
+\subsection{Cargo-type classification}
+\label{sec:methodology:cargo}
+
+The verbatim \texttt{cargo\_type} strings ($>150$ distinct values, e.g.\ 'RNP (Cas9 protein + sgAi9 sgRNA)', 'Cas9 RNP + Cy5.5-sgTOM') are mapped by a single rule-based function onto a controlled taxonomy. The resulting taxonomy and current counts are reported in Results (Table~\ref{tab:results:cargo}).
+
+\subsection{Data quality assurance and provenance verification}
+\label{sec:methodology:qa}
+
+Each physicochemical variable was screened for values outside physically plausible ranges and for study-level clusters of extreme values. Every flagged record was confirmed against its source or corrected. Two clusters were confirmed as genuine rather than transcription errors and retained: the Haley 2025 \cite{haley2025} C16 ionizable-lipid formulations that aggregate to $>1{\mu}m$ (Figure~\ref{fig:methodology:qa_outliers}a), and the Lu 2025 DOTAP \cite{lu2025} cationic series with strongly positive zeta potential (Figure~\ref{fig:methodology:qa_outliers}c). Their influence on the cargo contrast is tested directly by the leave-one-source-out analysis of Section~\ref{sec:methodology:stats} (outcome in Section~\ref{sec:discussion:heterogeneity}).
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\textwidth]{figs/phys_dists_by_source.png}
+ \caption[QA-flagged source vs.\ all others]{Physicochemical measurement distributions by source. (a) Particle size by source: \texttt{haley2025\_acsnano\_lung\_rnp} ($n=33$) vs.\ all other 26 sources pooled ($n=2{,}114$). 39 points $>$1{,}000~nm off-scale. (b) Polydispersity index by source, all 22 sources pooled ($n=1{,}873$). (c) Zeta potential by source: \texttt{lu2025\_spleen\_tropic\_lnp} ($n=30$) vs.\ all other 14 sources pooled ($n=1{,}047$). (d) Encapsulation efficiency by source, all 18 sources pooled ($n=1{,}235$).}
+ \label{fig:methodology:qa_outliers}
+\end{figure}
+
+%,------------------------------------------------------------------
+\subsection{Cheminformatics processing}
+\label{sec:methodology:cheminformatics}
+
+\subsubsection{Canonical SMILES standardisation.}
+Each incoming lipid SMILES is parsed, run through RDKit's MolStandardize normaliser and uncharger, and re-serialised to a canonical SMILES. This canonical form is the UNIQUE key on \texttt{lipids}, so lipids that differ only in salt form, protonation, or atom ordering across sources collapse to one entity at ingest.
+
+\subsubsection{InChIKey generation and cross-dataset matching.}
+A full InChIKey is computed for every standardised structure. Exact matches establish cross-dataset identity, and shared 14-character skeleton keys establish near-identity (same skeleton, differing stereochemistry or isotopes). These matches populate the lipid-level cross-reference used to prevent lipid leakage across benchmark splits and to backfill \texttt{common\_name} against SwissLipids.
+
+\subsubsection{Molecular property handling.}
+A standard set of RDKit descriptors: molecular weight, MolLogP, polar surface area, H-bond donor/acceptor counts, rotatable bonds, ring count, formal charge, are computed from the standardised structure and stored in \texttt{lipids}. A separate \emph{measured} molecular weight is populated only when the source reports mass-spectrometry data, keeping computed and experimental values distinct.
+
+\subsubsection{Three-dimensional conformer generation.}
+A single 3D conformer is generated per lipid using ETKDGv3 distance geometry, with a random-coordinate re-embed on failure, and registered in \texttt{lipid\_structure\_files}. Coverage reached 25{,}402/25{,}538 ionizable lipids ($99.5\%$), with near-complete coverage of helper and sterol lipids and markedly lower coverage of PEG-lipids (Figure~\ref{fig:supp:structure_coverage}). The denominator folds the five lipids carrying a qualified ionizable label (\texttt{ionizable (structure unconfirmed)}, $n=4$; \texttt{ionizable (protonatable, pH-dependent)}, $n=1$) into the parent class; the bare string \texttt{lipid\_class = 'ionizable'} returns $25{,}533$. Both numbers are correct under their own definition and the folded one is used throughout, including in Figure~\ref{fig:supp:lipid_class}, because only the folded classes sum to the $25{,}687$ LNP-relevant total.
+
+\subsection{Statistical analysis}
+\label{sec:methodology:stats}
+
+The primary analysis is the mRNA-versus-RNP contrast across four physicochemical measures: particle size, PDI, zeta potential, and encapsulation efficiency. Formulations are grouped via the persisted \texttt{cargo\_class} column, assigned to mRNA or RNP if linked to at least one experiment of that class and not the other. A 'not RNP' baseline was rejected, since it would fold siRNA, ASO, plasmid, and tracer formulations into 'mRNA' and dilute the comparison. Each measure is first compared with the Mann-Whitney $U$ test and rank-biserial correlation effect size, run as a family of four tests with Bonferroni correction ($p \times 4$, capped at 1) at $\alpha = 0.05$. That test assumes independent records, which the next subsection demonstrates these are not, so it is reported only as the comparison the source-adjusted analysis corrects, and not as a result of this work. Every inference drawn below rests on the adjusted estimates.
+
+\subsubsection{Accounting for source clustering}
+Those tests assume independent records, but records cluster by source study, and cargo class is close to confounded with source. Only two source datasets contribute both cargo groups, and only one does so for encapsulation efficiency. Each contrast was therefore repeated as $y \sim \text{cargo} + (1 \mid \texttt{source\_dataset})$ by restricted maximum likelihood. Records were collapsed to one median per formulation so that heavily replicated formulations do not dominate. Particle size was modelled on $\log_{10}$ because it is strongly right-skewed and bounded below by zero. Significance was judged by a $t$-test on the cargo coefficient with $\text{df} = n_{\text{sources}} - 2$, used in place of the Wald $z$ because the latter is anticonservative with this few clusters. The intraclass correlation was reported alongside. The same procedure was applied to the four composition measures. A Mann-Whitney test on per-source medians accompanies each model. It discards within-source information but is insensitive to unequal numbers of records per source.
+
+\subsubsection{Separating within-source from cross-study evidence}
+The random-intercept model draws on two kinds of evidence: cross-study comparison between sources contributing only one cargo group, which assumes source intercepts are exchangeable with respect to cargo, and within-source comparison in the sources carrying both groups, which requires no such assumption (the exchangeability assumption itself is examined in Section~\ref{sec:discussion:heterogeneity}). The per-source Mann-Whitney test above draws on the same cross-study evidence as the mixed model, so it is not independent corroboration of it.
+
+The two kinds of evidence were accordingly estimated separately. The within-source contrast was computed under four specifications of increasing pooling: (a) a Welch $t$-test within each dual-cargo source independently, which assumes neither homoscedasticity nor pooling, (b) the dual-cargo sources only with \texttt{source\_dataset} as a \emph{fixed} effect, (c) specification (b) with HC3 heteroscedasticity-robust standard errors, appropriate because the matched arms are strongly unbalanced and unequal in spread, and (d) all records with \texttt{source\_dataset} as a fixed effect, which discards every cross-source comparison while estimating residual variance from the full sample. Because a fixed source effect absorbs all between-source variation, specification (d) identifies the cargo coefficient from the dual-cargo sources alone, and its point estimate is expected to equal that of (b) exactly. This equality is reported as a check that no cross-study evidence enters the within-source estimate. Coefficients from these models are differences in means, descriptive median differences are reported alongside them, and the two differ because the arms are skewed and unbalanced.
+
+\subsubsection{Leave-one-source-out sensitivity}
+To test whether any single source carries a result, and to assess the stability of a REML fit over 11 to 19 clusters, each mixed model was refitted once per source with that source withheld, recording the coefficient, interval and cluster-df $p$-value at each refit. The jackknife bears on influence and on small-cluster stability only. It does not test exchangeability. With roughly a twentieth of the cross-study evidence per source, stability under single-source deletion is the expected outcome whether or not the cross-study comparison is confounded, and it is not reported as evidence against confounding. Sample sizes, statistics, and outcomes for all of the above are reported in Section~\ref{sec:results:contrast}, with per-source jackknife values in Table~\ref{tab:supp:loso}.
+
+\subsubsection{Cluster permutation test}
+The cluster-df $t$-test is a small-sample correction to an asymptotic result, and its adequacy at 11 to 19 clusters is not guaranteed. An empirical null was therefore constructed by permutation. Cargo is a property of the source rather than of the record, so the label was permuted at source level and permuting record-wise would destroy the clustering the analysis exists to respect and yield a null far too narrow. The sources carrying both cargo groups were held fixed, since their within-source structure is evidence rather than part of the cross-study comparison under test, and the cargo assignment was permuted among the single-cargo sources with the number of mRNA-only and RNP-only sources preserved. The model was refitted on each of $5{,}000$ permutations (seed $20261016$) and the two-sided $p$-value taken as the proportion of permuted $|\beta|$ at least as large as the observed, with the usual $+1$ correction for the observed labelling. Because the dual-cargo sources are held fixed, this null is centred on the within-source effect rather than on zero, and the test is accordingly a test of whether the cross-study comparison contributes beyond the matched evidence, not of whether the total effect differs from zero.
+
+\subsubsection{Separating cargo from mixing method}
+\label{sec:methodology:joint}
+Mixing method is the largest procedural difference between the cargo groups and is itself associated with particle size, so the cargo coefficient could in principle be a mixing-method coefficient in disguise. Each contrast was therefore refitted with cargo and mixing method as \emph{joint} fixed predictors, $y \sim \text{cargo} + \text{mixing} + (1 \mid \texttt{source\_dataset})$, using the harmonised \texttt{mixing\_method\_clean} vocabulary (Section~\ref{sec:methodology:ingestion}). Methods contributing fewer than ten records to a given measure were collapsed to a single \texttt{other} level so the fixed effect stays estimable, and records with no reported method were retained as an explicit \texttt{<unreported>} level rather than dropped, since dropping them would discard most of the RNP arm. Because missingness is itself informative here, the model was additionally refitted on the subset of records that do report a method. The quantity of interest is the change in the cargo coefficient on adding the mixing term, reported in Section~\ref{sec:results:joint}.
+
+\subsubsection{Restricting to characterisation-complete sources}
+\label{sec:methodology:charrestrict}
+Physicochemical characterisation is reported for $59.8\%$ of RNP-linked formulations against $2.7\%$ of mRNA-linked ones, so a sceptic can reasonably ask whether the contrast compares two differently selected literatures rather than two cargo classes. Characterisation is close to a source-level property, so the source random intercept should absorb it; that argument was tested rather than asserted. Each source was scored by the fraction of the formulations it contributes that carry at least one physicochemical record, and each model was refitted on the sources at or above a coverage threshold swept over $0$, $25$, $50$, $75$, $90$ and $100\%$. At the $100\%$ threshold every retained source characterises everything it contributes, so the asymmetry is removed by construction. The restriction also removes sources, and therefore clusters, so the coefficient and the interval are read separately: a stable coefficient with a widening interval indicates lost power rather than a changed estimate.
+
+\subsubsection{Sensitivity to the unlabeled cargo class}
+\label{sec:methodology:unlabeled}
+$2{,}092$ experiments carry \texttt{cargo\_class = 'unlabeled'}, meaning the source states no cargo for that record. These are excluded from the mutually exclusive grouping. To bound what their exclusion could be hiding, every formulation whose linked experiments are \emph{all} unlabeled was forced into the mRNA arm and each model refitted. This is a deliberate worst case rather than an estimate: the unlabeled records come predominantly from sources whose cargo is known at study level and is not mRNA, so assigning them to mRNA inflates that arm with records that mostly do not belong to it.
+
+\subsubsection{Sensitivity to duplicate resolution}
+\label{sec:methodology:dedup_sens}
+Each model was refitted after applying the default duplicate-resolution policy of Section~\ref{sec:methodology:dedup_policy}, which removes the non-representative members of every strict duplicate set. Since resolution can only remove records, this tests whether the published contrast depends on repeated recipes being counted more than once.
+
+\subsubsection{Characterised versus uncharacterised formulations}
+Because physicochemical characterisation is reported for a minority of formulations, formulations carrying at least one physicochemical record were compared against those carrying none, on contributing source, cargo class, and the four lipid-composition measures. Composition was compared by Mann-Whitney $U$ with rank-biserial effect size, as elsewhere. The source comparison is close to tautological, characterisation being largely a property of the source, and is reported for the magnitude of the effect rather than its significance. The composition comparison tests whether the characterised subset is compositionally representative of the database, which nothing in the curation procedure guarantees.
+
+\subsection{Data, code, and software availability}
+\label{sec:methodology:software}
+
+\subsubsection{Release, licence, and versioning}
+The release accompanying this paper is \textbf{v1.0.0}, deposited as an immutable archive comprising the SQLite database, a per-table CSV export, the schema definition, and every loader and analysis script. Archive DOI: \texttt{[TO BE MINTED ON ACCEPTANCE]}; a concept DOI resolves to the latest release. Development repository: \texttt{[REPOSITORY URL]}.
+
+Database content is released under \textbf{CC BY 4.0} and all code under the \textbf{MIT licence}. Values transcribed from primary literature are facts rather than creative expression and are redistributed as such; every row carries the DOI of its source publication, so the original can be cited directly. The aggregated resources re-ingested here (SwissLipids, LNPDB, LNP Atlas, LNP\_ML, the AGILE and iPhos pools) retain their own upstream licences, which are recorded per source in \texttt{source\_datasets}.
+
+Releases follow semantic versioning applied to the \emph{schema} rather than the content. A \textsc{major} increment is a breaking schema change: a table or column removed or renamed, a type or meaning changed, or a controlled-vocabulary term redefined, so that queries written against the previous major version may stop working. A \textsc{minor} increment adds sources, rows, nullable columns, or vocabulary terms, leaving existing queries working and meaning the same thing while possibly returning more rows. A \textsc{patch} increment corrects existing values, from QA or provenance repair, with no schema or vocabulary change. Each release ships a changelog naming the sources added and the values corrected, and \texttt{source\_datasets.date\_added} makes the set of sources in any release recoverable from the file itself. Every analysis reported here pins v1.0.0; re-running against a later minor version will add records and may move the estimates.
+
+\subsubsection{Computational environment}
+The published numbers were produced under two environments. Data processing, deduplication, cheminformatics processing (SMILES standardisation, InChIKey generation, 3D conformer embedding), figure generation and the rank-based testing used Python 3.10.13 (RDKit 2022.09.5, pandas 1.5.3, numpy 1.26.4, matplotlib 3.10.8, SciPy 1.15.3). The mixed-effects, joint, within-source, leave-one-source-out and permutation analyses of Section~\ref{sec:methodology:stats} used Python 3.11.17 (statsmodels 0.15.0, SciPy 1.17.1, pandas 3.0.6, numpy 2.4.6), statsmodels being required for the random-intercept and fixed-effect fits.
+
+Reporting two environments and no container is not adequate for a resource paper, so the release supersedes both. It ships a single Conda specification (Python 3.11.17, RDKit 2025.09.6, statsmodels 0.15.0, pandas 3.0.6, numpy 2.4.6, SciPy 1.17.1, matplotlib 3.11.2) that runs every loader, every figure and every statistical analysis, together with a container image built from it and pinned by digest. The container sets single-threaded BLAS by default, since these analyses are small and uncontrolled thread allocation on shared hardware is their common failure mode.
+
+\subsubsection{Cross-version verification of the cheminformatics layer}
+\label{sec:methodology:chemverify}
+Because the original RDKit 2022.09.5 environment is no longer available, the stability of the cheminformatics layer across the version change was measured rather than assumed. A random sample of $5{,}000$ of the $25{,}547$ LNP-relevant lipids carrying a stored canonical SMILES (seed $20261207$) was re-standardised from its stored input SMILES under RDKit 2025.09.6, through the same normaliser-then-uncharger pipeline, and compared against the stored values. The full InChIKey was reproduced exactly for all $4{,}988$ lipids that both versions could process, with \emph{zero} disagreements; $12$ ($0.24\%$) are stored inputs that neither version parses and that carry a \texttt{standardization\_status} flag. Since the InChIKey is the key driving lipid deduplication, cross-dataset matching and benchmark-split leakage control, every identity-level result in this paper is invariant to the version change.
+
+The canonical SMILES string was reproduced for $4{,}951$ of $5{,}000$ ($99.02\%$). The $37$ disagreements are all multi-charge zwitterionic phosphatidyl lipids from the iPhos library, where the newer uncharger neutralises protonated amines and phosphate oxygens that the older one left charged. These are different strings for the same molecule: their InChIKeys agree in every case. A script re-running this check over all $619{,}313$ lipids rather than a sample is included in the release.

@@ -1,0 +1,23 @@
+{
+  "phases_done": [
+    "wei2020_register_source_and_publication",
+    "wei2020_load_lipids",
+    "wei2020_load_formulations",
+    "wei2020_load_experiments",
+    "wei2020_load_physicochem"
+  ],
+  "nl6c00040": {
+    "pub_id": 396,
+    "source_pub": true,
+    "lipids": true,
+    "formulations": true,
+    "physicochemical": true,
+    "experiments": true
+  },
+  "sort_paper.source_dataset": true,
+  "sort_paper.publication_id": 392,
+  "sort_paper.publication": true,
+  "sort_paper.lipids": true,
+  "sort_paper.formulations": true,
+  "sort_paper.experiments": true
+}

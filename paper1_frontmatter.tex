@@ -1,0 +1,145 @@
+% =====================================================================
+% Abstract, Introduction and Conclusions for Paper 1.
+% Rewritten against verified numbers. Scoped to the baselines actually
+% evaluated: no published LNP architecture was retrained under these
+% splits, and the text says so rather than implying otherwise.
+% =====================================================================
+
+\begin{abstract}
+Machine learning is increasingly applied to lipid nanoparticle (LNP) delivery,
+but models are typically evaluated with random or chemistry-grouped splits that
+allow a single screened library to span training and test sets. We construct a
+provenance-preserving comparability layer over 43 aggregated source datasets,
+resolving chemical identity, typing endpoints against their recorded value
+ranges, and equating studies through common anchor lipids. This yields 35{,}987
+standardised experiments, of which 88.4\% sit in assay blocks that admit a
+cross-lipid comparison. Evaluating standard baselines --- gradient boosting and
+ridge regression over Morgan fingerprints and molecular descriptors --- on
+24{,}545 reporter-luminescence experiments, within-block Spearman falls from
+$0.677$ under a random split to $0.261$ when whole studies are held out ($n =
+34$ studies), with scrambled-label controls at or near zero. The collapse is explained
+by chemical overlap: per-study transfer tracks the fraction of a study's lipids
+already present in training ($\rho = +0.890$), and the relationship is graded
+rather than a two-group contrast ($\rho = +0.664$ among the eleven partially
+overlapping studies). Every study scoring below zero is one that shares no
+chemistry with training; across those thirteen studies the mean is $-0.086$
+(95\% CI $-0.189$ to $+0.015$), indistinguishable from chance, though three of
+them score $+0.12$ to $+0.25$, so the dependence is graded rather than a clean
+split between two groups. Feature ablation attributes
+$+0.001$ to formulation ratios across all 34 study folds, and $+0.164$ to lipid
+structure on the 14 folds where a structure-free model can be scored at all. We
+do not evaluate published LNP architectures, whose training data lie inside this
+benchmark; the claim concerns evaluation protocol rather than any specific
+published model. Accuracy reported under random splits on aggregated LNP
+literature therefore substantially measures library recognition, and the
+protocol released here measures generalisation instead.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:p1:intro}
+
+Lipid nanoparticles (LNPs) are the leading non-viral platform for nucleic acid
+delivery, enabling clinical advances from mRNA vaccines to \textit{in vivo}
+CRISPR--Cas gene editing~\cite{Mitchell2021NonviralDelivery,Hou2021LNPmRNA,Pardi2018mRNA}.
+Despite their therapeutic impact, discovering novel ionizable lipids and
+optimising formulation parameters remain hindered by costly, trial-and-error
+experimental screens~\cite{Albertsen2022LNPComponents}, and by an incomplete
+mechanistic account of the steps that limit delivery, endosomal escape chief
+among them~\cite{Grau2024EndosomalEscape}. To bypass these empirical
+bottlenecks, the field has increasingly adopted machine
+learning~\cite{Kantesaria2026AINanocarriers}, ranging from deep neural networks
+in the AGILE platform~\cite{Xu2024AGILE} and language models in
+LipoBART~\cite{Moayedpour2024LipoBART} to directed message-passing neural
+networks~\cite{Witten2024LNPML} and aggregated repositories such as
+LNPDB~\cite{Collins2026LNPDB}.
+
+How such models are evaluated, however, determines what their reported accuracy
+means. Two features of this literature make evaluation unusually easy to get
+wrong. First, models are commonly assessed with random cross-validation or
+simple chemical splits, which allow identical or closely related lipid
+structures to appear on both sides of the
+partition~\cite{Xu2024AGILE,Witten2024LNPML,Collins2026LNPDB}; in broader ligand-classification benchmarks,
+such partitioning has been shown to reward memorisation rather than structural
+generalisation~\cite{Wallach2018Memorization}. Second, literature-aggregated datasets
+combine disjoint endpoints, unaligned measurement scales and study-private
+metadata without normalisation or common-item
+equating~\cite{Sharifi2022Standardizing,Song2026LNPAtlas}. Where study context or assay means are
+implicitly learnable, a model can report a high correlation while having learned
+the identity of the study rather than the chemistry of the lipid.
+
+Distinguishing these two possibilities requires infrastructure that this
+literature does not currently provide: a stable chemical identity across
+sources, endpoints typed on a known scale and orientation, and an evaluation
+split that respects study boundaries. We construct that layer and use it to ask
+a single question --- how much of the accuracy reported on aggregated LNP data
+survives when the evaluation no longer allows the same library to span training
+and test.
+
+Applying the layer to 43 source datasets gives 35{,}987 standardised experiments
+organised into anchor-equated assay blocks, of which 88.4\% admit a cross-lipid
+comparison. Under a frozen leave-one-study-out protocol over 24{,}545
+reporter-luminescence experiments, within-block Spearman collapses from $0.677$
+under a random split to $0.261$ when whole studies are held out. The collapse is
+not architecture-specific --- ridge regression reproduces the ordering at a
+lower level --- and scrambled-label controls sit at zero. Per-study transfer
+tracks the fraction of held-out chemistry already present in training
+($\rho = +0.890$), gradedly rather than as a two-group contrast, and the only
+studies that score below chance are those sharing no chemistry with training.
+Feature ablation attributes essentially all within-study signal to lipid
+structure rather than formulation ratios: removing formulation costs $+0.001$
+across 34 folds, while removing structure costs $+0.164$ on the 14 folds a
+structure-free model can score.
+
+We emphasise what is and is not claimed. We evaluate standard baselines over
+standard molecular representations, not published LNP architectures: AGILE was
+trained on data inside this benchmark and LipoBART on the iPhos library, which
+is also inside it, so any score obtained from released weights would be
+contaminated in a way we could not quantify from the outside
+(Section~\ref{sec:p1:disc:limitations}). The result is therefore a statement about
+evaluation protocol --- that accuracy measured across overlapping libraries
+substantially reflects recognition rather than transferable
+structure--activity inference --- and the contribution is the comparability
+layer and study-aware protocol that make the distinction measurable.
+
+
+\section{Conclusions}
+\label{sec:p1:conclusions}
+
+Evaluation protocol, not model architecture, accounts for much of the reported
+accuracy of machine learning on aggregated LNP delivery data. Holding data,
+features and model fixed and changing only how the data are divided moves
+within-block Spearman from $0.677$ to $0.261$, consistently across two model
+classes and against scrambled-label controls at or near zero
+($+0.017$, $+0.046$ and $-0.004$).
+
+The mechanism is chemical overlap rather than any general property of the
+models. Per-study transfer tracks the fraction of a held-out study's lipids
+already seen in training at $\rho = +0.890$, and the dependence is graded: it
+holds within the partially overlapping studies alone ($\rho = +0.664$), not
+merely between the fully overlapping and fully novel extremes. Every study that
+scores below zero is one sharing no chemistry with training, and across those
+thirteen studies performance is statistically indistinguishable from chance;
+three of them nonetheless reach $+0.12$ to $+0.25$, so the dependence is graded
+rather than a contrast between two separated groups. Under a random split,
+these models are therefore doing something closer to retrieval within a screened
+library than to inference about unseen chemistry --- a useful operation, but not
+the one implied when a model is described as predicting delivery efficiency.
+
+Two further findings bound what literature-scale modelling can currently
+deliver. Within a study, lipid structure dominates and formulation ratios
+contribute essentially nothing detectable, a consequence of the field optimising
+formulation once and then holding it fixed while varying chemistry. Between
+studies, the assay contributes variance comparable to the molecule, which limits
+what any pooled analysis of this literature can resolve.
+
+We do not claim that lipid structure is unlearnable, nor that any published
+architecture fails: no published architecture was evaluated here, for reasons of
+training-data contamination that we state explicitly. What we claim is narrower
+and, we think, more useful --- that the evaluations which appeared to
+demonstrate transferable structure--activity learning were in substantial part
+measuring library overlap, and that until zero-overlap folds are reported the
+distinction cannot be drawn. Those folds are now identifiable. Whether any
+current representation of lipid structure carries information across a library
+boundary remains open, but it has become a question that can be answered rather
+than one that accuracy numbers obscure.

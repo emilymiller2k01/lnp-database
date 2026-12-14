@@ -1,0 +1,44 @@
+target_gene,count
+IL-10,12
+EGFP,7
+AAVS1,4
+EMX1,4
+Rosa26/tdTomato,4
+PD-L1,3
+TTR,3
+CFTR,2
+EMX1a,2
+PCSK9,2
+"SOX2 (screened, not selected)",2
+tdTomato,2
+,1
+"16S rRNA (universal bacterial target, used against E. coli/E. fergusonii)",1
+Ai9 (Rosa26-CAG-LSL-tdTomato),1
+Ai9 tdTomato reporter cassette (downstream LoxP site),1
+Ai9 tdTomato reporter cassette (upstream LoxP site),1
+Ai9 tdTomato reporter locus (mouse) - Cy5.5-labeled variant used for biodistribution,1
+"Ai9 tdTomato reporter locus (mouse, B6.Cg-Gt(ROSA)26Sortm9(CAG-tdTomato)Hze/J)",1
+Alk,1
+CCR5,1
+DMD,1
+EGFP construct (EGFP->BFP point-mutation HDR reporter),1
+EGFR (L858R) surrogate reporter,1
+Eml4,1
+F8,1
+GFP,1
+"HBV cccDNA (genotype C, nt 1859-1878; Kayesh et al. 2020)",1
+HEK293T HDR Stoplight reporter (mCherry-STOP-eGFP),1
+Luc,1
+P53,1
+PD-1 (Pdcd1),1
+PTEN,1
+Pax6 (Sey),1
+RB1,1
+"SOX2 (selected guide - best editing, used for all cLNP work)",1
+Stoplight construct (mCherry->EGFP frameshift reporter),1
+YAP1 (positive editing/viability control),1
+"eGFP (full chemically-modified sgRNA as synthesised by IDT: 2'-O-methyl RNA nucleosides and phosphorothioate linkages at the first/last 3 nucleotides, per Methods 2.1's stated modification key 'm_' / '_*'. Transcribed directly from the printed Methods text -- double-check against the source PDF before using experimentally, given the sequence's length.",1
+eGFP (nt 52-71),1
+eGFP (reporter cell knock-in construct),1
+none (non-targeting control),1
+scrambled/control,1

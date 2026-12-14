@@ -1,0 +1,417 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Overview of the assembled resource}
+\label{sec:results:overview}
+
+The database integrates 43 contributing source datasets, spanning large formulation repositories, ML screening sets, SAXS structural series, sequencing metadata, and hand-curated primary studies, into $36{,}551$ formulations, $39{,}502$ bioactivity experiments, $2{,}633$ physicochemical records, and $619{,}313$ lipid entities in total. Of these, $25{,}687$ are LNP-relevant lipids, meaning they carry an assigned LNP functional class (ionizable, helper, sterol, PEG, or a minor class; Figure~\ref{fig:supp:lipid_class}), and the remaining $593{,}626$ are SwissLipids reference entries included only as the standing InChIKey-matching set (Section~\ref{sec:methodology:cheminformatics}). Of the $25{,}687$, $14{,}590$ are linked to at least one formulation in at least one role; the balance is largely the AGILE and iPhos virtual candidate pools, which contribute structures but no formulations. $619{,}062$ of the $619{,}313$ ($99.96\%$) have a generated 3D conformer. Per-source and per-cargo-class breakdowns are given in Table~\ref{tab:results:sources} and Table~\ref{tab:results:cargo} respectively.
+
+\subsubsection{Source datasets}
+
+Table~\ref{tab:results:sources} lists every source with its cargo coverage and record counts, reported per table (\texttt{lipids}, \texttt{formulations}, \texttt{experiments}) rather than as a single total, since the tables are not interchangeable and several sources contribute lipid structures only. For example SwissLipids contributes 593{,}626 of the database's 619{,}313 lipid entries, but zero formulations or experiments, operating instead as the standing InChIKey-matching reference for newly added lipids. The cargo column is hand-assigned from the study and verified against the \texttt{cargo\_class} of its linked experiments, with sources contributing none marked accordingly. Aggregated repositories spanning multiple cargo types (LNP\_ML, LNPDB, LNP Atlas) are marked 'mixed'.
+
+Two denominators need separating. \texttt{source\_datasets} holds 45 registered loader entries, of which 43 contribute at least one row to at least one table and are the 43 referred to throughout this paper. The remaining two are registered iPhos auxiliary files that insert no rows by design, and are retained in the registry so the provenance of the data they do supply stays traceable. \texttt{iphos\_full\_lipids} is a head/tail decomposition of the iPhos ionizable lipids joined on name: it \emph{enriches} existing lipid rows, populating \texttt{head\_group\_smiles} and \texttt{tail*\_smiles} for 507 of the 508 lipids contributed by \texttt{iphos\_multiclass}, which retain that attribution. \texttt{iphos\_smiles\_pool} is a deduplicated pool of the library's component SMILES with no row-order join to any other table, registered for completeness. Both are listed below with their zero counts rather than silently dropped, since a reader comparing the table's row count against the 43-source denominator would otherwise be left to guess the difference. Of the 43 contributing sources, 39 contribute formulations, 30 contribute experiments and 30 contribute physicochemical records.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{} p{2cm} p{5.5cm} r r r r r @{}}
+\caption{Coverage of source datasets in the unified LNP database. Counts are entries contributed by each source dataset to the lipids, formulations, physicochemical-measurement, and experiment tables, totals are row sums. Citations after each dataset name reference the originating publication or resource.}
+\label{tab:results:sources} \\
+\toprule
+\textbf{Dataset ID} & \textbf{Dataset} & \textbf{Lipids} & \textbf{Formulations} & \textbf{Phys.\ Meas.} & \textbf{Experiments} & \textbf{Total} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\textit{(continued from previous page)}} \\
+\toprule
+\textbf{Dataset ID} & \textbf{Dataset} & \textbf{Lipids} & \textbf{Formulations} & \textbf{Phys.\ Meas.} & \textbf{Experiments} & \textbf{Total} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{swisslipids} & Swiss Lipids reference export~\cite{Aimo2015SwissLipids} & \num{593626} & \num{0} & \num{0} & \num{0} & \textbf{\num{593626}} \\
+\texttt{lnpdb} & LNPDB (molcube.com)~\cite{Collins2026LNPDB} & \num{4133} & \num{19797} & \num{0} & \num{19797} & \textbf{\num{43727}} \\
+\texttt{lnp\_\allowbreak{}ml} & LNP\_ML (jswitten/LNP\_ML)~\cite{Witten2024LNPML} & \num{9200} & \num{13069} & \num{0} & \num{13069} & \textbf{\num{35338}} \\
+\texttt{agile\_\allowbreak{}candidates} & AGILE candidate virtual library (bowang-lab/AGILE)~\cite{Xu2024AGILE} & \num{11196} & \num{0} & \num{0} & \num{0} & \textbf{\num{11196}} \\
+\texttt{lnp\_\allowbreak{}atlas} & LNP Atlas~\footnotemark[1]\cite{Song2026LNPAtlas} & \num{267} & \num{1092} & \num{1092} & \num{930} & \textbf{\num{3381}} \\
+\texttt{iphos\_\allowbreak{}multiclass} & iPhos multiclass (Ding et al.)~\cite{Moayedpour2024LipoBART} & \num{508} & \num{572} & \num{0} & \num{1144} & \textbf{\num{2224}} \\
+\texttt{xue2024\_\allowbreak{}cad\_\allowbreak{}lipids} & Xue, Hamilton, Zhao et al. 2024 Nat Commun -- barcoded 180-CAD-lipid combinatorial library, lung-tropic mRNA delivery screen (LNP-CAD9 lead)~\cite{xue2024} & \num{1} & \num{97} & \num{193} & \num{1263} & \textbf{\num{1554}} \\
+\texttt{crispr\_\allowbreak{}cas13a\_\allowbreak{}lnp} & LNP-Mediated CRISPR-Cas13a Bacterial Delivery Dataset (Kim et al. 2024/2025)~\cite{kim2025} & \num{18} & \num{515} & \num{2} & \num{581} & \textbf{\num{1116}} \\
+\texttt{Pardi2017\_\allowbreak{}ZikaVaccine\_\allowbreak{}mRNA-\allowbreak{}LNP} & Pardi, Hogan, Pelc et al. 2017 -- nucleoside-modified ZIKV prM-E mRNA-LNP vaccine (mouse + rhesus macaque immunogenicity and viral-challenge protection)~\cite{pardi2017} & \num{3} & \num{1} & \num{1} & \num{866} & \textbf{\num{871}} \\
+\texttt{smart\_\allowbreak{}microfluidics\_\allowbreak{}liposomes} & Smart Microfluidics: a curated dataset of microfluidic liposome formulations with cross-laboratory validation for machine-learning applications~\cite{lavagna2026} & \num{3} & \num{320} & \num{320} & \num{0} & \textbf{\num{643}} \\
+\texttt{moore\_\allowbreak{}nanomedicine\_\allowbreak{}production\_\allowbreak{}log} & Unleashing the power of machine learning in nanomedicine formulation development~\cite{moore2025} & \num{0} & \num{17} & \num{567} & \num{0} & \textbf{\num{584}} \\
+\texttt{iphos\_\allowbreak{}targets} & iPhos raw plate targets~\cite{Moayedpour2024LipoBART} & \num{0} & \num{0} & \num{0} & \num{572} & \textbf{\num{572}} \\
+\texttt{mrna\_\allowbreak{}lnp\_\allowbreak{}endothelial\_\allowbreak{}htscreen} & High-throughput in vivo screen of functional mRNA delivery identifies nanoparticles for endothelial cell gene editing~\cite{sago2018} & \num{10} & \num{409} & \num{0} & \num{0} & \textbf{\num{419}} \\
+\texttt{lu2025\_\allowbreak{}spleen\_\allowbreak{}tropic\_\allowbreak{}lnp} & Lu et al. 2025 - Multistep platform identifies spleen-tropic LNPs for T cell RNP/Cre delivery~\cite{lu2025} & \num{3} & \num{29} & \num{32} & \num{195} & \textbf{\num{259}} \\
+\texttt{semple2010\_\allowbreak{}dlinkc2dma} & Semple, Akinc et al. 2010 DLin-KC2-DMA design paper (SAR series + KC2-SNALP)~\cite{semple2010} & \num{12} & \num{18} & \num{14} & \num{182} & \textbf{\num{226}} \\
+\texttt{jayaraman2012\_\allowbreak{}dlinmc3dma} & Jayaraman, Ansell, Mui et al. 2012 DLin-MC3-DMA discovery paper (56-lipid pKa/ED50 SAR)~\cite{jayaraman2012} & \num{53} & \num{57} & \num{0} & \num{114} & \textbf{\num{224}} \\
+\texttt{akhter2026\_\allowbreak{}hbv\_\allowbreak{}rnp\_\allowbreak{}lnp} & Akhter et al. 2026 -- HBV/Cas9-RNP LNP (Virus Research)~\cite{akhter2026} & \num{4} & \num{3} & \num{6} & \num{171} & \textbf{\num{184}} \\
+\texttt{sort\_\allowbreak{}paper} & SORT LNP dataset (Cheng et al. 2020, Nat Nanotechnol)~\cite{cheng2020} & \num{4} & \num{85} & \num{68} & \num{17} & \textbf{\num{174}} \\
+\texttt{haley2025\_\allowbreak{}acsnano\_\allowbreak{}lung\_\allowbreak{}rnp} & Haley et al. 2025 ACS Nano - Lung RNP LNP~\cite{haley2025} & \num{25} & \num{51} & \num{51} & \num{36} & \textbf{\num{163}} \\
+\texttt{akinc2008\_\allowbreak{}lipidoids} & Akinc et al. 2008 lipidoid library (98N12-5(1) in vivo formulation)~\cite{Akinc2008Combinatorial} & \num{1} & \num{1} & \num{1} & \num{145} & \textbf{\num{148}} \\
+\texttt{hts\_\allowbreak{}lnp\_\allowbreak{}purification\_\allowbreak{}saxs} & HTS ASO-LNP SAXS: Pre- vs Post-Purification Structure~\cite{hammel2023} & \num{17} & \num{63} & \num{63} & \num{0} & \textbf{\num{143}} \\
+\texttt{onuma\_\allowbreak{}2024\_\allowbreak{}branched\_\allowbreak{}rnp\_\allowbreak{}lnp} & Branched ionizable lipid SAR for hepatic Cas9 RNP delivery (Onuma et al. 2024, iScience)~\cite{onuma2024} & \num{13} & \num{22} & \num{34} & \num{59} & \textbf{\num{128}} \\
+\texttt{diant\_\allowbreak{}vs\_\allowbreak{}nano\_\allowbreak{}saxs} & LNP-ASO SAXS: Coaxial Turbulent Jet vs Microfluidic Mixing~\cite{obrien2023} & \num{0} & \num{54} & \num{54} & \num{0} & \textbf{\num{108}} \\
+\texttt{walther2022\_\allowbreak{}crispr\_\allowbreak{}rnp\_\allowbreak{}lnp} & Walther et al. 2022 - Formulation conditions for LNP delivery of CRISPR/Cas9 RNP~\cite{walther2022} & \num{1} & \num{48} & \num{6} & \num{53} & \textbf{\num{108}} \\
+\texttt{Bahl2017\_\allowbreak{}H10N8-\allowbreak{}H7N9\_\allowbreak{}mRNA-\allowbreak{}LNP-\allowbreak{}biodistribution} & Bahl, Senn, Yuzhakov et al. 2017 -- Moderna/Valera H10N8/H7N9 mRNA-LNP influenza vaccine, mouse H10 mRNA biodistribution PK only (Table 1 IM + Table S1 ID)~\cite{bahl2017} & \num{2} & \num{1} & \num{0} & \num{105} & \textbf{\num{108}} \\
+\texttt{agile\_\allowbreak{}finetune} & AGILE fine-tuning set (bowang-lab/AGILE)~\cite{Xu2024AGILE} & \num{100} & \num{0} & \num{0} & \num{0} & \textbf{\num{100}} \\
+\texttt{bend\_\allowbreak{}lnp\_\allowbreak{}padilla\_\allowbreak{}2025} & BEND ionizable lipids for mRNA/RNP LNP delivery (Padilla et al. 2025, Nat Commun)~\cite{padilla2025} & \num{29} & \num{28} & \num{28} & \num{0} & \textbf{\num{85}} \\
+\texttt{Oberli2017\_\allowbreak{}C12200-\allowbreak{}LNP-\allowbreak{}library\_\allowbreak{}LibraryA-\allowbreak{}formulation-\allowbreak{}screen} & Oberli, Reichmuth, Dorkin et al. 2017 -- MIT (Langer/Anderson/Blankschtein) C12-200 LNP OVA-mRNA vaccine formulation-optimization screen, Table S1 'Library A' only, restricted to primary-source-certain ionizable lipids (18 of 33 rows)~\cite{oberli2016} & \num{11} & \num{18} & \num{18} & \num{36} & \textbf{\num{83}} \\
+\texttt{lyo\_\allowbreak{}mrna\_\allowbreak{}lnp\_\allowbreak{}excipient\_\allowbreak{}screen\_\allowbreak{}saxs} & Fresh vs Lyophilized mRNA-LNP Excipient/Buffer Screening SAXS~\cite{fan2024} & \num{0} & \num{78} & \num{0} & \num{0} & \textbf{\num{78}} \\
+\texttt{im2024\_\allowbreak{}crispr\_\allowbreak{}cas9\_\allowbreak{}lnp} & Im et al. 2024 - Finely tuned ionizable LNPs for CRISPR/Cas9 RNP delivery~\cite{im2024} & \num{8} & \num{16} & \num{10} & \num{42} & \textbf{\num{76}} \\
+\texttt{wei2020\_\allowbreak{}rnp\_\allowbreak{}crispr} & Wei et al. 2020 Nat Commun - RNP-LNP delivery~\cite{wei2020} & \num{2} & \num{12} & \num{13} & \num{31} & \textbf{\num{58}} \\
+\texttt{masarwy\_\allowbreak{}2025\_\allowbreak{}egfr\_\allowbreak{}targeted\_\allowbreak{}sox2\_\allowbreak{}lnp} & EGFR-targeted CRISPR/Cas9 mRNA-LNP for SOX2 knockout in head and neck cancer (Masarwy et al. 2025, Advanced Science)~\cite{masarwy2025} & \num{5} & \num{7} & \num{8} & \num{26} & \textbf{\num{46}} \\
+\texttt{geocas9\_\allowbreak{}rnp\_\allowbreak{}lnp\_\allowbreak{}2024} & GeoCas9 RNP-LNP lung/liver editing SI (Nat Biotechnol 2024)~\cite{chen2024} & \num{2} & \num{12} & \num{13} & \num{11} & \textbf{\num{38}} \\
+\texttt{nl6c00040} & MSHTS Lung-Specific LNP Protein Delivery (Liu et al. 2026)~\cite{liu2026} & \num{17} & \num{6} & \num{6} & \num{9} & \textbf{\num{38}} \\
+\texttt{lummerstorfer2026\_\allowbreak{}cas9\_\allowbreak{}lipidoids} & Lummerstorfer et al. 2026 -- Cas9-RNP oligoamine-lipidoid screen (EJPS)~\cite{lummerstorfer2026} & \num{19} & \num{18} & \num{0} & \num{0} & \textbf{\num{37}} \\
+\texttt{holubowicz2025\_\allowbreak{}nbe} & Holubowicz et al. 2025, Nat Biomed Eng - ABE/PE RNP LNP formulations~\cite{holubowicz2024} & \num{5} & \num{17} & \num{8} & \num{5} & \textbf{\num{35}} \\
+\texttt{walther\_\allowbreak{}2024\_\allowbreak{}rnp\_\allowbreak{}vs\_\allowbreak{}mrna} & LNP-delivered Cas9 RNP vs mRNA/sgRNA for gene editing (Walther et al. 2024, EJPB)~\cite{Walther2024RNPvsmRNA} & \num{0} & \num{4} & \num{2} & \num{21} & \textbf{\num{27}} \\
+\texttt{Li2024\_\allowbreak{}119-\allowbreak{}23\_\allowbreak{}4CR-\allowbreak{}MLlipid} & Li, Raji, Gordon et al. 2024 - ML/4CR ionizable lipid discovery paper (lead lipid 119-23)~\cite{li2024} & \num{10} & \num{6} & \num{6} & \num{0} & \textbf{\num{22}} \\
+\texttt{sato2026\_\allowbreak{}sgrna\_\allowbreak{}denaturation}\textsuperscript{$\S$} & Shimizu et al. 2026 - sgRNA thermal denaturation / RNP-LNP (RSC Pharm.)~\cite{shimizu2026} & \num{2} & \num{1} & \num{11} & \num{4} & \textbf{\num{18}} \\
+\texttt{mirjalili\_\allowbreak{}mohanna\_\allowbreak{}2022\_\allowbreak{}cornea} & Mirjalili Mohanna et al. 2022 - LNP-RNP CRISPR mouse cornea~\cite{mirjalili2022} & \num{1} & \num{1} & \num{1} & \num{12} & \textbf{\num{15}} \\
+\texttt{pscas9\_\allowbreak{}lnp\_\allowbreak{}2024} & Degtev \& Bravo et al. 2024 - Engineered PsCas9 LNP paper~\cite{degtev2024} & \num{0} & \num{2} & \num{2} & \num{4} & \textbf{\num{8}} \\
+\texttt{hts1\_\allowbreak{}concentration\_\allowbreak{}series\_\allowbreak{}saxs} & HTS1 ASO-LNP SAXS: Total Lipid Concentration Series (1/2/4 mM)~\cite{hammel2023} & \num{0} & \num{3} & \num{3} & \num{0} & \textbf{\num{6}} \\
+\texttt{lee2022\_\allowbreak{}nanornp\_\allowbreak{}cas9} & Lee et al. 2022 NanoRNP Cas9 (Chem. Mater.)~\cite{lee2022} & \num{2} & \num{1} & \num{0} & \num{2} & \textbf{\num{5}} \\
+\texttt{iphos\_\allowbreak{}full\_\allowbreak{}lipids}\textsuperscript{$\ddagger$} & iPhos ionizable lipid head/tail~\cite{Moayedpour2024LipoBART} & \num{0} & \num{0} & \num{0} & \num{0} & \textbf{\num{0}} \\
+\texttt{iphos\_\allowbreak{}smiles\_\allowbreak{}pool}\textsuperscript{$\ddagger$} & iPhos SMILES pool~\cite{Moayedpour2024LipoBART} & \num{0} & \num{0} & \num{0} & \num{0} & \textbf{\num{0}} \\
+\midrule
+\textbf{Total} & & \textbf{\num{619313}} & \textbf{\num{36551}} & \textbf{\num{2633}} & \textbf{\num{39502}} & \textbf{\num{697999}} \\
+\end{longtable}
+\endgroup
+\footnotetext[1]{LNP Atlas aggregates records from 62 underlying source publications, only the resource paper itself is cited here for brevity.}
+\footnotetext{\textsuperscript{$\S$}The dataset identifier \texttt{sato2026\_sgrna\_denaturation} names the corresponding author (Y.\ Sato) rather than the first author (R.\ Shimizu). Identifiers are immutable once released, so it is retained as assigned; the citation and the dataset name resolve to the same publication \cite{shimizu2026}.}
+\footnotetext{\textsuperscript{$\ddagger$}Registered iPhos auxiliary files that insert no rows: \texttt{iphos\_full\_lipids} enriches the head/tail fields of lipids attributed to \texttt{iphos\_multiclass}, and \texttt{iphos\_smiles\_pool} is a component-SMILES pool with no join to another table. They are listed for traceability and are excluded from the 43-source denominator used throughout the paper, which counts sources contributing at least one row. Reference and virtual-library sources (SwissLipids, the AGILE and iPhos candidate pools, the structure-only portion of LNPDB) contribute lipid entities only, no experiments, and are marked accordingly. Sequencing-run metadata records (ENA/SRA accessions, RNP editing studies) are included only to keep editing readouts traceable to raw data.}
+
+\subsubsection{Cargo-type distribution}
+
+Formulations and experiments were assigned to a controlled cargo-class taxonomy by the classification procedure described in Methods (Section~\ref{sec:methodology:cargo}). Table~\ref{tab:results:cargo} gives the resulting distribution.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Cargo-type taxonomy]{Controlled cargo-class taxonomy and experiment counts.}
+ \label{tab:results:cargo}
+ \begin{tabular}{@{}llr@{}}
+  \toprule
+  Class & Definition & Experiments \\
+  \midrule
+  mRNA         & Messenger RNA, incl.\ Cas9/base-editor mRNA, self-amplifying RNA & 29668 \\
+  siRNA        & Small interfering RNA                      & 3869 \\
+  RNP         & CRISPR ribonucleoprotein (Cas9/Cas12/Cas13/GeoCas9 $+$ guide)  & 541 \\
+  Protein (non-RNP)  & Protein cargo not complexed with a guide RNA           & 89 \\
+  ASO         & Antisense oligonucleotide / gapmer                & 36 \\
+  pDNA/plasmid     & Plasmid or other double-stranded DNA               & 909 \\
+  Barcode/tracer    & DNA barcode or fluorophore tracer, no therapeutic intent    & 2036 \\
+  unlabeled      & Cargo not stated in the source                  & 2092 \\
+  AMBIGUOUS      & Description matches more than one class; excluded from contrasts & 262 \\
+  \midrule
+  \textbf{Total}   & & \textbf{39502} \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+RNP and other protein cargo together account for 630 of the 39{,}502 experiments (1.6\%), reflecting deliberate hand-curation (design principle~\ref{goal:cargo}) rather than natural publication volume, against which mRNA-linked experiments (29{,}668; 75.1\%) dominate the aggregated repositories that make up most of the database's volume.
+
+\subsection{Cross-cargo physicochemical contrast}
+\label{sec:results:contrast}
+
+Following the grouping and testing procedure described in Methods (Section~\ref{sec:methodology:stats}), formulations were split into mutually exclusive mRNA-linked ($n=28{,}687$) and RNP-linked ($n=127$) groups. No formulation was linked to both, so none was excluded for overlap. We first report the naive, unadjusted contrast across all four measures, then show below that accounting for source-study clustering changes which of these differences are robust, only particle size survives. Table~\ref{tab:results:contrast} is shown as the comparison being corrected, not as a result of this work: it treats records as independent, and Section~\ref{sec:results:mixed} demonstrates on the same data that they are not. Every claim made below rests on the adjusted estimates.
+
+\subsubsection{Unadjusted contrast}
+
+Table~\ref{tab:results:contrast} reports the Mann-Whitney $U$ test, rank-biserial effect size $r$, and Bonferroni-adjusted $p$-value for each of the four physicochemical measures. Three of the four measures are significant at $\alpha = 0.05$ after correction, but the magnitude of the difference varies substantially between them. Particle size differs most. RNP-linked formulations are larger by a median of $\sim$37~nm (123.3 vs.\ 160.0~nm), with a large effect size ($r = -0.515$, $p_{\text{adj}} = 8.73\times10^{-16}$). PDI and zeta potential are both significant after correction but with small effect sizes. PDI is higher for mRNA-linked formulations ($r = 0.254$, $p_{\text{adj}} = 1.04\times10^{-4}$), and zeta potential is more positive for mRNA-linked formulations (4.36 vs.\ 0.5~mV median, $r = 0.230$, $p_{\text{adj}} = 3.75\times10^{-3}$). Encapsulation efficiency shows no significant difference between groups ($r = 0.079$, negligible effect, $p_{\text{adj}} = 1.0$). These unadjusted estimates treat every record as independent. The source-adjusted analysis below shows that assumption does not hold, and that only the particle-size difference is robust to between-study clustering.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Unadjusted Mann-Whitney $U$ test results comparing mRNA-linked and RNP-linked formulations across four physicochemical measures. $n_{\text{mRNA}}$ and $n_{\text{RNP}}$ are the measurement records entering each test, which is smaller than the group sizes ($28{,}687$ and $127$ formulations) because physicochemical characterisation is available for only a subset, and a different subset per measure. $p_{\text{adj}}$ is the Bonferroni-adjusted $p$-value ($p \times 4$, capped at 1), $r$ is the rank-biserial correlation. These tests treat each record as independent, which Section~\ref{sec:results:mixed} shows they are not; the table is reported as the comparison that the source-adjusted analysis of Table~\ref{tab:results:mixed} corrects, not as a result.}
+ \label{tab:results:contrast}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrcccccl@{}}
+  \toprule
+  Measure & $n_{\text{mRNA}}$ & $n_{\text{RNP}}$ & mRNA median [IQR] & RNP median [IQR] & $U$ & $p_{\text{adj}}$ & $r$ & Direction \\
+  \midrule
+  Particle size (nm)            & 676 & 97  & 123.3 [70.3] & 160.0 [129.3] & 15898.0 & $8.73\times10^{-16}$ & $-0.515$ (large)      & RNP larger \\
+  PDI                           & 564 & 109 & 0.17 [0.093] & 0.12 [0.118]  & 38550.0 & $1.04\times10^{-4}$  & $+0.254$ (small)      & mRNA higher \\
+  Zeta potential (mV)           & 293 & 91  & 4.36 [7.81]  & 0.5 [4.25]    & 16392.0 & $3.75\times10^{-3}$  & $+0.230$ (small)      & mRNA more positive \\
+  Encapsulation efficiency (\%) & 466 & 63  & 77.1 [32.5]  & 74.5 [18.1]   & 15843.0 & $1.0$                & $+0.079$ (negligible) & not significant \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{figs/4_panel_contrast.png}
+ \caption[mRNA vs.\ RNP physicochemical contrast]{Overlay histograms of particle
+  size, PDI, zeta potential, and encapsulation efficiency for mRNA-linked vs.\
+  RNP-linked formulations, with unadjusted Mann-Whitney $U$, rank-biserial $r$,
+  and Bonferroni-adjusted $p$. Source-adjusted estimates for the same four
+  measures are given in Table~\ref{tab:results:mixed}.}
+ \label{fig:results:contrast_context}
+\end{figure}
+
+\subsubsection{Source-adjusted contrast}
+\label{sec:results:mixed}
+
+The tests above treat every record as an independent observation, which they are not, each inherits its source study's laboratory, instrument and calibration, dilution buffer, lipid library, and mixing protocol. This matters more here than in a typical pooled analysis because cargo class is close to confounded with source. Across the four measures, only two source datasets contribute both mRNA-linked and RNP-linked formulations (\texttt{onuma\_2024\_branched\_rnp\_lnp} and \texttt{walther\_2024\_rnp\_vs\_mrna}), and only one does so for encapsulation efficiency. Almost all of the cargo contrast is therefore carried between studies rather than within them, and a difference attributed to cargo could equally reflect differences between the laboratories that happen to work on each cargo class.
+
+Table~\ref{tab:results:mixed} repeats the four contrasts with \texttt{source\_dataset} as a random intercept (Methods, Section~\ref{sec:methodology:stats}), alongside a source-level test that collapses each source to a single median before comparing. Both estimates in Table~\ref{tab:results:mixed} are predominantly \emph{cross-study} and rest on the same exchangeability assumption, examined in Section~\ref{sec:discussion:heterogeneity}. They differ only in how they weight records within a source, so their agreement is not independent corroboration of it. The one line of evidence that does not require that assumption is the contrast computed within the sources carrying both cargo groups, reported separately in Section~\ref{sec:results:sensitivity} rather than blended into the estimates below.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Source-adjusted cross-cargo contrast]{Cross-cargo contrasts with \texttt{source\_dataset} as a random intercept. $\beta$ is the RNP-versus-mRNA coefficient in the measure's own units, except particle size, which is modelled on $\log_{10}$ and reported additionally as a multiplicative factor. $p$ is a cluster-df $t$-test ($\text{df} = n_{\text{sources}} - 2$), used in place of the Wald $z$ because the latter is anticonservative with this few clusters. ICC is the proportion of residual variance attributable to source. The final column gives the $p$-value of a Mann-Whitney test on per-source medians. It is a second cross-study estimate resting on the same exchangeability assumption as the mixed model, not independent corroboration of it. Records are collapsed to one median value per formulation before fitting.}
+ \vspace{3mm}
+ \label{tab:results:mixed}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrrccrr@{}}
+  \toprule
+  Measure & Formulations & Sources & $\beta_{\text{unadj}}$ & $\beta_{\text{adj}}$ [95\% CI] & $p_{\text{adj.\ model}}$ & ICC & $p_{\text{source-level}}$ \\
+  \midrule
+  Particle size ($\log_{10}$ nm)  & 636 & 19 & $+0.508$ & $+0.222$ $[+0.040, +0.404]$ & $0.020$ & $0.776$ & $0.0011$ \\
+  PDI                             & 634 & 17 & $+0.053$ & $+0.047$ $[-0.044, +0.138]$ & $0.284$ & $0.406$ & $0.540$ \\
+  Zeta potential (mV)             & 262 & 12 & $-2.62$  & $+0.83$ $[-5.20, +6.85]$    & $0.766$ & $0.495$ & $0.902$ \\
+  Encapsulation efficiency (\%)   & 507 & 11 & $+1.25$  & $-0.75$ $[-12.07, +10.57]$  & $0.884$ & $0.029$ & $0.202$ \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+Only particle size survives adjustment. Its coefficient attenuates, from an unadjusted $+0.508$ to $+0.222$ on the $\log_{10}$ scale, but remains significant ($p = 0.020$) and corresponds to RNP-linked formulations being $1.67$-fold larger (95\% CI $1.10$ to $2.53$). With an intraclass correlation of $0.776$, roughly three-quarters of residual variance in particle size lies between sources rather than within them, and the confidence interval is correspondingly wide.
+
+Neither PDI nor zeta potential survives. PDI's unadjusted difference ($p_{\text{adj}} = 1.04\times10^{-4}$) falls to $p = 0.284$ once source is accounted for, and is not significant at the source level ($p = 0.540$) and the within-source analysis below agrees. Zeta potential's difference falls to $p = 0.766$ and the coefficient reverses sign, from mRNA-linked formulations appearing more positive in the unadjusted test to a small non-significant estimate in the other direction after adjustment. The source-level test gives $p = 0.902$. For zeta potential the picture is less simple, and is taken up in Section~\ref{sec:results:sensitivity}.
+
+Encapsulation efficiency remains non-significant under every specification. Its intraclass correlation is $0.029$, the lowest of the four by an order of magnitude, meaning encapsulation efficiency is the measure that varies least between laboratories. The null contrast therefore cannot be dismissed as between-study noise swamping a real effect. This is the measure where the data are most consistent across sources, and the two cargo classes are indistinguishable on it.
+
+Applying the same adjustment to lipid composition removes the one compositional difference reported by the unadjusted tests. Ionizable- and sterol-lipid mol\% were already indistinguishable ($r=-0.051$ and $r=+0.012$. Both $p_{\text{adj}}=1$) and helper-lipid mol\% were not significant ($r=+0.122$, $p_{\text{adj}}=0.121$) and PEG-lipid mol\% was significant with a small effect (lower in RNP, $r=-0.177$, $p_{\text{adj}}=7.1\times10^{-3}$), but under a source random intercept it falls to $p=0.699$ with the sign reversed, and the source-level test gives $p=0.145$. No composition measure differs between cargo groups once source is accounted for.
+
+Mixing method differs more sharply between groups than composition. 45.7\% of RNP-linked formulations were microfluidic-mixed versus 8.0\% of mRNA-linked (91.5\% hand-mixed), and microfluidic mixing is itself associated with smaller particles (median 126.0~nm vs.\ 159.6~nm for hand-mixed, $r=-0.412$, $p=6.6\times10^{-8}$). The implications of that association for the size contrast are taken up in Section~\ref{sec:discussion:process}.
+
+\subsubsection{Within-source estimates and leave-one-source-out sensitivity}
+\label{sec:results:sensitivity}
+
+Because the estimates above blend cross-study evidence with the small amount of within-study evidence available, and because the former rests on an assumption the data cannot check, two further analyses separate and stress-test them (Methods, Section~\ref{sec:methodology:stats}).
+
+Table~\ref{tab:results:matched} reports the cargo contrast computed using only the sources that contain both cargo groups, under four specifications of increasing pooling. The matched evidence is thinner than the count of two sources suggests. For particle size, \texttt{onuma\_2024\_branched\_rnp\_lnp} contributes 4 mRNA-linked and 18 RNP-linked formulations, while \texttt{walther\_2024\_rnp\_vs\_mrna} contributes a single formulation of each, so it supplies a difference but no estimate of its variance. For encapsulation efficiency only the Onuma source qualifies at all. The confound-free evidence is therefore closer to one study than two, and no specification of it is well powered.
+
+Specification (d) is the clearest illustration of how little of the published estimate is confound-free. Replacing the random intercept with a fixed source effect, fitted to all records, mechanically discards every cross-source comparison while estimating residual variance from the full sample. Its point estimate is identical to the two-source model (b) to four decimal places on all four measures, $+0.1440$ for $\log_{10}$ size, $+0.0123$ for PDI, $+2.98$~mV for zeta potential, $-7.00$\% for encapsulation efficiency, confirming that the dual-cargo sources alone identify the cargo coefficient and that the remaining 17 sources contribute nothing to it but residual variance.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Within-source cross-cargo contrast]{Cargo contrast estimated within sources only, which requires no exchangeability assumption. (a) Welch $t$-test within each dual-cargo source separately.  \texttt{walther\_2024\_rnp\_vs\_mrna} contributes one formulation per group, so a difference is reported but no interval exists. (b) Dual-cargo sources only, source as a fixed effect, homoscedastic errors. (c) As (b) with HC3 heteroscedasticity-robust errors, appropriate given the strongly unbalanced arms and their unequal spread. (d) All records, source as a fixed effect. Cross-source comparisons are discarded but residual variance is estimated from the full sample. $\beta$ is in the measure's own units. Particle size is on $\log_{10}$ with the multiplicative factor in parentheses. All $\beta$ are differences in \emph{means}, which is what the models estimate and what the intervals attach to. The corresponding median differences, less sensitive to the unbalanced arms but carrying no interval, are $+0.170$ (Onuma) and $+0.213$ (Walther) $\log_{10}$ for particle size, $-0.015$ and $+0.140$ for PDI, $+2.50$ and $+1.60$~mV for zeta potential, and $-8.75$\% for encapsulation efficiency; the two estimators differ because both arms are skewed and strongly unbalanced.}
+ \vspace{3mm}
+ \label{tab:results:matched}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrcl@{}}
+  \toprule
+  Specification & $n_{\text{mRNA}}$ & $n_{\text{RNP}}$ & $\beta$ [95\% CI] & $p$ \\
+  \midrule
+  \multicolumn{5}{@{}l}{\textit{Particle size} ($\log_{10}$ nm; multiplicative factor in parentheses)} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $+0.134$ $[-0.131, +0.398]$ \ ($1.36\times$) & $0.218$ \\
+  \quad (a) Walther only, single pair  & 1   & 1  & $+0.213$ (no interval) \ ($1.63\times$)      & --- \\
+  \quad (b) matched sources, source FE & 5   & 19 & $+0.144$ $[+0.031, +0.257]$ \ ($1.39\times$) & $0.015$ \\
+  \quad (c) as (b), HC3 robust SE      & 5   & 19 & $+0.144$ $[-0.026, +0.314]$ \ ($1.39\times$) & $0.096$ \\
+  \quad (d) all sources, source FE     & 579 & 57 & $+0.144$ $[-0.043, +0.331]$ \ ($1.39\times$) & $0.131$ \\
+  \addlinespace
+  \multicolumn{5}{@{}l}{\textit{PDI}} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $-0.007$ $[-0.068, +0.054]$ & $0.778$ \\
+  \quad (a) Walther only, single pair  & 1   & 1  & $+0.140$ (no interval)      & --- \\
+  \quad (b)/(c) matched sources, source FE & 5 & 19 & $+0.012$ $[-0.060, +0.085]$\textsuperscript{\dag} & $0.740$ \\
+  \quad (d) all sources, source FE     & 563 & 71 & $+0.012$ $[-0.105, +0.129]$ & $0.837$ \\
+  \addlinespace
+  \multicolumn{5}{@{}l}{\textit{Zeta potential} (mV)} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $+3.19$ $[+0.73, +5.66]$   & $0.021$ \\
+  \quad (a) Walther only, single pair  & 1   & 1  & $+1.60$ (no interval)      & --- \\
+  \quad (b)/(c) matched sources, source FE & 5 & 19 & $+2.98$ $[+1.07, +4.89]$\textsuperscript{\dag} & $0.002$ \\
+  \quad (d) all sources, source FE     & 196 & 66 & $+2.98$ $[-3.42, +9.38]$   & $0.360$ \\
+  \addlinespace
+  \multicolumn{5}{@{}l}{\textit{Encapsulation efficiency} (\%); only one source carries both groups} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $-7.00$ $[-21.08, +7.08]$  & $0.244$ \\
+  \quad (b)/(c) Onuma only, source FE  & 4   & 18 & $-7.00$ $[-18.49, +4.49]$\textsuperscript{\dag} & $0.232$ \\
+  \quad (d) all sources, source FE     & 466 & 41 & $-7.00$ $[-29.92, +15.92]$ & $0.549$ \\
+  \bottomrule
+ \end{tabular}%
+ }
+
+ \vspace{1mm}
+ \footnotesize\textsuperscript{\dag}HC3 interval and $p$ shown. The homoscedastic (b) variant gives $[-0.047, +0.072]$, $p=0.670$ for PDI, $[+0.86, +5.10]$, $p=0.008$ for zeta potential, and $[-17.10, +3.10]$, $p=0.164$ for encapsulation efficiency.
+\end{table}
+
+For particle size, the within-source estimate is $1.39$-fold, against the $1.67$-fold of the source-adjusted model. The direction is the same and the magnitudes are compatible, but the matched estimate is not independently significant. It clears $\alpha=0.05$ only in specification (b), which assumes homoscedastic errors across a 4-versus-18 imbalance whose arms differ in spread ($\mathrm{SD} = 0.17$ versus $0.09$ on $\log_{10}$). Under robust standard errors it gives $p=0.096$, against the full residual sample $p=0.131$, and the single best-powered source taken alone gives $p=0.218$. The honest summary is therefore that the within-source evidence is directionally consistent with the headline estimate and of similar magnitude, but is too small to support it on its own. The $1.67$-fold figure depends on cross-study exchangeability for its significance.
+
+For zeta potential the within-source analysis does not simply reproduce the null. It gives $+2.98$~mV, RNP-linked formulations \emph{more} positive, which is significant in the matched sources ($p=0.002$ robust) and in the Onuma source alone ($+3.19$~mV, $p=0.021$), and which is opposite in sign to the unadjusted test that found mRNA-linked formulations more positive. Against the full residual sample the same estimate is not significant ($p=0.360$), and it rests on one laboratory's 4-versus-18 comparison, so this estimate is reported rather than claimed. It is also the one measure where the matched and cross-study results disagree in sign, a discrepancy taken up in Section~\ref{sec:discussion:heterogeneity}.
+
+For PDI and encapsulation efficiency the two analyses agree. Both give small, non-significant within-source estimates ($+0.012$ and $-7.00$\%, $p=0.740$ and $p=0.232$) in addition to their null cross-study estimates, and the direction disagreement between the two dual-cargo sources on PDI ($-0.007$ and $+0.140$) is itself consistent with noise.
+
+\subsubsection{Leave-one-source-out sensitivity.}
+To test whether any single source carries the result, and to probe the stability of a REML fit over so few clusters, each mixed model was refitted once per source with that source withheld (Table~\ref{tab:results:loso}. Per-source values in Table~\ref{tab:supp:loso}).
+
+\begin{table}[hbp]
+ \centering
+ \caption[Leave-one-source-out sensitivity]{Stability of the source-adjusted coefficient under withholding each source in turn. $\beta_{\text{full}}$ is the coefficient on all sources, as in Table~\ref{tab:results:mixed}. The range columns span the $n_{\text{sources}}$ refits. The final column counts refits significant at $\alpha=0.05$ by the cluster-df $t$-test. The jackknife tests influence and stability only and it does not bear on the exchangeability assumption discussed above.}
+ \vspace{3mm}
+ \label{tab:results:loso}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrccr@{}}
+  \toprule
+  Measure & Refits & $\beta_{\text{full}}$ & $\beta$ range over drops & $p$ range over drops & $p<0.05$ \\
+  \midrule
+  Particle size ($\log_{10}$ nm)  & 19 & $+0.222$ & $[+0.203, +0.426]$   & $[0.010, 0.033]$ & 19/19 \\
+  PDI                             & 17 & $+0.047$ & $[+0.029, +0.100]$   & $[0.116, 0.439]$ & 0/17 \\
+  Zeta potential (mV)             & 12 & $+0.83$  & $[-1.91, +1.75]$     & $[0.507, 0.958]$ & 0/12 \\
+  Encapsulation efficiency (\%)   & 11 & $-0.75$  & $[-4.75, +1.54]$     & $[0.319, 0.984]$ & 0/11 \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+The particle-size result is stable. All 19 refits remain significant, with $p$ between $0.010$ and $0.033$ and the fold change between $1.60$ and $2.66$. No source is load-bearing. This includes the two sources flagged by outlier QA (Section~\ref{sec:methodology:qa}). Withholding the Haley (2025) lung-RNP \cite{haley2025} series gives $+0.214$ ($p=0.010$) and the Lu (2025) DOTAP series \cite{lu2025} $+0.203$ ($p=0.022$), both close to the full-sample estimate. It also includes \texttt{lnp\_atlas}, which supplies 447 of the 579 mRNA-linked formulations (77\%). Withholding it leaves 189 records across 18 sources and gives $+0.242$ ($p=0.033$), so the result is not an artefact of one dominant repository.
+
+Two features of the jackknife are worth drawing out. First, the largest single excursion comes from withholding \texttt{onuma\_2024\_branched\_rnp\_lnp}, which nearly doubles the coefficient to $+0.426$ ($2.66$-fold). The source that supplies almost all of the confound-free evidence is thus also the one that most restrains the cross-study estimate (discussed in Section~\ref{sec:discussion:heterogeneity}). Second, the three null results are null throughout: no refit of the PDI, zeta-potential or encapsulation-efficiency models approaches significance, so none of those nulls is produced by a single discrepant source.
+
+The jackknife should not be over-read. With 19 sources each contributing roughly a twentieth of the cross-study evidence, stability under single-source deletion is the expected outcome whether or not the cross-study comparison is confounded, and the analysis therefore speaks to influence and to small-cluster stability but not at all to exchangeability. The constraint it does remove is the concern that a REML fit over 11 to 19 clusters might be driven by one or two of them; on these data it is not.
+
+\subsubsection{Composition-property relationships within groups}
+
+Within each group, composition still tracks size, PDI, and zeta potential (Table~\ref{tab:results:contrast_composition_corr}). Helper-lipid mol\% correlates positively and ionizable-lipid mol\% negatively with size and PDI in both groups, and PEG-lipid mol\% negatively with size in both groups, with sterol mol\% correlating with size in mRNA-linked formulations only. Zeta potential's relationship to composition is group-specific rather than shared. It correlates with helper- and sterol-lipid mol\% in mRNA-linked formulations, but most strongly with PEG-lipid mol\% in RNP-linked formulations ($\rho=+0.562$). These correlations are computed within cargo group but not within source, so they carry the same clustering caveat as the unadjusted contrasts above and are reported as exploratory rather than as adjusted estimates.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Composition-property correlations within cargo groups]{Spearman correlations between lipid composition (mol\%) and physicochemical measures, computed separately within each cargo group. Correlations are over individual measurement records rather than formulation medians, and within cargo group but not within source, so they carry the same clustering caveat as Table~\ref{tab:results:contrast}. Record counts vary by up to three between composition measures within a block owing to missing composition fields. Significance: $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$, unmarked coefficients are not significant.}
+ \vspace{3mm}
+ \label{tab:results:contrast_composition_corr}
+ \footnotesize
+ \begin{tabular}{@{}lcc@{}}
+  \toprule
+  Composition measure & $\rho_{\text{mRNA}}$ & $\rho_{\text{RNP}}$ \\
+  \midrule
+  \multicolumn{3}{@{}l}{\textit{Particle size} ($n_{\text{mRNA}}=629$-$631$, $n_{\text{RNP}}=87$-$89$)} \\
+  \quad Ionizable mol\% & $-0.137^{***}$ & $-0.470^{***}$ \\
+  \quad Helper mol\%    & $+0.164^{***}$ & $+0.444^{***}$ \\
+  \quad Sterol mol\%    & $+0.420^{***}$ & $+0.086$ \\
+  \quad PEG mol\%       & $-0.199^{***}$ & $-0.291^{**}$ \\
+  \addlinespace
+  \multicolumn{3}{@{}l}{\textit{PDI} ($n_{\text{mRNA}}=517$-$519$, $n_{\text{RNP}}=82$--$84$)} \\
+  \quad Ionizable mol\% & $-0.163^{***}$ & $-0.386^{***}$ \\
+  \quad Helper mol\%    & $+0.156^{***}$ & $+0.326^{**}$ \\
+  \quad Sterol mol\%    & $-0.022$       & $+0.093$ \\
+  \quad PEG mol\%       & $+0.059$       & $-0.222^{*}$ \\
+  \addlinespace
+  \multicolumn{3}{@{}l}{\textit{Zeta potential} ($n_{\text{mRNA}}=291$-$293$, $n_{\text{RNP}}=66$)} \\
+  \quad Ionizable mol\% & $-0.078$       & $+0.248^{*}$ \\
+  \quad Helper mol\%    & $+0.198^{***}$ & $-0.246^{*}$ \\
+  \quad Sterol mol\%    & $-0.173^{**}$  & $+0.305^{*}$ \\
+  \quad PEG mol\%       & $-0.106$       & $+0.562^{***}$ \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsubsection{Cargo and mixing method as joint predictors}
+\label{sec:results:joint}
+
+Mixing method is the largest procedural difference between the cargo groups, so the cargo coefficient could be a mixing coefficient in disguise. Table~\ref{tab:results:joint} fits them jointly (Methods, Section~\ref{sec:methodology:joint}).
+
+\begin{table}[htbp]
+ \centering
+ \caption[Cargo and mixing method fitted jointly]{The cargo coefficient with and without mixing method as a joint fixed predictor, each over a source random intercept. Mixing methods contributing fewer than ten records to a measure are collapsed to \texttt{other}, and records with no reported method are retained as an explicit \texttt{<unreported>} level. $\Delta\beta$ is the change in the cargo coefficient on adding the mixing term. The final two columns refit both specifications on the subset of records that do report a mixing method.}
+ \vspace{3mm}
+ \label{tab:results:joint}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrcccc@{}}
+  \toprule
+  Measure & Levels & $\beta_{\text{cargo only}}$ [95\% CI], $p$ & $\beta_{\text{joint}}$ [95\% CI], $p$ & $\Delta\beta$ & $\beta_{\text{joint}}$, reported-mixing only \\
+  \midrule
+  Particle size ($\log_{10}$ nm) & 6 & $+0.222$ $[+0.040,+0.404]$, $0.020$ & $+0.212$ $[+0.041,+0.383]$, $0.018$ & $-0.010$ & $+0.182$ $[+0.019,+0.346]$, $0.031$ \\
+  PDI                            & 6 & $+0.047$ $[-0.044,+0.138]$, $0.284$ & $+0.044$ $[-0.049,+0.137]$, $0.331$ & $-0.003$ & $+0.040$ $[-0.063,+0.144]$, $0.413$ \\
+  Zeta potential (mV)            & 4 & $+0.83$ $[-5.20,+6.85]$, $0.766$    & $+0.21$ $[-5.66,+6.09]$, $0.937$    & $-0.61$  & $+1.19$ $[-4.66,+7.04]$, $0.651$ \\
+  Encapsulation efficiency (\%)  & 5 & $-0.75$ $[-12.07,+10.57]$, $0.884$  & $+0.31$ $[-13.25,+13.88]$, $0.960$  & $+1.06$  & $+0.89$ $[-14.58,+16.36]$, $0.896$ \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+The particle-size coefficient is essentially unchanged. Adding mixing method moves it from $+0.222$ to $+0.212$ on the $\log_{10}$ scale, a $4.3\%$ attenuation, from $1.67$-fold to $1.63$-fold, and it remains significant ($p=0.018$); no mixing-method coefficient is individually significant for size, the largest being $-0.176$ for ethanol injection (Wald $p=0.39$). Restricting to the $616$ records that report a method gives $+0.182$ ($1.52$-fold, $p=0.031$). The three null contrasts remain null under every specification. Mixing method therefore does not account for the size difference.
+
+Two features of the characterised subset explain why the confound is weaker than the database-wide proportions suggest. The $45.7\%$-versus-$8.0\%$ microfluidic split reported in Section~\ref{sec:results:mixed} is computed over all formulations, which are dominated by the two aggregated repositories that contribute no physicochemical records at all. Among the $636$ formulations that actually enter the size model, both arms are predominantly microfluidic-mixed ($408$ of $636$ mRNA-linked records and $38$ of the RNP-linked ones), so the arms are far better matched on mixing method here than in the database at large. Second, mixing method is reported for $616$ of $636$ of those records but for only $3$ of the $20$ RNP-linked ones, so the \texttt{<unreported>} level is close to an RNP indicator; this is why it is retained explicitly rather than dropped, and why the reported-mixing-only refit is given alongside.
+
+\subsubsection{Restricting to characterisation-complete sources}
+\label{sec:results:charrestrict}
+
+Physicochemical characterisation covers $59.8\%$ of RNP-linked formulations ($76$ of $127$) against $2.7\%$ of mRNA-linked ones ($766$ of $28{,}687$), a 22-fold asymmetry that invites the objection that the contrast compares two differently selected literatures. Nineteen of the 39 sources contributing formulations characterise every formulation they contribute. Table~\ref{tab:results:charsweep} sweeps a coverage threshold over the sources entering the size model (Methods, Section~\ref{sec:methodology:charrestrict}).
+
+\begin{table}[htbp]
+ \centering
+ \caption[Characterisation-coverage threshold sweep]{Particle-size contrast refitted on the sources whose characterisation coverage, the fraction of the formulations they contribute that carry at least one physicochemical record, is at or above each threshold. The final two columns give the characterised share of each cargo arm among the formulations of the retained sources, so the row at which the selection asymmetry disappears is visible directly.}
+ \vspace{3mm}
+ \label{tab:results:charsweep}
+ \footnotesize
+ \begin{tabular}{@{}lrrcccc@{}}
+  \toprule
+  Threshold & Sources & $n$ & $\beta$ [95\% CI] & Fold [95\% CI] & $p$ & Characterised share (mRNA / RNP) \\
+  \midrule
+  $\geq 0\%$ (published) & 19 & 636 & $+0.222$ $[+0.040,+0.404]$ & $1.67$ $[1.10,2.53]$ & $0.020$ & $0.027$ / $0.598$ \\
+  $\geq 25\%$            & 15 & 629 & $+0.203$ $[+0.027,+0.379]$ & $1.60$ $[1.03,2.48]$ & $0.039$ & $0.993$ / $0.933$ \\
+  $\geq 50\%$            & 14 & 626 & $+0.203$ $[+0.007,+0.400]$ & $1.60$ $[1.02,2.51]$ & $0.043$ & $0.993$ / $0.931$ \\
+  $\geq 75\%$            & 13 & 624 & $+0.197$ $[-0.015,+0.410]$ & $1.58$ $[0.97,2.57]$ & $0.065$ & $0.995$ / $0.971$ \\
+  $\geq 90\%$            & 12 & 623 & $+0.190$ $[-0.026,+0.407]$ & $1.55$ $[0.94,2.55]$ & $0.078$ & $0.999$ / $1.000$ \\
+  $\geq 100\%$           & 11 & 527 & $+0.195$ $[-0.043,+0.433]$ & $1.57$ $[0.91,2.71]$ & $0.097$ & $1.000$ / $1.000$ \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+The coefficient is flat across the sweep. It moves from $+0.222$ to $+0.195$, from $1.67$-fold to $1.57$-fold, while the characterised share of the mRNA arm rises from $2.7\%$ to $100\%$: the asymmetry is gone by the first threshold and the estimate barely notices. The size contrast is therefore not produced by the characterisation selection, which is what the source random intercept predicts and what the sweep demonstrates.
+
+What the restriction does cost is precision. Each step removes sources, so the cluster count falls from 19 to 11 and the cluster-df interval widens monotonically, crossing $\alpha=0.05$ between the $50\%$ and $75\%$ thresholds. At the strictest restriction the estimate is $1.57$-fold with $p=0.097$. That is a loss of clusters rather than a change in the estimate, and the first threshold at which the asymmetry is fully removed ($\geq 25\%$, where both arms exceed $93\%$ characterised) still gives $1.60$-fold at $p=0.039$. The $100\%$ restriction additionally drops \texttt{walther\_2024\_rnp\_vs\_mrna}, one of the two dual-cargo sources, since it characterises only 2 of the 4 formulations it contributes, so the strictest row also discards half the confound-free evidence. The three null contrasts remain null at every threshold ($p=0.36$, $0.86$, $0.63$ at the $100\%$ restriction).
+
+\subsubsection{The unlabeled cargo class}
+\label{sec:results:unlabeled}
+
+$2{,}092$ experiments ($5.3\%$) carry \texttt{cargo\_class = 'unlabeled'}, meaning the source states no cargo for that record; all $2{,}092$ have a null verbatim \texttt{cargo\_type}, so the label reflects absent reporting rather than a classification failure. They come from nine sources, concentrated in the iPhos plate and multiclass exports ($1{,}716$ experiments over $572$ formulations) and LNPDB ($269$), with the remainder from \texttt{jayaraman2012\_dlinmc3dma} ($56$), \texttt{semple2010\_dlinkc2dma} ($25$), \texttt{akhter2026\_hbv\_rnp\_lnp} ($12$), \texttt{xue2024\_cad\_lipids} ($6$), \texttt{akinc2008\_lipidoids} ($6$) and \texttt{lu2025\_spleen\_tropic\_lnp} ($2$).
+
+These are not latent mRNA records. Three of the nine contributing sources are siRNA-era structure-activity papers (Akinc 2008, Semple 2010, Jayaraman 2012 \cite{Akinc2008Combinatorial, semple2010, jayaraman2012}) whose cargo is siRNA at study level, and two are RNP studies \cite{akhter2026, lu2025}; LNPDB is mixed. Treating the class as unreported mRNA would therefore be wrong on the majority of it. What the unlabeled records have in common is not a cargo but a reporting style: they are plate-level or SAR-table rows where the cargo was stated once in the paper's methods and not repeated per row, and design principle~\ref{goal:printedonly} forbids inferring it into the record.
+
+Their effect on the contrast is bounded by how few carry characterisation. $905$ formulations have only unlabeled experiments, and just $6$ of those carry any physicochemical record. Forcing all $905$ into the mRNA arm as a worst case (Methods, Section~\ref{sec:methodology:unlabeled}) adds $6$ records to the size model and moves the coefficient from $+0.222$ to $+0.232$, $1.67$-fold to $1.70$-fold ($p$ from $0.020$ to $0.015$), and adds nothing at all to the PDI, zeta-potential or encapsulation-efficiency models, whose estimates are unchanged to four decimal places. The unlabeled class is consequential for the experiment-level cargo taxonomy of Table~\ref{tab:results:cargo} and immaterial to every physicochemical contrast reported here.
+
+\subsubsection{Duplicate flagging and resolution}
+\label{sec:results:duplicates}
+
+\texttt{formulation\_crossref} holds $299{,}655$ flagged pairs, $299{,}652$ from the automatic ionizable-lipid rule and $3$ added by manual review, spanning $28{,}808$ of the $36{,}551$ formulations. Reported as a count that figure badly overstates what is flagged. Because the automatic rule matches on ionizable-lipid identity alone, its pairs form $8{,}642$ connected components whose largest holds $2{,}302$ members, which is every formulation built on one popular ionizable lipid rather than a set of duplicate recipes. All $299{,}655$ pairs are cross-source, the rule having been restricted that way by construction.
+
+Applying the composition-based definition of the shipped default policy (Methods, Section~\ref{sec:methodology:dedup_policy}) gives a very different and much smaller picture. $35{,}149$ formulations carry an identified ionizable lipid and so can be matched on composition; among them there are $2{,}274$ strict duplicate sets covering $7{,}359$ formulations, median set size $2$ and maximum $197$. Only $6$ of the $2{,}274$ sets ($0.3\%$) span more than one source: $2{,}268$ lie entirely within a single source, chiefly LNPDB ($4{,}637$ member rows), LNP\_ML ($1{,}821$) and LNP Atlas ($420$), where one recipe is carried as several rows differing only in which readout they are attached to. Inspection confirms this: a typical LNPDB set is one composition repeated across in-vitro, liver, lung, kidney and spleen readouts, which under a schema that separates formulations from experiments is a redundant recipe row rather than a distinct formulation.
+
+The two facts together are a defect in the automatic rule, and are stated plainly here rather than left for a user to discover. Of the $34{,}550$ strict duplicate pairs, the existing flag catches $9$ and misses $34{,}541$: it flags a very large number of pairs that are not duplicate recipes while missing almost every pair that is, because the duplicates are overwhelmingly intra-source and the rule looks only across sources and ignores ratios. The match-confidence label \texttt{exact\_smiles\_and\_ratio} carried by those rows also over-promises, since the rule never compares ratios; its own notes record the true criterion. The flag remains useful for its original purpose, surfacing cross-source lipid reuse for inspection, and is retained unchanged in the release for that reason, but it is not a duplicate-resolution mechanism and the release no longer presents it as one.
+
+The default policy resolves the $2{,}274$ strict sets to one representative each, collapsing $5{,}085$ rows and leaving $31{,}466$ formulations in a resolved view. The $5{,}005$ experiments and $335$ physicochemical records attached to collapsed rows re-point to the representative rather than being discarded, so the resolution reduces formulation rows by $13.9\%$ while losing no readout. $74$ of the $2{,}274$ sets contain members whose linked experiments disagree on cargo class, which is the expected consequence of one recipe being tested with more than one cargo and is preserved by re-pointing.
+
+Resolution leaves the published contrasts intact (Table~\ref{tab:results:dedup}). The size coefficient moves from $+0.222$ to $+0.210$, $1.67$-fold to $1.62$-fold, and stays significant ($p=0.032$) on $536$ records across 18 sources; the three nulls remain null.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Contrasts after default duplicate resolution]{The four source-adjusted contrasts before and after applying the default duplicate-resolution policy, which removes the non-representative members of every strict duplicate set. Resolution can only remove records, so this tests whether the published estimates depend on repeated recipes being counted more than once.}
+ \vspace{3mm}
+ \label{tab:results:dedup}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrccr@{}}
+  \toprule
+  Measure & $n$ (unres.\ $\to$ res.) & Sources & $\beta_{\text{unresolved}}$, $p$ & $\beta_{\text{resolved}}$ [95\% CI], $p$ & ICC \\
+  \midrule
+  Particle size ($\log_{10}$ nm) & $636 \to 536$ & $19 \to 18$ & $+0.222$, $0.020$ & $+0.210$ $[+0.020,+0.400]$, $0.032$ & $0.752$ \\
+  PDI                            & $634 \to 539$ & $17 \to 16$ & $+0.047$, $0.284$ & $+0.029$ $[-0.047,+0.105]$, $0.429$ & $0.158$ \\
+  Zeta potential (mV)            & $262 \to 245$ & $12 \to 12$ & $+0.83$, $0.766$  & $+1.67$ $[-4.37,+7.71]$, $0.552$   & $0.436$ \\
+  Encapsulation efficiency (\%)  & $507 \to 418$ & $11 \to 11$ & $-0.75$, $0.884$  & $-2.34$ $[-17.88,+13.21]$, $0.742$ & $0.115$ \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+Taken together, mRNA- and RNP-linked formulations differ robustly on particle size alone, and that difference is stable to withholding any single source. Its magnitude is $1.67$-fold when cross-study evidence is used under an exchangeability assumption, and $1.39$-fold when restricted to the within-source evidence that needs no such assumption, consistent in direction and magnitude, but significant only in the former. The PDI difference seen in the unadjusted tests does not survive adjustment and is not supported within sources either. Encapsulation efficiency is indistinguishable between cargo classes on the measure that is most consistent across laboratories. Zeta potential is the one measure left genuinely open: null across studies, but with a reversed and nominally significant difference inside the single source able to test it.
+
+The size result survives every structural objection the resource's own composition raises. Its coefficient is unchanged by fitting mixing method jointly (Section~\ref{sec:results:joint}, $1.63$-fold, $p=0.018$), by restricting to sources that characterise everything they contribute (Section~\ref{sec:results:charrestrict}, $1.57$-fold with the selection asymmetry removed), by forcing the unlabeled cargo class into the mRNA arm (Section~\ref{sec:results:unlabeled}, $1.70$-fold), and by resolving candidate duplicate formulations (Section~\ref{sec:results:duplicates}, $1.62$-fold, $p=0.032$). Across all of these the estimate stays between $1.55$- and $1.70$-fold, and the three nulls stay null. The binding constraint on all four measures is not any of these, but that only two sources in 43 characterise both cargo classes under common conditions, and Section~\ref{sec:discussion:future} accordingly identifies matched-condition characterisation as the resource's highest-value addition.

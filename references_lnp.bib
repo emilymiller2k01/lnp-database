@@ -1,0 +1,334 @@
+% =====================================================================
+% references_lnp.bib
+% BibTeX entries for the 39 source datasets in the unified LNP database.
+% Cite keys match the \citep{...} keys used in methodology_intro.tex
+% (Table: LNP database source datasets).
+%
+% PROVENANCE OF FIELDS:
+%   * title, journal, year, doi, url  -- taken from figure_data/data_sources.csv
+%     and the dataset names in overall_coverage_output.txt. These are reliable.
+%   * author, volume, pages, number   -- BEST EFFORT, reconstructed from memory
+%     and NOT guaranteed. VERIFY every one against the DOI before submission
+%     (e.g. `curl -LH "Accept: application/x-bibtex" https://doi.org/<DOI>`).
+%   * Entries marked "VERIFY: no DOI in source file" need the DOI added.
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+% Aggregated repositories / ML screening sets / virtual libraries
+% ---------------------------------------------------------------------
+
+@misc{lnp_ml,
+  author       = {Witten, Jacob and Raji, Idris and Manan, Rajith S. and others},
+  title        = {{LNP\_ML}: machine-learning dataset and models for lipid nanoparticle mRNA delivery},
+  howpublished = {GitHub repository, \url{https://github.com/jswitten/LNP_ML}},
+  year         = {2024},
+  note         = {Aggregated formulation + activity screening data. VERIFY authors/year against the linked publication.}
+}
+
+@misc{lnpdb,
+  title        = {{LNPDB}: a database of lipid nanoparticle formulations and structures},
+  howpublished = {\url{https://lnpdb.molcube.com/}},
+  year         = {2024},
+  note         = {molcube.com. Formulation records with matched CHARMM .prm/.rtf structure files. VERIFY citation details.}
+}
+
+@misc{lnp_atlas,
+  title        = {{LNP Atlas}: a curated atlas of lipid nanoparticle formulations},
+  howpublished = {\url{https://lnp-atlas.kisti.re.kr/}},
+  year         = {2024},
+  note         = {KISTI. VERIFY citation details.}
+}
+
+@misc{agile,
+  author       = {Xu, Yu and Ma, Shang and Cui, Haotian and others},
+  title        = {{AGILE}: a deep-learning platform to accelerate lipid nanoparticle design for {mRNA} delivery},
+  howpublished = {GitHub repository, \url{https://github.com/bowang-lab/AGILE}},
+  year         = {2024},
+  note         = {Candidate virtual library (11{,}196 lipids) + 100-lipid fine-tuning set. VERIFY the associated paper DOI (likely Nat. Commun. 2024).}
+}
+
+@article{iphos,
+  author       = {Ding, Dan and others},
+  title        = {{iPhos} ionizable phospholipid dataset (via the {LipoBART} repository)},
+  journal      = {arXiv preprint},
+  year         = {2023},
+  doi          = {10.48550/arXiv.2308.01402},
+  note         = {Multiclass activity + SMILES pool + raw plate targets, redistributed via LipoBART. Original iPhos lipids: Liu \emph{et al.}, Nat. Mater. 2021 (10.1038/s41563-020-00886-0) -- cite that too if appropriate.}
+}
+
+@article{moore2025,
+  author       = {Moore, and others},
+  title        = {Unleashing the power of machine learning in nanomedicine formulation development},
+  journal      = {ChemRxiv preprint},
+  year         = {2025},
+  doi          = {10.26434/chemrxiv-2025-2lb14-v2},
+  note         = {Nanomedicine production log; physicochemical records only. VERIFY authors.}
+}
+
+@article{smartmicrofluidics,
+  author       = {others},
+  title        = {Smart Microfluidics: a curated dataset of microfluidic liposome formulations with cross-laboratory validation for machine-learning applications},
+  journal      = {Data in Brief},
+  year         = {2026},
+  url          = {https://www.sciencedirect.com/science/article/pii/S2352340926002209},
+  note         = {VERIFY: no DOI in source file; add volume/article no.}
+}
+
+@article{pnas_endothelial,
+  author       = {Sago, Cory D. and Lokugamage, Melissa P. and Paunovska, Kalina and others},
+  title        = {High-throughput in vivo screen of functional mRNA delivery identifies nanoparticles for endothelial cell gene editing},
+  journal      = {Proceedings of the National Academy of Sciences},
+  year         = {2018},
+  doi          = {10.1073/pnas.1811276115},
+  note         = {VERIFY volume/pages (approx. 115(42):E9944--E9952).}
+}
+
+@article{sort2020,
+  author       = {Cheng, Qiang and Wei, Tuo and Farbiak, Lukas and Johnson, Lindsay T. and Dilliard, Sean A. and Siegwart, Daniel J.},
+  title        = {Selective organ targeting ({SORT}) nanoparticles for tissue-specific mRNA delivery and CRISPR--Cas gene editing},
+  journal      = {Nature Nanotechnology},
+  year         = {2020},
+  doi          = {10.1038/s41565-020-0669-6},
+  note         = {VERIFY volume/pages (approx. 15:313--320).}
+}
+
+
+% ---------------------------------------------------------------------
+% RNP / protein delivery studies (hand-curated primary literature)
+% ---------------------------------------------------------------------
+
+@article{wei2020,
+  author       = {Wei, Tuo and Cheng, Qiang and Min, Yi-Li and Olson, Eric N. and Siegwart, Daniel J.},
+  title        = {Systemic nanoparticle delivery of {CRISPR-Cas9} ribonucleoproteins for effective tissue specific genome editing},
+  journal      = {Nature Communications},
+  year         = {2020},
+  doi          = {10.1038/s41467-020-17029-3},
+  note         = {VERIFY volume/article no. (approx. 11:3232).}
+}
+
+@article{geocas9_2024,
+  author       = {others},
+  title        = {Lipid nanoparticle delivery of {GeoCas9} ribonucleoprotein for lung and liver genome editing},
+  journal      = {Nature Biotechnology},
+  year         = {2024},
+  doi          = {10.1038/s41587-024-02437-3},
+  note         = {SI-derived formulations + ENA PRJNA1157587 run metadata. VERIFY authors/volume.}
+}
+
+@article{walther2022,
+  author       = {Walther, Johanna and others},
+  title        = {Impact of formulation conditions on lipid nanoparticle characteristics and functional delivery of {CRISPR} {RNP} for gene knock-out and correction},
+  journal      = {Pharmaceutics},
+  year         = {2022},
+  volume       = {14},
+  number       = {1},
+  pages        = {213},
+  doi          = {10.3390/pharmaceutics14010213},
+  note         = {VERIFY authors.}
+}
+
+@article{walther2024,
+  author       = {Walther, Johanna and others},
+  title        = {Comparison of lipid nanoparticle-delivered {Cas9} ribonucleoprotein and {mRNA}/sgRNA for gene editing},
+  journal      = {European Journal of Pharmaceutics and Biopharmaceutics},
+  year         = {2024},
+  doi          = {10.1016/j.ejpb.2024.114207},
+  note         = {VERIFY authors/volume.}
+}
+
+@article{onuma2024,
+  author       = {Onuma, Hiroki and others},
+  title        = {Branched ionizable lipid structure--activity relationships for hepatic {Cas9} ribonucleoprotein delivery by lipid nanoparticles},
+  journal      = {iScience},
+  year         = {2024},
+  doi          = {10.1016/j.isci.2024.110928},
+  note         = {VERIFY authors/volume.}
+}
+
+@article{haley2025,
+  author       = {Haley, Rebekah M. and others},
+  title        = {Lipid nanoparticles for in vivo lung delivery of {CRISPR-Cas9} ribonucleoproteins},
+  journal      = {ACS Nano},
+  year         = {2025},
+  doi          = {10.1021/acsnano.4c16617},
+  note         = {VERIFY authors/volume. Source of the C16 aggregation outliers.}
+}
+
+@article{holubowicz2025,
+  author       = {Holubowicz, and others},
+  title        = {Lipid nanoparticle formulations for adenine base editor and prime editor ribonucleoprotein delivery},
+  journal      = {Nature Biomedical Engineering},
+  year         = {2025},
+  doi          = {10.1038/s41551-024-01296-2},
+  note         = {ENA PRJNA1124167. VERIFY authors/volume.}
+}
+
+@article{im2024,
+  author       = {Im, and others},
+  title        = {Finely tuned ionizable lipid nanoparticles for the delivery of {CRISPR/Cas9} ribonucleoproteins},
+  journal      = {Journal of Nanobiotechnology},
+  year         = {2024},
+  doi          = {10.1186/s12951-024-02427-2},
+  note         = {VERIFY authors/volume.}
+}
+
+@article{lu2025,
+  author       = {Lu, and others},
+  title        = {A multistep platform identifies spleen-tropic lipid nanoparticles for {T} cell ribonucleoprotein and {Cre} delivery},
+  journal      = {Science Advances},
+  year         = {2025},
+  doi          = {10.1126/sciadv.ady5579},
+  note         = {Source of the DOTAP cationic zeta-potential series. VERIFY authors/volume.}
+}
+
+@article{lee2022,
+  author       = {Lee, and others},
+  title        = {{NanoRNP}: nanoparticle delivery of {Cas9} ribonucleoprotein},
+  journal      = {Chemistry of Materials},
+  year         = {2022},
+  doi          = {10.1021/acs.chemmater.1c02844},
+  note         = {VERIFY title/authors/volume.}
+}
+
+@article{mirjalili2022,
+  author       = {Mirjalili Mohanna, Seyedeh Zeinab and others},
+  title        = {{LNP-mediated} delivery of {CRISPR} {RNP} for gene editing in the mouse cornea},
+  journal      = {Journal of Controlled Release},
+  year         = {2022},
+  doi          = {10.1016/j.jconrel.2022.08.042},
+  note         = {VERIFY title/authors/volume.}
+}
+
+@article{akhter2026,
+  author       = {Akhter, and others},
+  title        = {Lipid nanoparticle delivery of {Cas9} ribonucleoprotein for {HBV} genome editing},
+  journal      = {Virus Research},
+  year         = {2026},
+  note         = {VERIFY: no DOI in source file; add DOI/volume/authors.}
+}
+
+@article{lummerstorfer2026,
+  author       = {Lummerstorfer, and others},
+  title        = {An oligoamine-lipidoid screen for {Cas9} ribonucleoprotein lipid nanoparticle delivery},
+  journal      = {European Journal of Pharmaceutical Sciences},
+  year         = {2026},
+  note         = {VERIFY: no DOI in source file; add DOI/volume/authors.}
+}
+
+@article{sato2026,
+  author       = {Sato, and others},
+  title        = {sgRNA thermal denaturation and its impact on ribonucleoprotein lipid nanoparticle performance},
+  journal      = {RSC Pharmaceutics},
+  year         = {2026},
+  doi          = {10.1039/d5pm00189g},
+  note         = {VERIFY authors/volume.}
+}
+
+@article{pscas9_2024,
+  author       = {Degtev, Iaroslav and Bravo, Jack P. K. and others},
+  title        = {Engineered {PsCas9} enables therapeutic genome editing in mouse liver with lipid nanoparticles},
+  journal      = {Nature Communications},
+  year         = {2024},
+  doi          = {10.1038/s41467-024-53418-8},
+  note         = {VERIFY authors/volume.}
+}
+
+@article{bend2025,
+  author       = {Padilla, Marshall S. and others},
+  title        = {{BEND}: a library of ionizable lipids for {mRNA} and ribonucleoprotein lipid nanoparticle delivery},
+  journal      = {Nature Communications},
+  year         = {2025},
+  doi          = {10.1038/s41467-024-55137-6},
+  note         = {VERIFY title/authors/volume.}
+}
+
+@article{kim2024,
+  author       = {Kim, and others},
+  title        = {Lipid nanoparticle-mediated {CRISPR-Cas13a} delivery for bacterial gene targeting},
+  journal      = {Advanced Healthcare Materials},
+  year         = {2024},
+  doi          = {10.1002/adhm.202403281},
+  note         = {VERIFY authors/volume.}
+}
+
+@article{liu2026,
+  author       = {Liu, and others},
+  title        = {Lung-specific lipid nanoparticle protein delivery identified by mass-spec high-throughput screening ({MSHTS})},
+  journal      = {Nano Letters},
+  year         = {2026},
+  doi          = {10.1021/acs.nanolett.6c00040},
+  note         = {VERIFY title/authors/volume.}
+}
+
+@article{masarwy2025,
+  author       = {Masarwy, Razan and others},
+  title        = {{EGFR}-targeted {CRISPR/Cas9} {mRNA}-lipid nanoparticles for {SOX2} knockout in head and neck cancer},
+  journal      = {Advanced Science},
+  year         = {2025},
+  doi          = {10.1002/advs.202411032},
+  note         = {VERIFY authors/volume.}
+}
+
+
+% ---------------------------------------------------------------------
+% SAXS / structural series
+% ---------------------------------------------------------------------
+
+@article{diant_saxs,
+  author       = {others},
+  title        = {Structural comparison of {ASO}-loaded lipid nanoparticles produced by coaxial turbulent jet versus microfluidic mixing},
+  journal      = {Molecular Pharmaceutics},
+  year         = {2023},
+  doi          = {10.1021/acs.molpharmaceut.3c00390},
+  note         = {VERIFY title/authors/volume.}
+}
+
+@article{hts_saxs,
+  author       = {others},
+  title        = {High-throughput small-angle {X}-ray scattering of {ASO}-loaded lipid nanoparticles: purification state and total-lipid concentration series},
+  journal      = {ACS Nano},
+  year         = {2023},
+  doi          = {10.1021/acsnano.3c01186},
+  note         = {Covers both the pre/post-purification and the 1/2/4 mM concentration-series datasets. VERIFY title/authors/volume.}
+}
+
+@article{lyo_saxs,
+  author       = {others},
+  title        = {Fresh versus lyophilised {mRNA}-lipid nanoparticles: an excipient and buffer screening study with small-angle {X}-ray scattering},
+  journal      = {Journal of Controlled Release},
+  year         = {2024},
+  doi          = {10.1016/j.jconrel.2024.07.052},
+  note         = {VERIFY title/authors/volume.}
+}
+
+
+% ---------------------------------------------------------------------
+% Sequencing-run metadata
+% ---------------------------------------------------------------------
+
+@misc{ena_geocas9,
+  title        = {{GeoCas9} {RNP-LNP} sequencing runs},
+  howpublished = {European Nucleotide Archive, accession {PRJNA1157587}, \url{https://www.ebi.ac.uk/ena/browser/view/PRJNA1157587}},
+  year         = {2024},
+  note         = {Raw NGS run metadata linked to \citep{geocas9_2024}.}
+}
+
+@misc{ena_holubowicz,
+  title        = {Base/prime-editor {RNP-LNP} sequencing runs},
+  howpublished = {European Nucleotide Archive, accession {PRJNA1124167}, \url{https://www.ebi.ac.uk/ena/browser/view/PRJNA1124167}},
+  year         = {2025},
+  note         = {Raw NGS run metadata linked to \citep{holubowicz2025}.}
+}
+
+
+% ---------------------------------------------------------------------
+% Reference resource
+% ---------------------------------------------------------------------
+
+@misc{swisslipids,
+  title        = {{SwissLipids}: a knowledgebase for lipid biology},
+  howpublished = {\url{https://www.swisslipids.org/}},
+  year         = {2024},
+  note         = {Reference export used for lipid entity resolution. Cite also Aimo \emph{et al.}, Bioinformatics 2015, 10.1093/bioinformatics/btv285.}
+}

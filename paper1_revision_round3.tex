@@ -1,0 +1,424 @@
+% ===========================================================================
+% ROUND 3 REVISIONS, keyed to LNP_paper1-10.pdf
+% Sections match the reviewer's own numbering.
+% ===========================================================================
+
+
+% ###########################################################################
+% PART 3. NUMERICAL AND TEXTUAL FIXES (do these first, they are quick)
+% ###########################################################################
+
+% --- 3a. Section 3.5, state the denominator -------------------------------
+% REPLACE "But 68.2% of held-out structures carry a fingerprint identical to a
+% training structure (Figure 4), because..." WITH:
+
+But 1{,}262 of the 1{,}851 held-out structures (68.2\%) carry a fingerprint
+identical to a training structure (Figure~\ref{fig:lookup}), because the
+representation cannot separate them.
+
+% NOTE: the figure is row-based (65\% of rows); this sentence is
+% structure-based (68.2\% of structures). Both are correct and both are in
+% results/nn_similarity_summary_reporter_luminescence.csv. Naming the
+% denominator here is what stops the two reading as a contradiction.
+
+% --- 3b. Section 3.5, stray comma -----------------------------------------
+% "84,Da"  ->  "84\,Da"      (the comma should be a thin space)
+
+% --- 3c. Section 3.9, full stop inside a parenthetical --------------------
+% REPLACE "(24, 10 and 4 experiments. 38 in total, 0.15% of the data)" WITH:
+
+(24, 10 and 4 experiments, 38 in total and 0.15\% of the data)
+
+% --- 3d. Section 3.4, missing punctuation before a figure reference -------
+% REPLACE "($\rho = +0.891$ by fraction of rows Figure~\ref{fig:mechanism})"
+% WITH:
+
+($\rho = +0.891$ by fraction of rows, Figure~\ref{fig:mechanism})
+
+% --- 3e. Section 3.4, comma splice ----------------------------------------
+% REPLACE "Nor is the relationship a contrast between the extremes, among the
+% eleven studies with partial overlap, Spearman is +0.664 (p = 0.026), so
+% transfer is graded within the intermediate range too." WITH:
+
+Nor is the relationship a contrast between the extremes. Among the eleven
+studies with partial overlap, Spearman is $+0.664$ ($p = 0.026$), so transfer
+is graded within the intermediate range too.
+
+% --- 3f. Introduction, match the abstract ---------------------------------
+% "and scrambled-label controls sit at zero"
+%   -> "and scrambled-label controls sit at or near zero"
+
+% --- 3g. Figure 1 caption, it now shows three model classes ---------------
+% REPLACE "Within-block Spearman correlation for two model classes under three
+% splits of identical data and features." WITH:
+
+Within-block Spearman correlation for three model classes under three splits of
+identical data and features. The 1-NN Tanimoto bars are a lookup baseline
+rather than a competing model (Section~\ref{sec:p1:res:lookup}).
+
+% --- 3h. Conclusions and abstract, the "0.514 of the 0.677" construction --
+% It reads as though 0.514 were a fraction of 0.677. In BOTH places REPLACE
+% "recovers 0.514 of the 0.677 that gradient boosting reports" WITH:
+
+reaches $0.514$ against gradient boosting's $0.677$
+
+% --- 3i. Float placement ---------------------------------------------------
+% Table 3 currently lands between the two halves of Section 3.3's text and
+% Table 4 is introduced before Table 3 is discussed. Move Table 3 to a [tbp]
+% float before Section 3.3 begins, or place it with [H] at the end of
+% Section 3.2 where it is discussed.
+
+% --- 3j. THE PLACEHOLDER ---------------------------------------------------
+% [ADD DATABASE REF HERE] is still in Section 2.1 and is the most visible
+% thing in the manuscript. The text and the BibTeX stub are in
+% paper1_revision_remaining.tex section D. In short, for a companion paper not
+% yet submitted:
+%
+%   The underlying database is our own, assembled for this programme of work
+%   and described in full in a companion manuscript in preparation
+%   \cite{Miller2026LNPDatabase}; the present paper adds the comparability
+%   layer of this section and the evaluation protocol of
+%   Section~\ref{sec:p1:protocol}, and modifies no row of it.
+%
+%   @unpublished{Miller2026LNPDatabase,
+%     author = {Miller, Emily},
+%     title  = {A provenance-preserving database of lipid nanoparticle
+%               delivery experiments},
+%     note   = {Manuscript in preparation}, year = {2026}}
+%
+% Data availability remains the separate problem: every number rests on a
+% database a reader cannot obtain. See paper1_revision_remaining.tex D2.
+
+
+% ###########################################################################
+% PART 2. REDUNDANCY CUTS
+% ###########################################################################
+
+% --- 2a. rho_wtd / +0.581 / the three largest folds (4 occurrences) -------
+% KEEP the Section 3.3 coverage paragraph ("Weighting by size changes what is
+% being measured..."). Then:
+%
+% (i) CUT the closing clause of Section 3.3's last paragraph, so it reads:
+%     "The pooled figure conceals wide variation. Across the 34 held-out
+%      studies, per-fold correlation ranges from -0.412 to +0.898, and ten
+%      studies score below zero (Figure 2). The three largest folds score
+%      0.85, 0.61 and 0.87."
+%
+% (ii) CUT the Figure 2 caption back to the median line:
+
+\caption[Per-fold spread]{\textbf{Ten of 34 held-out studies score below
+zero.} Per-study within-block Spearman under leave-one-study-out, sorted. The
+dashed line marks the median.}
+
+% --- 2b. "269 of 273 endpoint names" (4 occurrences) ----------------------
+% CUT the number from Section 2.1's problem list, leaving the qualitative
+% claim. REPLACE problem 1 WITH:
+
+\item Endpoints are study-private. Almost every mRNA endpoint name appears in
+a single publication, so there is no common scale on which to pool. The count
+is given in Section~\ref{sec:p1:res:connectivity}.
+
+% --- 2c. "65.2% at one shared lipid, 29.5% at two" (3 occurrences) --------
+% Section 4.3 should reference rather than restate. REPLACE "Second, libraries
+% are chemically disjoint. Linking blocks through shared lipids, the largest
+% connected component covers 65.2% of experiments at one shared lipid but
+% 29.5% at two." WITH:
+
+Second, libraries are chemically disjoint, and linking blocks through shared
+lipids leaves the largest component covering well under a third of experiments
+once two shared lipids are required (Section~\ref{sec:p1:res:connectivity}).
+
+% --- 2d. Zero-overlap mean and CI (4-5 occurrences) -----------------------
+% DROP the confidence interval from the Figure 3 caption, so it ends:
+
+Ten of the thirteen studies sharing no chemistry with training score below
+zero.
+
+% --- 2e. "not evidence that lipid structure is unlearnable" (3x) ----------
+% KEEP it in Section 4.1, where the argument is made. CUT from 4.5 (which is
+% being removed entirely, see Part C) and leave Section 6 as it stands, which
+% states the scope rather than re-deriving it.
+
+% --- 2f. The verbatim closing sentence in 4.5 and 6 -----------------------
+% Resolved by cutting Section 4.5 (Part C).
+
+% --- 2g. Power analysis restated in Section 4.4 ---------------------------
+% REPLACE the whole first paragraph of Section 4.4 WITH:
+
+The benchmark's resolution is limited and should be stated before it is
+misused. A difference of approximately $0.20$ in mean correlation is
+detectable at 80\% power, which the leakage gap sits comfortably inside and a
+difference between two architectures does not
+(Section~\ref{sec:p1:power}). This benchmark is built to test whether an
+evaluation protocol is sound, not to rank models against each other.
+
+% --- 2h. AGILE/LipoBART contamination (4 occurrences) ---------------------
+% KEEP in full in Section 4.4 only.
+%
+% (i) INTRODUCTION, reduce to one clause. REPLACE "We evaluate standard
+%     baselines over standard molecular representations, not published LNP
+%     architectures: AGILE was trained on data inside this benchmark and
+%     LipoBART on the iPhos library, which is also inside it, so any score
+%     obtained from released weights would be contaminated in a way we could
+%     not quantify from the outside (Section 4.4)." WITH:
+
+We evaluate standard baselines over standard molecular representations, not
+published LNP architectures, whose released weights cannot be scored here
+without contamination we could not quantify (Section~\ref{sec:p1:limitations}).
+
+% (ii) SECTION 5, reference rather than re-derive. REPLACE "AGILE's network is
+%      the tractable case, since retraining it under these frozen splits
+%      removes the contamination that rules out its released weights." WITH:
+
+AGILE's network is the tractable case, since retraining it under these frozen
+splits removes the contamination of Section~\ref{sec:p1:limitations}.
+
+% (iii) SECTION 6 already states the conclusion without re-deriving the
+%       reason. Leave it.
+
+% --- 2i. Anchor re-anchoring (3 occurrences) ------------------------------
+% Section 4.4's version becomes a cross-reference. REPLACE "Separately,
+% re-anchoring shifts the median relative value by up to 3.6 log2 units
+% without changing the within-block ordering (Section 3.10), so rank-based
+% conclusions are invariant to the anchor choice while the variance
+% decomposition should be read as conditional on it." WITH:
+
+Separately, rank-based conclusions are invariant to the anchor choice while
+the variance decomposition is conditional on it
+(Section~\ref{sec:p1:res:sensitivity}).
+
+% --- 2j. Ablation numbers +0.001 / +0.164 (5 occurrences) -----------------
+% CUT the Introduction's restatement. DELETE: "Feature ablation attributes
+% essentially all within-study signal to lipid structure rather than
+% formulation ratios. Removing formulation costs +0.001 across 34 folds, while
+% removing structure costs +0.164 on the 14 folds a structure-free model can
+% score." and REPLACE with a single clause appended to the preceding sentence:
+
+...and the only studies that score below chance are those sharing no chemistry
+with training. Feature ablation attributes essentially all within-study signal
+to lipid structure rather than to formulation ratios.
+
+
+% ###########################################################################
+% PART C. CUT SECTION 4.5 (Outlook)
+% ###########################################################################
+% Delete the section. Its first two sentences describe the infrastructure and
+% are worth keeping once; move them to the end of Section 4.3, after "The
+% honest summary is the distribution over held-out studies, spread included.":
+
+The infrastructure released with this work is an identity-resolved,
+endpoint-typed, anchor-equated view of 43 source datasets in which 88.4\% of
+standardised experiments sit in blocks that admit a cross-lipid comparison,
+with study-aware splits and a scrambled-label control attached. That, with the
+protocol for using it, is what makes the recommendations above checkable
+rather than exhortatory.
+
+% Everything else in 4.5 is already in Section 6, including the closing
+% sentence verbatim.
+
+
+% ###########################################################################
+% PART 4.1 + 4.5. PROMOTE THE REPRESENTATION FINDING
+% ###########################################################################
+% The reviewer is right that this is the paper's second result and is buried.
+% The strongest version is not a retitle but a SPLIT: Section 3.5 currently
+% carries two separate findings under one modest heading. Make them two
+% subsections, so the representation result has its own title in the contents
+% and its own place in the abstract.
+
+% --- 4.1a. Section 3.5 keeps the lookup result, ending after the paragraph
+%           "Most of what the random split measures is therefore reproducible
+%           without a model..." and the similarity-diagnostic paragraph.
+
+% --- 4.1b. NEW subsection, from "The one split where the models clearly
+%           exceed retrieval..." onward:
+
+\subsection{Chemistry grouping is clean in identity but not in representation}
+\label{sec:p1:res:representation}
+
+The one split where the models clearly exceed retrieval is the
+chemistry-grouped one, where gradient boosting's $0.535$ stands against the
+baseline's $0.299$. That split nonetheless permits more retrieval than its
+definition implies. It partitions \texttt{chem\_id} cleanly, with no resolved
+entity on both sides. But 1{,}262 of the 1{,}851 held-out structures (68.2\%)
+carry a fingerprint identical to a training structure
+(Figure~\ref{fig:lookup}), because the representation cannot separate them.
+Only 17 of those 1{,}262 pairs are stereoisomers, and 1{,}202 of the remaining
+1{,}245 are chain-length homologues, differing by a median of six heavy atoms
+and 84\,Da. A binary Morgan fingerprint records which radius-2 environments
+occur and not how many, so a C12 and a C18 tail on one scaffold set identical
+bits.
+
+What fails here is the representation, not the split. Tail length is a primary
+design variable in ionisable lipid libraries, and under the representation
+used here, which is also used widely in this literature, a model grouped away
+from a structure is still shown its homologues as though they were that
+structure. The chemistry-grouped figure of $0.535$ is therefore an upper bound
+on generalisation to a new molecule rather than an estimate of it.
+
+The consequence reaches past this benchmark. Any evaluation that groups on
+chemical identity and represents chemistry with binary circular fingerprints
+inherits the same gap between the two, and the check is cheap -- count the
+held-out structures whose fingerprint already appears in training. A
+count-based or longer-radius fingerprint separates the homologue cases, and a
+benchmark that groups on chemistry should verify that its grouping survives
+the representation rather than assuming it.
+
+% --- 4.1c. ABSTRACT, add after the nearest-neighbour sentence -------------
+
+Chemistry-grouped evaluation does not prevent this. That split is clean in
+identity, yet 68.2\% of its held-out structures carry a fingerprint identical
+to a training structure, because binary Morgan fingerprints do not distinguish
+chain-length homologues.
+
+% --- 4.1d. INTRODUCTION, add to the results preview paragraph -------------
+
+The same benchmark shows that grouping on chemical identity does not by itself
+prevent the overlap, because the representation is coarser than the
+identifier.
+
+
+% ###########################################################################
+% PART 4.2. ANCHORING IS NECESSARY BUT NOT SUFFICIENT
+% ###########################################################################
+% The open point from round 1. Section 2.1.4 presents anchoring as the answer
+% to problem 2, Section 3.8 reports a 35-50% study term on a response that has
+% already been anchored, and nothing joins them. ADD as a new paragraph at the
+% end of Section 3.8, after "...with the balance depending on the studies
+% covered.":
+
+That residual is also a statement about anchoring. \texttt{anchor\_relative}
+subtracts a within-block constant, which removes the assay's gain exactly, and
+the study term is between $35.7\%$ and $49.5\%$ of variance after that
+subtraction. Equating through a single shared lipid therefore removes the part
+of a between-study difference that is a multiplicative offset and leaves
+whatever differs in shape, such as the dynamic range of the readout or the
+spread of the library screened. Anchoring is necessary for magnitudes to be
+comparable at all, and on this data it is demonstrably not sufficient.
+
+% AND a forward pointer in Section 2.1.4, after "...in the manner of
+% common-item equating.":
+
+What this removes is an assay's gain, not its shape, and
+Section~\ref{sec:p1:res:variance} quantifies how much between-study variance
+survives the operation.
+
+% AND it strengthens rather than weakens the Section 4.3 recommendation.
+% REPLACE "Report at least two reference lipids per screen under the same
+% conditions as the library, which turns a study from an isolated block into a
+% connected one and makes magnitude, not merely rank, transferable." WITH:
+
+Report at least two reference lipids per screen under the same conditions as
+the library. One connects a study to the rest and fixes its offset. Two fix
+its scale as well, which is what the residual study term of
+Section~\ref{sec:p1:res:variance} shows a single anchor leaves behind.
+
+
+% ###########################################################################
+% PART 4.5. FRAMING AND TITLE  -- your call, not mine
+% ###########################################################################
+% With the representation finding promoted, the paper has two results of
+% comparable weight and the title carries only the first. Three options:
+%
+% (a) Keep the title. The abstract now carries both; the title carries the
+%     headline. Safest, and "Recognition, not generalisation" is a good title.
+%
+% (b) Widen the subtitle:
+%     "Recognition, not generalisation: how splits and representations fail to
+%      isolate generalisation in machine learning for lipid nanoparticle
+%      delivery"
+%
+% (c) Reframe as benchmark hygiene, which is the reviewer's suggestion:
+%     "Recognition, not generalisation: evaluation protocol and molecular
+%      representation both inflate reported accuracy in lipid nanoparticle
+%      delivery"
+%
+% I would take (b). It keeps the phrase that works, states both findings, and
+% does not promise a general treatment of benchmark design that the paper does
+% not deliver. (c) reads as the broader paper but the evidence for the
+% representation claim is one split in one field, so it would be writing a
+% cheque the Results do not cash.
+
+
+% ###########################################################################
+% PART 4.3. SEED VARIATION ON THE RANDOM SPLIT  -- RUN, result below
+% ###########################################################################
+% analysis/task_1_6_seed_variation.py, 50 seeds, everything else fixed.
+% Output: results/seed_variation_random_split.csv
+%
+%   median   +0.665      sd 0.029
+%   range    +0.590 to +0.709
+%   95% of seeds between +0.612 and +0.705
+%   the reported 0.677 sits inside that spread
+%   the WORST seed still exceeds the study-level +0.261 by +0.329
+%
+% ADD as a paragraph in Section 3.9, after the bootstrap paragraph:
+
+The random-split figure is a single draw of a partition, so it was refitted
+under 50 seeds with the data, features, model and aggregation held fixed. The
+study-level median ranges from $+0.590$ to $+0.709$, with a standard deviation
+of $0.029$ and 95\% of seeds between $+0.612$ and $+0.705$. The $0.677$
+reported here sits inside that spread, a little above its centre of $+0.665$.
+The smallest value any seed produced still exceeds the study-level figure of
+$+0.261$ by $+0.329$, so the gap is a property of what the split allows rather
+than of the partition drawn.
+
+% AND one clause in Section 3.3, so a reader meets it at the headline:
+% after "The effect is therefore a property of the data rather than of one
+% architecture." ADD:
+
+It is not a property of the partition either, since refitting the random split
+under 50 seeds moves it by at most $0.09$
+(Section~\ref{sec:p1:power}).
+
+
+% ###########################################################################
+% PART 3 (continued). THE SECTION 4.1 CLAIM IS NO LONGER TRUE AS WRITTEN
+% ###########################################################################
+% The reviewer asked whether "no configuration we tried performs better than
+% chance" still covers the 1-NN baseline. Checked against every per-fold
+% result on disk (analysis/task_1_6_zero_overlap_check.py). On the thirteen
+% zero-overlap folds, mean per-fold Spearman with a bootstrap interval:
+%
+%   gbm, structure + formulation   -0.086  [-0.191, +0.015]   contains zero
+%   gbm, structure only            -0.107  [-0.210, -0.013]   below zero
+%   ridge, structure + formulation -0.104  [-0.196, -0.021]   below zero
+%   1-NN Tanimoto                  -0.176  [-0.293, -0.059]   below zero
+%   gbm, scrambled control         -0.004  [-0.043, +0.035]   at zero
+%   gbm, formulation only     (6)  +0.121  [+0.004, +0.270]   ABOVE zero
+%   gbm, formulation + context(6)  +0.129  [+0.025, +0.255]   ABOVE zero
+%
+% The last two are not explained by fold selection. Paired on the six
+% zero-overlap folds they can score, the full model reaches -0.031 while
+% formulation-only reaches +0.059 (better in 5/6) and formulation+context
+% +0.072 (better in 6/6).
+%
+% REPLACE "The zero-overlap folds are the only folds in this benchmark that
+% test the second claim, and on those folds no configuration we tried performs
+% better than chance." WITH:
+
+The zero-overlap folds are the only folds in this benchmark that test the
+second claim, and on those folds no configuration that uses lipid structure
+performs better than chance. Gradient boosting over structure and formulation
+has a bootstrap interval containing zero, and the structure-only, ridge and
+nearest-neighbour configurations sit below it. The two formulation-only
+configurations do score above zero, reaching $+0.059$ and $+0.072$ on the six
+zero-overlap folds where a near-constant predictor can be scored at all,
+against the full model's $-0.031$ on those same folds. Six folds with
+intervals that barely exclude zero will not carry a positive claim, but the
+direction is worth stating plainly: what little survives a library boundary
+here comes from formulation contrast rather than from lipid structure, and
+adding structural features to those folds makes the prediction worse.
+
+% CONSISTENCY NOTE. This does not contradict Section 3.7. There, formulation
+% costs +0.001 across all 34 folds, because structure carries the signal
+% wherever chemistry overlaps. Here, on folds with no overlap, structure has
+% nothing to retrieve and transfers negatively, so a model that ignores it
+% does slightly better. If you want the two stated together, add to Section
+% 3.7 after the paired-fold paragraph:
+
+The ordering reverses where there is no chemical overlap to exploit. On the
+six zero-overlap folds a formulation-only model can score, it reaches $+0.059$
+against the full model's $-0.031$ (Section~\ref{sec:p1:disc:collapse}), so the
+formulation block is not uninformative in general, only redundant wherever
+structure can be recognised.

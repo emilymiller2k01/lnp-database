@@ -1,0 +1,75 @@
+% Figure captions for Paper 1. Paths assume \graphicspath{{lnp_paper1_manuscript_figures/}}
+% Use the .pdf versions: vector, so they stay sharp at any print size.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{fig1_leakage_gap.pdf}
+\caption[Performance under three splits]{\textbf{Performance collapses when the
+split respects study structure.} Within-block Spearman correlation for two model
+classes under three splits of identical data and features. Luminescence
+endpoints, 24{,}545 experiments. Random and chemistry-grouped splits yield one
+fold each; leave-one-study-out yields 34 (see Figure~\ref{fig:foldspread}).}
+\label{fig:leakage}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{fig2_fold_spread.pdf}
+\caption[Per-fold spread]{\textbf{Ten of 34 held-out studies score below zero.}
+Per-study within-block Spearman under leave-one-study-out, sorted. The dashed
+line marks the median. A pooled statistic weighted by fold size would have
+reported approximately $0.8$, since the three largest folds score $0.85$, $0.61$
+and $0.87$.}
+\label{fig:foldspread}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{fig3_mechanism.pdf}
+\caption[Transfer tracks shared chemistry]{\textbf{Transfer tracks shared
+chemistry.} For each held-out study, within-block Spearman against the fraction
+of its lipids also present in the training set ($\rho = +0.89$, $n = 34$
+studies). Point area is proportional to fold size. Studies sharing no chemistry
+with training score at or below zero.}
+\label{fig:mechanism}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{fig4_blocking_sensitivity.pdf}
+\caption[Blocking sensitivity]{\textbf{The gap survives every block
+definition.} Chemistry-grouped and study-level splits under five block
+definitions spanning 32 to 57 blocks while retaining essentially every
+experiment. Arrows and labels give the gap. The definition used throughout gives
+the smallest gap of the five.}
+\label{fig:blocking}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.85\textwidth]{fig5_ablation.pdf}
+\caption[Feature ablation]{\textbf{Removing formulation costs nothing; removing
+structure costs a great deal.} Within-block Spearman with feature blocks
+withheld. Formulation-only and formulation-plus-context configurations score
+fewer folds, because their predictions approach a constant within a block;
+comparisons in the text are made on paired folds rather than on these
+marginals.}
+\label{fig:ablation}\end{figure}
+
+% ---------------------------------------------------------------- supplementary
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\textwidth]{figS1_endpoint_uniqueness.pdf}
+\caption[Endpoint-name uniqueness]{\textbf{Endpoint names do not travel between
+studies.} Distribution of the number of publications reporting each mRNA
+endpoint name (log scale). 269 of 273 names appear in exactly one publication.}
+\label{fig:S1}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figS2_anchor_sensitivity.pdf}
+\caption[Anchor sensitivity]{\textbf{Anchor choice moves magnitude but not
+ordering.} Left: median anchor-relative value under each available anchor, for
+the six benchmark-anchored blocks holding more than one reference lipid and at
+least ten experiments. Green marks the anchor selected by the preference order.
+Right: Spearman correlation against the rank response, which is $1.0000$ in
+every case.}
+\label{fig:S2}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\textwidth]{figS3_threshold_sensitivity.pdf}
+\caption[Threshold sensitivity]{\textbf{Conclusions do not depend on the
+fold-size threshold.} Median and interquartile range of per-study Spearman as
+the minimum fold size is raised. Raising it until 40\% of folds are discarded
+moves the median only between $+0.247$ and $+0.276$.}
+\label{fig:S3}\end{figure}

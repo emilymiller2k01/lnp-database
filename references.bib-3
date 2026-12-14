@@ -1,0 +1,123 @@
+@article{Mitchell2021NonviralDelivery,
+author  = {Mitchell, Michael J. and Billingsley, Margaret M. and Haley, Rebecca M. and Wechsler, Marissa E. and Peppas, Nicholas A. and Langer, Robert},
+title   = {Engineering precision nanoparticles for drug delivery},
+journal = {Nature Reviews Drug Discovery},
+year    = {2021},
+volume  = {20},
+pages   = {101--124}
+}
+
+@article{Hou2021LNPmRNA,
+author  = {Hou, X. and Zaks, T. and Langer, R. and Anderson, D. G.},
+title   = {Lipid nanoparticles for mRNA delivery},
+journal = {Nature Reviews Materials},
+year    = {2021},
+volume  = {6},
+pages   = {1078--1094}
+}
+
+@article{Pardi2018mRNA,
+author  = {Pardi, Norbert and Hogan, Michael J. and Porter, Frederick W. and Weissman, Drew},
+title   = {mRNA vaccines --- a new era in vaccinology},
+journal = {Nature Reviews Drug Discovery},
+year    = {2018},
+volume  = {17},
+number  = {4},
+pages   = {261--279}
+}
+
+@article{Albertsen2022LNPComponents,
+author  = {Hald Albertsen, C. and Kulkarni, J. A. and Witzigmann, D. and Lind, M. and Petersson, K. and Simonsen, J. B.},
+title   = {The role of lipid components in lipid nanoparticles for vaccines and gene therapy},
+journal = {Advanced Drug Delivery Reviews},
+year    = {2022},
+volume  = {188},
+pages   = {114416}
+}
+
+@article{Grau2024EndosomalEscape,
+author  = {Grau, Melina and Wagner, Ernst},
+title   = {Strategies and mechanisms for endosomal escape of therapeutic nucleic acids},
+journal = {Current Opinion in Chemical Biology},
+year    = {2024},
+volume  = {81},
+pages   = {102506}
+}
+
+@article{Kantesaria2026AINanocarriers,
+author  = {Kantesaria, R. and Panda, H. S.},
+title   = {A Review on AI-Based Data-Driven Models for Optimization of Nanocarriers as Drug Delivery Systems},
+journal = {ACS Biomaterials Science & Engineering},
+year    = {2026},
+volume  = {12},
+number  = {3},
+pages   = {1397--1418}
+}
+
+@article{Xu2024AGILE,
+author  = {Xu, Yue and Ma, Shihao and Cui, Haotian and Chen, Jingan and Xu, Shufen and Gong, Fanglin and Golubovic, Alex and Zhou, Muye and Wang, Kevin Chang and Varley, Andrew and Lu, Rick Xing Ze and Wang, Bo and Li, Bowen},
+title   = {AGILE platform: a deep learning powered approach to accelerate LNP development for mRNA delivery},
+journal = {Nature Communications},
+year    = {2024},
+volume  = {15},
+number  = {1},
+pages   = {6305}
+}
+
+@article{Witten2024LNPML,
+author  = {Witten, Jacob and Raji, Idris and Manan, Rajith S. and Beyer, Emily and Bartlett, Sandra and Tang, Yinghua and Ebadi, Mehrnoosh and Lei, Junying and Nguyen, Dien and Oladimeji, Favour and Jiang, Allen Yujie and MacDonald, Elise and Hu, Yizong and Mughal, Haseeb and Self, Ava and Collins, Evan and Yan, Ziying and Engelhardt, John F. and Langer, Robert and Anderson, Daniel G.},
+title   = {Artificial intelligence-guided design of lipid nanoparticles for pulmonary gene therapy},
+journal = {Nature Biotechnology},
+year    = {2024},
+volume  = {43},
+number  = {11},
+pages   = {1790--1799}
+}
+
+@article{Moayedpour2024LipoBART,
+author  = {Moayedpour, Saeed and Broadbent, Jonathan and Riahi, Saleh and Bailey, Michael and Thu, V. Hoa and Dobchev, Dimitar and Balsubramani, Akshay and Santos, N. D. Ricardo and Kogler-Anele, Lorenzo and Corrochano-Navarro, Alejandro and Li, Sizhen and Montoya, U. Fernando and Agarwal, Vikram and Bar-Joseph, Ziv and Jager, Sven},
+title   = {Representations of lipid nanoparticles using large language models for transfection efficiency prediction},
+journal = {Bioinformatics},
+year    = {2024},
+volume  = {40},
+number  = {7},
+pages   = {btae342}
+}
+
+@article{Sharifi2022Standardizing,
+author  = {Sharifi, S. and Mahmoud, N. N. and Voke, E. and Landry, M. P. and Mahmoudi, M.},
+title   = {Importance of Standardizing Analytical Characterization Methodology for Improved Reliability of the Nanomedicine Literature},
+journal = {Nano-Micro Letters},
+year    = {2022},
+volume  = {14},
+pages   = {172}
+}
+
+@article{Song2026LNPAtlas,
+author  = {Song, S. and Baek, J. and Seo, S.},
+title   = {A Comprehensive Dataset of Lipid Nanoparticle Compositions and Properties for Nucleic Acid Delivery},
+journal = {Scientific Data},
+year    = {2026},
+volume  = {13},
+pages   = {139}
+}
+
+@article{Wallach2018Memorization,
+author  = {Wallach, Izhar and Heifets, Abraham},
+title   = {Most Ligand-Based Classification Benchmarks Reward Memorization Rather than Generalization},
+journal = {Journal of Chemical Information and Modeling},
+year    = {2018},
+volume  = {58},
+number  = {5},
+pages   = {916--932}
+}
+
+@article{Collins2026LNPDB,
+author  = {Collins, Evan and Ji, Jungyong and Kim, Sung-Gwang and Witten, Jacob and Kim, Seonghoon and Zhu, Richard and Park, Peter and Jung, Minjun and Park, Aron and Manan, Rajith S. and Rudra, Arnab and Keum, Gyochang and Bang, Eun-Kyoung and Jin, Jun-O and Jeang, William J. and Langer, Robert and Anderson, Daniel G. and Im, Wonpil},
+title   = {Lipid Nanoparticle Database towards structure-function modeling and data-driven design for nucleic acid delivery},
+journal = {Nature Communications},
+year    = {2026},
+volume  = {17},
+number  = {1},
+pages   = {2464}
+}

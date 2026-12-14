@@ -1,0 +1,184 @@
+% ===========================================================================
+% 1-NN TANIMOTO LOOKUP BASELINE -- paste-ready insertions
+% Keyed to the section numbering of LNP_paper1-8.pdf (the Overleaf copy).
+%
+% Measured numbers, aggregated identically to Table 4
+% (Spearman within block -> median over blocks within study -> median over studies):
+%
+%   split                   nn1     gbm     nn1/gbm
+%   random                  0.514   0.677   76%
+%   grouped by chemistry    0.299   0.535   56%
+%   leave one study out     0.231   0.261   88%
+%
+%   random-split test rows with an exact fingerprint match in training: 88.8%
+%   (99.7% have a training structure at Tanimoto >= 0.8)
+%
+% Sources: results/study_level/table4_grid.csv
+%          results/nn_similarity_summary_reporter_luminescence.csv
+%          results/nn_similarity_per_fold_loso.csv
+% Code:    lnp_bench/models.py (NN1TanimotoModel)
+%          analysis/task_1_5_nn_similarity.py
+%          analysis/task_1_5_exact_match_audit.py
+% ===========================================================================
+
+
+% ---------------------------------------------------------------------------
+% [1] METHODS 2.2.2 (Models)
+%     INSERT as a new paragraph at the END of 2.2.2, after "...not a claim
+%     that representation cannot matter."
+% ---------------------------------------------------------------------------
+
+A third class is included for a different purpose. The nearest-neighbour
+baseline predicts, for a test lipid, the median within-block rank achieved by
+the most similar training structure, with similarity measured as Tanimoto
+overlap on the same Morgan fingerprints the other models receive and
+neighbours tied at the maximum averaged. It is not a competitive model and is
+not offered as one. It is a bound of a particular kind: it cannot represent a
+structure--activity relationship at all, so whatever it recovers is
+attributable to the test chemistry having already been scored in training.
+Comparing it against gradient boosting under each split separates the part of
+the reported accuracy that a lookup table reproduces from the part that
+requires a model. We also record, for every test row, the Tanimoto similarity
+to its nearest training structure, which states how much of a lookup each
+split permits.
+
+
+% ---------------------------------------------------------------------------
+% [2] TABLE 4
+%     ADD a third block of rows after the Ridge rows, and extend the caption.
+% ---------------------------------------------------------------------------
+
+\addlinespace
+1-NN Tanimoto     & Random              & 34 & 46 & 3{,}663  & 0.514 & $+0.339$ to $+0.719$ & $0.529$ & --- \\
+1-NN Tanimoto     & Grouped by chemistry& 32 & 44 & 3{,}607  & 0.299 & $+0.181$ to $+0.437$ & $0.320$ & --- \\
+1-NN Tanimoto     & Leave one study out & 34 & 52 & 24{,}507 & 0.231 & $-0.082$ to $+0.690$ & $0.509$ & --- \\
+
+% APPEND to the Table 4 caption, after "...run for gradient boosting only.":
+% The 1-NN Tanimoto rows are a lookup baseline rather than a competing model:
+% the prediction is the rank achieved by the most similar training structure,
+% so the model cannot represent a structure--activity relationship and its
+% score is the part of each split's accuracy that retrieval alone accounts for.
+
+
+% ---------------------------------------------------------------------------
+% [3] RESULTS -- NEW SUBSECTION, INSERT between 3.4 ("Shared chemistry
+%     explains the collapse") and 3.5 ("The result is not an artefact of the
+%     blocking"). It becomes 3.5 and the rest renumber.
+% ---------------------------------------------------------------------------
+
+\subsection{A lookup table recovers most of the random-split accuracy}
+\label{sec:p1:res:lookup}
+
+That transfer tracks chemical overlap is consistent with the model performing
+a lookup, but it is equally consistent with graded similarity-based
+interpolation, and a correlation does not separate the two. A
+nearest-neighbour baseline does, because it can do nothing else: it retrieves
+the most similar training structure and reports what that structure scored.
+
+Under the random split the lookup baseline reaches $\rho = 0.514$ against
+gradient boosting's $0.677$, recovering 76\% of it (Table~\ref{tab:grid}).
+Under leave-one-study-out the two are within $0.03$ of each other, $0.231$
+against $0.261$. Most of what the random split measures is therefore
+reproducible without a model, and what survives a study boundary is
+reproducible without one almost entirely.
+
+The similarity diagnostic says why. Under the random split, 88.8\% of test
+rows have their exact structure, folded to the same Morgan bits, already
+scored somewhere in training, and 99.7\% have a training structure at Tanimoto
+$\ge 0.8$. Per fold under leave-one-study-out, the fraction of test rows with
+an exact match predicts that fold's score at $\rho = +0.829$ ($n = 34$), the
+representation-level counterpart of the \texttt{chem\_id} overlap of
+Section~\ref{sec:p1:res:mechanism}.
+
+The one split where the models clearly exceed retrieval is the
+chemistry-grouped one, where gradient boosting's $0.535$ stands against the
+baseline's $0.299$. That split nonetheless permits more retrieval than its
+definition implies. It partitions \texttt{chem\_id}, and the partition is
+clean: no resolved entity appears on both sides. But 68.2\% of held-out
+structures carry a fingerprint identical to a training structure, because the
+representation cannot separate them. Only 17 of those 1{,}262 pairs are
+stereoisomers; 1{,}202 are chain-length homologues, differing by a median of
+six heavy atoms and 84\,Da. A binary Morgan fingerprint records which
+radius-2 environments occur and not how many, so a C12 and a C18 tail on one
+scaffold set identical bits.
+
+This is a property of the representation rather than of the split, and it cuts
+in the same direction as the argument above. Tail length is a primary design
+variable in ionisable lipid libraries, and under the representation used here
+--- and used widely in this literature --- a model grouped away from a
+structure is still shown its homologues as though they were that structure.
+The chemistry-grouped figure of $0.535$ is therefore an upper bound on
+generalisation to a new molecule rather than an estimate of it. A count-based
+or longer-radius fingerprint would separate these cases, and a benchmark that
+groups on chemistry should verify that its grouping survives the
+representation rather than assuming it.
+
+
+% ---------------------------------------------------------------------------
+% [4] DISCUSSION 4.1
+%     REPLACE the sentence beginning "Under a random split the model is
+%     therefore doing something closer to lookup than to inference." through
+%     "...reports their known behaviour."
+% ---------------------------------------------------------------------------
+
+Under a random split the model is therefore doing something close to lookup.
+This is measured rather than inferred. A nearest-neighbour baseline over the
+same fingerprints, which cannot represent a structure--activity relationship
+at all, reaches $0.514$ against gradient boosting's $0.677$ under that split
+and comes within $0.03$ of it under leave-one-study-out
+(Section~\ref{sec:p1:res:lookup}); 88.8\% of random-split test rows have their
+exact structure already scored in training. The model identifies molecules it
+has already been scored on and reports their known behaviour.
+
+
+% ---------------------------------------------------------------------------
+% [5] DISCUSSION 4.4 (Limitations)
+%     INSERT as a short paragraph, after the power/resolution paragraph.
+% ---------------------------------------------------------------------------
+
+The lookup baseline bounds the retrieval component of the reported accuracy;
+it does not partition that accuracy cleanly, since a neighbour at Tanimoto
+$0.8$ is neither the same molecule nor an unrelated one, and the baseline's
+own score mixes exact recall with near-neighbour transfer. The claim it
+supports is comparative: whatever gradient boosting is doing under a random
+split, a model incapable of generalising reproduces roughly three quarters of
+it. Separately, the chemistry-grouped split is clean in
+\texttt{chem\_id} but not in the representation
+(Section~\ref{sec:p1:res:lookup}), so its figure bounds generalisation to a
+new molecule from above rather than estimating it.
+
+
+% ---------------------------------------------------------------------------
+% [6] CONCLUSIONS (Section 6)
+%     REPLACE "Under a random split, these models are therefore doing
+%     something closer to retrieval within a screened library than to
+%     inference about unseen chemistry --- a useful operation, but not the one
+%     implied when a model is described as predicting delivery efficiency."
+% ---------------------------------------------------------------------------
+
+Under a random split, these models are therefore doing something close to
+retrieval within a screened library rather than inference about unseen
+chemistry: a nearest-neighbour lookup over the same fingerprints, incapable of
+generalising, recovers $0.514$ of the $0.677$ that gradient boosting reports,
+and 88.8\% of test rows have their exact structure already scored in training.
+Retrieval is a useful operation, but not the one implied when a model is
+described as predicting delivery efficiency.
+
+
+% ---------------------------------------------------------------------------
+% [7] ABSTRACT -- optional, one sentence, after the overlap sentence
+%     ("...rho = +0.664 among the eleven partially overlapping studies.")
+% ---------------------------------------------------------------------------
+
+A nearest-neighbour lookup over the same fingerprints, which cannot generalise
+by construction, recovers $0.514$ of the $0.677$ reported under a random
+split.
+
+
+% ---------------------------------------------------------------------------
+% [8] SECTION 2.2.8 (Software) -- optional one clause, if you list artefacts
+% ---------------------------------------------------------------------------
+
+% ...the layer, the splits, the harness and the analysis scripts are released
+% alongside this work, including the nearest-neighbour baseline and the
+% neighbour-similarity diagnostic.

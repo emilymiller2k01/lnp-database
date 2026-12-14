@@ -1,0 +1,69 @@
+\documentclass{article}
+
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+%Template version as of 6/27/2024
+
+\usepackage[backend=biber,style=nature]{biblatex}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds}
+\usepackage{makecell}
+\usepackage{listings}
+\usepackage{graphicx}\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{makecell}
+\usepackage{multirow, multicol} % Required for \multirow command
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{appendix}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{pdflscape}  % for the landscape environment
+\sisetup{group-separator = {,}, group-minimum-digits = 4}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+
+\addbibresource{references.bib}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+  T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+
+\title{\LARGE \bf
+LNP database
+}
+\author{Emily Miller}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+Lipid nanoparticles (LNPs) are the leading non-viral delivery vehicle for nucleic acid and protein therapeutics, but their design remains unpredictable, particularly for ribonucleoprotein (RNP) cargo. We introduce a unified, provenance-preserving LNP database that consolidates 43 source datasets, large formulation repositories, machine-learning screening sets, and more than 30 hand-curated primary-literature sources, into 25{,}687 LNP-relevant lipids, 36{,}551 formulations, and 39{,}502 bioactivity experiments, with RNP and other protein cargo deliberately curated to a usable sample size. Using this resource, we built a cross-cargo benchmark of mRNA- and RNP-linked formulations (n=28{,}687 and n=127, respectively) and modelled each physicochemical contrast with source dataset as a random effect, since records cluster by source rather than varying independently. Only particle size differs robustly between cargo classes: RNP-linked formulations are 1.67-fold larger (95\% CI 1.10-2.53) on the cross-study estimate, and 1.39-fold when the contrast is restricted to the two sources that characterise both cargo classes, where it is directionally consistent and of similar magnitude but not independently significant ($p=0.096$ robust). The headline figure's significance therefore rests on a cross-study exchangeability assumption the data cannot test, and both numbers are reported throughout. Polydispersity and encapsulation efficiency are statistically indistinguishable between cargo classes. Zeta potential is the one contrast left genuinely open: null across studies ($p=0.766$), but within the sources able to test it directly RNP-linked formulations are $+2.98$~mV more positive ($p=0.002$ robust), reversing the sign of the unadjusted test. The size result survives adding mixing method as a joint predictor, restricting to sources that characterise everything they contribute, and resolving candidate duplicate formulations. This narrower result still shows that mRNA design rules do not transfer to RNP cargo on the measure that most robustly separates them, while identifying matched-condition characterisation as the binding constraint on resolving the rest. With full source provenance and a persisted cargo class on every record, the database lets machine-learning LNP design tools, which are built almost entirely on nucleic-acid cargo, be retrained and evaluated across cargo classes.
+\end{abstract}
+
+
+\input{intro}
+
+\input{methodology}
+
+\input{results}
+
+\input{discussion}
+
+\input{fw_conclusions}
+
+\printbibliography
+
+\input{supp}
+
+\end{document}

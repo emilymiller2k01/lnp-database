@@ -1,0 +1,19 @@
+==============================================================================
+ADDENDUM 1  characterisation-coverage threshold sweep, particle size
+==============================================================================
+  coverage >= 0%         src=19 n= 636 beta=+0.2218 fold=1.667 [1.096,2.533] p=0.0197  | characterised share  mRNA 0.027 RNP 0.598
+  coverage >= 25%        src=15 n= 629 beta=+0.2032 fold=1.596 [1.027,2.481] p=0.0391  | characterised share  mRNA 0.993 RNP 0.933
+  coverage >= 50%        src=14 n= 626 beta=+0.2033 fold=1.597 [1.017,2.508] p=0.0432  | characterised share  mRNA 0.993 RNP 0.931
+  coverage >= 75%        src=13 n= 624 beta=+0.1974 fold=1.576 [0.967,2.568] p=0.0651  | characterised share  mRNA 0.995 RNP 0.971
+  coverage >= 90%        src=12 n= 623 beta=+0.1902 fold=1.550 [0.942,2.549] p=0.0783  | characterised share  mRNA 0.999 RNP 1.000
+  coverage >= 100%       src=11 n= 527 beta=+0.1949 fold=1.566 [0.906,2.707] p=0.0965  | characterised share  mRNA 1.000 RNP 1.000
+
+==============================================================================
+ADDENDUM 2  experiments attached to rows the resolution policy collapses
+==============================================================================
+  rows collapsed:                      5085
+  experiments attached to those rows:  5005
+  (these re-point to the representative; no experiment is discarded)
+  total experiments in the database:   39502
+  phys records on collapsed rows:      335
+  duplicate sets whose members disagree on cargo_class: 74 of 2274

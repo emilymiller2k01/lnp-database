@@ -1,0 +1,66 @@
+% ============================================================================
+% DISCUSSION REVISIONS
+%
+% (A) Replaces \subsection{Residual heterogeneity within the RNP group}
+%     (sec:discussion:heterogeneity, §4.5) in full. This is the main rewrite:
+%     it integrates Tables \ref{tab:results:matched} and \ref{tab:results:loso}
+%     and removes the "three lines of evidence" / "agrees independently"
+%     framing, which the revised Results now explicitly contradicts.
+%
+% (B) Four smaller fixes elsewhere that the revised Results makes necessary,
+%     including a BROKEN REFERENCE visible in the compiled PDF (§4.1, "Table ??").
+% ============================================================================
+
+
+% ---------------------------------------------------------------------------
+% (A) REPLACES §4.5 IN FULL
+% ---------------------------------------------------------------------------
+
+\subsection{Residual heterogeneity within the RNP group}
+\label{sec:discussion:heterogeneity}
+
+The RNP-linked group is not a single study but an aggregate of more than a dozen independent primary-literature sources, each with its own laboratory, lipid library, and mixing protocol. Section~\ref{sec:results:mixed} quantifies how much that matters. Source accounts for $77.6\%$ of residual variance in particle size and $40$--$50\%$ in PDI and zeta potential, so the unadjusted tests, which treat each record as independent, are substantially overconfident. Adjusting for source removes the PDI and zeta-potential differences and attenuates the size difference from an unadjusted $+0.508$ to $+0.222$ on the $\log_{10}$ scale, where it remains significant ($p=0.020$).
+
+What that adjustment cannot do is separate cargo from laboratory. Cargo class is almost perfectly confounded with source: of 43 source datasets, two characterise both cargo classes, and for encapsulation efficiency only one does. The random-intercept model therefore draws most of its evidence from comparing sources that study only mRNA against sources that study only RNP, which is valid only if a source's offset on a given measure is independent of which cargo it happens to work on. That assumption is not testable here, and there are reasons to doubt it: laboratories that work on RNP are disproportionately gene-editing groups, who may differ from vaccine- and therapeutics-oriented mRNA laboratories in instrument, buffer, dilution practice and target particle size for reasons that have nothing to do with cargo chemistry. The per-source Mann--Whitney test does not help here, because it is a second cross-study comparison resting on the same assumption rather than independent corroboration of the first.
+
+The honest way to report this is to give the assumption-dependent and assumption-free estimates side by side, which Table~\ref{tab:results:matched} does. Restricting the contrast to the two sources that carry both cargo groups gives $1.39$-fold, against the $1.67$-fold of the full model. The direction agrees and the magnitudes are compatible, but the matched estimate is not independently significant: $p=0.096$ under heteroscedasticity-robust errors, $p=0.131$ against the full residual sample, and $p=0.218$ in the single best-powered source alone. The reason is sample size rather than disagreement. \texttt{onuma\_2024\_branched\_rnp\_lnp} contributes 4 mRNA-linked and 18 RNP-linked formulations and \texttt{walther\_2024\_rnp\_vs\_mrna} a single formulation of each, so the confound-free evidence is closer to one study than to two. The significance of the $1.67$-fold figure rests on cross-study exchangeability; the within-source evidence is consistent with it but cannot carry it.
+
+Two features of these analyses argue against the simplest sceptical reading, that the size difference is manufactured entirely by confounding. First, the matched estimate is the \emph{smaller} of the two. If RNP-focused laboratories simply made larger particles for non-cargo reasons, the cross-study comparison would be inflated relative to the within-source one, and that is the direction observed, but the within-source estimate does not fall to zero: at $+0.144$ against $+0.222$ on the $\log_{10}$ scale it retains roughly two-thirds of the cross-study coefficient. Second, the leave-one-source-out analysis (Table~\ref{tab:results:loso}) shows the result is not the property of any single study. All 19 refits remain significant, with the fold change between $1.60$ and $2.66$, and withholding either of the two QA-flagged outlier sources changes almost nothing. Notably, the largest excursion comes from withholding the Onuma source, which nearly doubles the coefficient: the study supplying nearly all of the confound-free evidence is also the one most restraining the cross-study estimate.
+
+Neither observation is evidence against confounding, and neither should be presented as such. The jackknife in particular speaks only to influence and to the stability of a REML fit over few clusters; with 19 sources each carrying about a twentieth of the cross-study evidence, stability under single-source deletion is what one would expect whether or not the comparison is confounded. What the jackknife does remove is the narrower concern that a mixed model fitted over 11 to 19 clusters might be driven by one or two of them. On these data it is not.
+
+The zeta-potential result deserves separate comment, because it is the one place where the two kinds of evidence point in different directions. Across studies the contrast is null ($p=0.766$); within the sources able to test it, RNP-linked formulations are about $3$~mV \emph{more} positive, nominally significant at $p=0.002$ under robust errors and opposite in sign to the unadjusted test. We make no claim from this: it rests on one laboratory's 4-versus-18 comparison and is not significant against the full residual sample. Its value is cautionary. A null cross-study contrast means that no difference is detectable once between-laboratory variation is absorbed, not that cargo demonstrably does not affect surface charge, and on this measure the characterisation available is too thin to distinguish those two readings. Surface charge is mechanistically the measure one would most expect to respond to a large, near-neutral, pre-folded cargo, so leaving it open is a more defensible position than reporting it as settled.
+
+What remains is a structural limit rather than an analytical one, and no reanalysis will dissolve it. With two sources carrying both cargo groups, the cargo contrast is estimated almost entirely between studies, and the width of the confidence interval on the size coefficient reflects that honestly. The constraint is a property of the published literature, not of this database: head-to-head characterisation of both cargo classes under matched conditions is rare because few groups have reason to formulate both. That is why Section~\ref{sec:discussion:future} identifies such studies, rather than further statistical treatment of the existing records, as the highest-value addition to this resource.
+
+
+% ---------------------------------------------------------------------------
+% (B) SMALLER FIXES MADE NECESSARY BY THE REVISED RESULTS
+% ---------------------------------------------------------------------------
+
+% --- B1. §4.1, FIRST PARAGRAPH. Fixes a BROKEN REFERENCE ("Table ??" in the
+%         compiled PDF, p.13) and adds the within-source figure so the
+%         Discussion's headline is no less hedged than the Results it
+%         summarises. REPLACES the first sentence of §4.1.
+
+Once source is accounted for, one difference survives: RNP-linked formulations are larger, by a factor of $1.67$ (95\% CI $1.10$ to $2.53$; Table~\ref{tab:results:mixed}), or $1.39$-fold when the estimate is restricted to the two sources that characterise both cargo classes (Table~\ref{tab:results:matched}). This is a substantially narrower result than the unadjusted, per-record contrast in Table~\ref{tab:results:contrast} suggested. That naive test found three of four measures significant, but the PDI and zeta-potential differences do not survive modelling source as a random effect, and encapsulation efficiency is indistinguishable under every specification.
+
+% --- B2. §4.1, FIFTH PARAGRAPH. Fixes a MIS-DIRECTED REFERENCE: the compiled
+%         PDF (p.14) cites "Table 5" (the mixed-model table) for the
+%         composition-property correlations, which are in Table 8.
+%         REPLACES "...an association absent from the mRNA side (Table 5)."
+
+\ldots most strongly with PEG-lipid mol\% in RNP-linked formulations ($\rho=+0.562$), an association absent from the mRNA side (Table~\ref{tab:results:contrast_composition_corr}).
+
+% --- B3. §5 FUTURE DIRECTIONS, FIRST PRIORITY. The Results closing paragraph
+%         now states that Section 5 "identifies matched-condition
+%         characterisation as the resource's highest-value addition", but §5
+%         currently names continued hand-curation in general. REPLACES the
+%         first priority sentence.
+
+First, and above all, studies that characterise both cargo classes under matched conditions are the highest-value addition to this resource. Only two of 43 sources currently do so, which is the single binding constraint on every cross-cargo contrast reported here: it is what forces the cargo effect to be estimated between studies, under an exchangeability assumption the data cannot check, rather than within them. A handful of further matched-condition studies would do more to settle the size and zeta-potential questions than any amount of additional single-cargo curation or statistical treatment of the existing records. Continued hand-curation of RNP and protein-cargo primary literature remains valuable in its own right, since the current sample is still much smaller than the mRNA side, but it does not relieve that constraint unless the studies curated characterise both cargo classes.
+
+% --- B4. §6 CONCLUSION. Currently reports 1.67-fold alone, which no longer
+%         matches the Results or §4.5. REPLACES the third sentence.
+
+Once source is modeled as a random effect, only particle size differs robustly between mRNA- and RNP-linked formulations ($1.67$-fold, 95\% CI $1.10$ to $2.53$; $1.39$-fold when restricted to the two sources characterising both cargo classes, directionally consistent but not independently significant), while PDI and encapsulation efficiency are statistically indistinguishable between cargo classes under the same adjustment, and zeta potential is null across studies but unresolved within them.

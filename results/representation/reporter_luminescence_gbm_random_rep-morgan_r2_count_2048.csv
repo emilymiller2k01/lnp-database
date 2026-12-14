@@ -1,0 +1,2 @@
+fold,n_test,n_lipids,n_blocks,spearman_median_block,spearman_weighted_block,spearman_pooled,r2_pooled,top5,top10,top20
+random,3682,3014,46,0.7012439355143568,0.6751059076829814,0.7078613175330231,0.5060886689969457,0.0,0.0,0.1

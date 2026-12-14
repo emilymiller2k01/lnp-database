@@ -1,0 +1,4 @@
+tier,blocks,experiments,lipids,supports,share_pct
+A,88,27612,9916,Contains a benchmark lipid; supports anchored magnitude and rank,76.7
+B,23,4215,3586,"8+ lipids, no benchmark; supports rank only",11.7
+D,647,4160,33,"One lipid; no contrast possible, excluded from all structure-activity work",11.6

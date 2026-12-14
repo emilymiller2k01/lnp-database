@@ -1,0 +1,60 @@
+% ============================================================================
+% REVISED: replaces \subsection{Statistical analysis} (sec:methodology:stats)
+% and \subsection{Software and code availability} (sec:methodology:software).
+% Also includes a one-sentence replacement for the closing sentence of the
+% "Systematic outlier spot-checking" paragraph in sec:methodology:qa.
+%
+% Accompanies results_contrast_revised.tex. Analyses implemented in
+% mixed_effects_cargo_contrast.py and matched_and_loso_sensitivity.py.
+% ============================================================================
+
+
+% ---------------------------------------------------------------------------
+% (1) In \subsection{Data quality assurance and provenance verification},
+%     replace the final sentence of the "Systematic outlier spot-checking"
+%     paragraph:
+%
+%     OLD: "The rank-based statistics in Section~\ref{sec:methodology:stats}
+%           are robust to their presence."
+%     NEW: the sentence below.
+% ---------------------------------------------------------------------------
+
+The rank-based statistics in Section~\ref{sec:methodology:stats} are robust to their presence, and the leave-one-source-out analysis described there confirms this directly: withholding either cluster leaves every cargo contrast essentially unchanged (Section~\ref{sec:results:sensitivity}).
+
+
+% ---------------------------------------------------------------------------
+% (2) Replaces \subsection{Statistical analysis} in full.
+% ---------------------------------------------------------------------------
+
+\subsection{Statistical analysis}
+\label{sec:methodology:stats}
+
+The primary analysis is the mRNA-versus-RNP contrast across four physicochemical measures: particle size, PDI, zeta potential, and encapsulation efficiency. Formulations are grouped via the persisted \texttt{cargo\_class} column, assigned to mRNA or RNP if linked to at least one experiment of that class and not the other. A 'not RNP' baseline was rejected, since it would fold siRNA, ASO, plasmid, and tracer formulations into 'mRNA' and dilute the comparison. Each measure is compared with the Mann--Whitney $U$ test and rank-biserial correlation effect size, run as a family of four tests with Bonferroni correction ($p \times 4$, capped at 1) at $\alpha = 0.05$.
+
+\paragraph{Accounting for source clustering.}
+Those tests assume independent records, but records cluster by source study, and cargo class is close to confounded with source: only two source datasets contribute both cargo groups, and only one does so for encapsulation efficiency. Each contrast was therefore repeated as $y \sim \text{cargo} + (1 \mid \texttt{source\_dataset})$ by restricted maximum likelihood, with records collapsed to one median per formulation so that heavily replicated formulations do not dominate, particle size modelled on $\log_{10}$ because it is strongly right-skewed and bounded below by zero, significance judged by a $t$-test on the cargo coefficient with $\text{df} = n_{\text{sources}} - 2$ in place of the Wald $z$, which is anticonservative with this few clusters, and the intraclass correlation reported alongside. The same procedure was applied to the four composition measures. A Mann--Whitney test on per-source medians accompanies each model; it discards within-source information but is insensitive to unequal numbers of records per source.
+
+\paragraph{Separating within-source from cross-study evidence.}
+The random-intercept model identifies the cargo coefficient from two kinds of evidence at once. The first is cross-study: source intercepts are taken to be drawn from a common distribution irrespective of cargo, which licenses comparison between sources contributing only one cargo group. This exchangeability assumption cannot be tested from these data and fails if RNP-focused laboratories differ systematically from mRNA-focused ones in any respect other than cargo. The second is within-source, from those sources carrying both cargo groups, and requires no such assumption. The per-source Mann--Whitney test above is also a cross-study comparison and rests on the same assumption, so it is not independent corroboration of the mixed model. Reporting a single blended coefficient would therefore state a partly assumption-driven number without indicating how much of it is assumption-driven.
+
+The two kinds of evidence were accordingly estimated separately. The within-source contrast was computed under four specifications of increasing pooling: (a) a Welch $t$-test within each dual-cargo source independently, which assumes neither homoscedasticity nor pooling; (b) the dual-cargo sources only with \texttt{source\_dataset} as a \emph{fixed} effect; (c) specification (b) with HC3 heteroscedasticity-robust standard errors, appropriate because the matched arms are strongly unbalanced and unequal in spread; and (d) all records with \texttt{source\_dataset} as a fixed effect, which discards every cross-source comparison while estimating residual variance from the full sample. Because a fixed source effect absorbs all between-source variation, specification (d) identifies the cargo coefficient from the dual-cargo sources alone, and its point estimate is expected to equal that of (b) exactly; this equality is reported as a check that no cross-study evidence enters the within-source estimate. Coefficients from these models are differences in means; descriptive median differences are reported alongside them, and the two differ because the arms are skewed and unbalanced.
+
+\paragraph{Leave-one-source-out sensitivity.}
+To test whether any single source carries a result, and to assess the stability of a REML fit over 11 to 19 clusters, each mixed model was refitted once per source with that source withheld, recording the coefficient, interval and cluster-df $p$-value at each refit. The jackknife bears on influence and on small-cluster stability only. It does not test exchangeability: with roughly a twentieth of the cross-study evidence per source, stability under single-source deletion is the expected outcome whether or not the cross-study comparison is confounded, and it is not reported as evidence against confounding.
+
+Sample sizes, statistics, and outcomes for all of the above are reported in Section~\ref{sec:results:contrast}, with per-source jackknife values in Table~\ref{tab:supp:loso}.
+
+
+% ---------------------------------------------------------------------------
+% (3) Replaces \subsection{Software and code availability} in full.
+%     NOTE: the mixed-effects and sensitivity analyses require statsmodels,
+%     which the previous version of this subsection did not declare, and were
+%     run in a second environment. Both are stated below. If you would rather
+%     declare one environment, re-run matched_and_loso_sensitivity.py under
+%     the 3.10.13 environment and delete the second sentence.
+% ---------------------------------------------------------------------------
+
+\subsection{Software and code availability}
+\label{sec:methodology:software}
+
+Data processing, deduplication, cheminformatics processing (SMILES standardisation, InChIKey generation, 3D conformer embedding), figure generation, and the rank-based statistical testing used a single Python 3.10.13 environment (RDKit 2022.09.5, pandas 1.5.3, numpy 1.26.4, matplotlib 3.10.8, SciPy 1.15.3). The mixed-effects, within-source and leave-one-source-out analyses of Section~\ref{sec:methodology:stats} were run under Python 3.11.17 with statsmodels 0.15.0, SciPy 1.17.1, pandas 3.0.6 and numpy 2.4.6, statsmodels being required for the random-intercept and fixed-effect fits. All analysis scripts, including the loaders, the schema definition, and the statistical analyses, are available at [REPOSITORY URL].

@@ -1,0 +1,134 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparability tiers and what each supports.}
+\label{tab:tiers}
+\footnotesize
+\begin{tabular}{llllll}
+\toprule
+\textbf{tier} & \textbf{blocks} & \textbf{experiments} & \textbf{lipids} & \textbf{supports} & \textbf{share\_pct} \\
+\midrule
+A & 88 & 27612 & 9916 & Contains a benchmark lipid; supports anchored magnitude and rank & 76.7 \\
+B & 23 & 4215 & 3586 & 8+ lipids, no benchmark; supports rank only & 11.7 \\
+D & 647 & 4160 & 33 & One lipid; no contrast possible, excluded from all structure-activity work & 11.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Within-block Spearman by split and model class, with scrambled-label controls. Luminescence endpoints only.}
+\label{tab:grid}
+\footnotesize
+\begin{tabular}{llllllll}
+\toprule
+\textbf{model} & \textbf{split} & \textbf{folds} & \textbf{test rows} & \textbf{blocks scored} & \textbf{rho (median)} & \textbf{IQR} & \textbf{rho scrambled} \\
+\midrule
+Gradient boosting & Random & 1 & 3682 & 46 & 0.677 & +0.677 to +0.677 & 0.008 \\
+Gradient boosting & Grouped by chemistry & 1 & 3626 & 44 & 0.546 & +0.546 to +0.546 & 0.047 \\
+Gradient boosting & Leave one study out & 34 & 24507 & 52 & 0.261 & -0.039 to +0.732 & -0.004 \\
+Ridge & Random & 1 & 3682 & 46 & 0.462 & +0.462 to +0.462 &  \\
+Ridge & Grouped by chemistry & 1 & 3626 & 44 & 0.383 & +0.383 to +0.383 &  \\
+Ridge & Leave one study out & 34 & 24507 & 52 & 0.223 & -0.021 to +0.380 &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Feature ablation, marginal. Fold counts in parentheses.}
+\label{tab:ablation_marginal}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+\textbf{features} & \textbf{Random} & \textbf{Grouped by chemistry} & \textbf{Leave one study out} \\
+\midrule
+Structure + formulation & +0.677 (1) & +0.546 (1) & +0.261 (34) \\
+Structure only & +0.686 (1) & +0.538 (1) & +0.294 (34) \\
+Formulation only & +0.236 (1) & +0.294 (1) & +0.212 (14) \\
+Formulation + context & +0.243 (1) & +0.252 (1) & +0.213 (15) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Feature ablation, paired on folds both configurations scored.}
+\label{tab:ablation_paired}
+\footnotesize
+\begin{tabular}{lllllll}
+\toprule
+\textbf{features removed} & \textbf{remaining} & \textbf{paired folds} & \textbf{full rho} & \textbf{ablated rho} & \textbf{drop} & \textbf{full better in} \\
+\midrule
+Formulation & Structure only & 34 & 0.261 & 0.294 & 0.001 & 18/34 \\
+Structure & Formulation only & 14 & 0.353 & 0.212 & 0.164 & 9/14 \\
+Structure & Formulation + context & 15 & 0.458 & 0.213 & 0.136 & 9/15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity to the block definition.}
+\label{tab:blocking}
+\footnotesize
+\begin{tabular}{lllll}
+\toprule
+\textbf{block definition} & \textbf{blocks (grouped / loso)} & \textbf{grouped rho} & \textbf{loso rho} & \textbf{gap} \\
+\midrule
+Publication only & 32 / 34 & 0.584 & 0.227 & 0.356 \\
++ endpoint & 35 / 39 & 0.564 & 0.223 & 0.341 \\
++ model + cargo (used) & 44 / 52 & 0.546 & 0.261 & 0.285 \\
++ delivery target & 47 / 57 & 0.557 & 0.213 & 0.345 \\
++ dose & 47 / 57 & 0.557 & 0.213 & 0.345 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Block connectivity through shared lipids.}
+\label{tab:connectivity}
+\footnotesize
+\begin{tabular}{llllll}
+\toprule
+\textbf{n\_blocks} & \textbf{min shared lipids} & \textbf{components} & \textbf{largest component (blocks)} & \textbf{experiments covered} & \textbf{\% of data} \\
+\midrule
+98 & 1 & 22 & 51 & 20558 & 65.2 \\
+98 & 2 & 32 & 13 & 9292 & 29.5 \\
+98 & 3 & 36 & 13 & 9292 & 29.5 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize 269 of 273 mRNA endpoint names (98.5\%) appear in exactly one publication.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Anchor sensitivity spot-check on the six tier-A blocks holding more than one reference lipid and at least ten rows.}
+\label{tab:anchor}
+\footnotesize
+\begin{tabular}{lllllll}
+\toprule
+\textbf{block} & \textbf{n} & \textbf{basis} & \textbf{anchor} & \textbf{is\_chosen} & \textbf{median\_rel} & \textbf{rho\_vs\_rank} \\
+\midrule
+05200881f0dd & 18 & log2\_ratio & C12-200 & True & -0.0029323110316091 & 1.0 \\
+05200881f0dd & 18 & log2\_ratio & DOTAP & False & 0.0266321465105291 & 1.0 \\
+05200881f0dd & 18 & log2\_ratio & DODAP & False & 0.8656959282954714 & 1.0 \\
+310abaf76e67 & 24 & log2\_ratio & DLin-MC3-DMA & True & 2.635651994911671 & 1.0 \\
+310abaf76e67 & 24 & log2\_ratio & SM-102 & False & -0.947682633332877 & 1.0 \\
+456ba40b7eb5 & 56 & log2\_ratio & DLin-MC3-DMA & True & 0.05062445165804 & 1.0 \\
+456ba40b7eb5 & 56 & log2\_ratio & DLin-KC2-DMA & False & -0.002162962701395 & 1.0 \\
+456ba40b7eb5 & 56 & log2\_ratio & DLinDMA & False & 0.0641287160077877 & 1.0 \\
+456ba40b7eb5 & 56 & log2\_ratio & DLin-KC2-DMA & False & 0.004330799384105 & 1.0 \\
+456ba40b7eb5 & 56 & log2\_ratio & DLin-KC2-DMA & False & -0.0257264344720745 & 1.0 \\
+d20366d9b724 & 18 & log2\_ratio & C12-200 & True & -0.1465647904434295 & 1.0000000000000002 \\
+d20366d9b724 & 18 & log2\_ratio & DOTAP & False & 2.723799929139975 & 1.0000000000000002 \\
+d20366d9b724 & 18 & log2\_ratio & DODAP & False & 2.4018718342526126 & 1.0000000000000002 \\
+d9eb61f6ee2e & 17 & log2\_ratio & C12-200 & True & -1.4183614185922602 & 1.0000000000000002 \\
+d9eb61f6ee2e & 17 & log2\_ratio & DLin-MC3-DMA & False & -1.5815455786022876 & 1.0000000000000002 \\
+d9eb61f6ee2e & 17 & log2\_ratio & 5A2-SC8 & False & 0.8986698015269424 & 1.0000000000000002 \\
+f757c28f1f0f & 22 & log2\_ratio & DLin-MC3-DMA & True & -1.3839499954612544 & 1.0 \\
+f757c28f1f0f & 22 & log2\_ratio & SM-102 & False & -1.3920987471819022 & 1.0 \\
+f757c28f1f0f & 22 & log2\_ratio & ALC-0315 & False & -0.9840875074270276 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

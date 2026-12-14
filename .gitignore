@@ -1,0 +1,36 @@
+# --- Databases (live copies live on /scratch and the SSD, not in git) ---
+*.db
+*.db-wal
+*.db-shm
+*.db.backup*
+*.sqlite
+*.sqlite3
+
+# --- Bulk data (mirrored to the SSD / scratch, too large for git) ---
+data/
+structures/
+conformers.sdf
+conformers.sdf.idx
+*.sdf
+*.mol
+
+# --- SLURM / run logs ---
+logs/
+*.out
+*.err
+slurm-*.out
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- Editor / OS ---
+.DS_Store
+*.swp
+
+# --- Local tooling ---
+.claude/settings.local.json

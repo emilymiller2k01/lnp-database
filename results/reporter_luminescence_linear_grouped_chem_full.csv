@@ -1,0 +1,2 @@
+fold,n_test,n_lipids,n_blocks,spearman_median_block,spearman_weighted_block,spearman_pooled,r2_pooled,top5,top10,top20
+grouped_chem,3626,1851,44,0.38324011015988235,0.3854650028134856,0.382035255068396,0.14039706833783472,0.0,0.1,0.05

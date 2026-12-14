@@ -1,0 +1,24 @@
+raw_cargo_type,count
+RNP,244
+RNP (GFP-targeting control sgRNA),63
+RNP (protein + sgRNA),40
+RNP + ssDNA HDR template,38
+Cas9 RNP + sgTTR,36
+"RNP (Cas9-loaded, Cy5-DMG-PEG-labeled)",29
+RNP (Cas9 protein + sgAi9 sgRNA),15
+RNP+ssDNA,12
+Cas9 RNP (DiR-labeled),9
+RNP (Cas9-AF647 conjugate),9
+Cas9 RNP + Cy5.5-sgTOM,8
+RNP (Cas9+sgRNA),8
+Cas9 RNP + sgEGFP (non-targeting),6
+RNP (Cas9 protein + sgCCR5 sgRNA),5
+RNP (Cas9 protein + sgPD-1 sgRNA),4
+RNP (Cas9 protein + sgPD1 sgRNA),4
+Cas9 RNP + HDR,3
+Cas9 RNP (unmodified),2
+Cas9 RNP + sgF9,2
+Cas9 RNP + sgAT,1
+Cas9 RNP + sgEGFP,1
+"RNP (Cas9 protein + sgRNA, non-native cargo for this formulation)",1
+RNP (protein + epegRNA),1

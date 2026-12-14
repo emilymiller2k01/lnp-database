@@ -1,0 +1,29 @@
+% ============================================================================
+% FUTURE DIRECTIONS + CONCLUSION -- complete, revised.
+%
+% WHY BOTH CHANGED:
+%   §5  The Results closing paragraph now states that "Section~\ref{sec:discussion:future}
+%       accordingly identifies matched-condition characterisation as the
+%       resource's highest-value addition". The current §5 names continued
+%       hand-curation in general as the first priority, so the Results makes a
+%       claim about §5 that §5 does not support. Priority one is rewritten;
+%       priorities two and three are unchanged in substance.
+%
+%   §6  Two problems. (a) It reports 1.67-fold alone, which no longer matches
+%       the Results or §4.5. (b) It lists zeta potential among the measures
+%       "statistically indistinguishable between cargo classes", which
+%       CONTRADICTS §4.5, where zeta is explicitly the one measure left open
+%       because the within-source estimate is +2.98 mV at p=0.002 and opposite
+%       in sign to the unadjusted test.
+% ============================================================================
+
+
+\section{Future directions}
+\label{sec:discussion:future}
+
+Addressing the limitations above suggests three priorities for future work. First, and above all, studies that characterise both cargo classes under matched conditions are the highest-value addition to this resource. Only two of 43 sources currently do so, and that is the single binding constraint on every cross-cargo contrast reported here: it is what forces the cargo effect to be estimated between studies, under an exchangeability assumption the data cannot check, rather than within them. A handful of further matched-condition studies would do more to settle the particle-size and zeta-potential questions than any amount of additional single-cargo curation, or any further statistical treatment of the records already held. Continued hand-curation of RNP and protein-cargo primary literature remains valuable in its own right, since the current sample, while workable, is still much smaller than the mRNA side; but it does not relieve that constraint unless the studies curated characterise both cargo classes. Second, nitrogen-to-phosphate ratio, flow rate, and buffer composition could plausibly interact with cargo and size, but reporting is too inconsistent across sources to include them in the present contrast. Bringing these fields into a consistent format where sources report them would let a future analysis test whether they, rather than lipid mol\% ratios, explain the residual size gap. Third, now that a cross-cargo, lipid-deduplicated dataset of usable RNP size exists, the natural next step is a prospective benchmark: retraining an AGILE- or LipoBART-style model with cargo class as an explicit input and evaluating it on a lipid-disjoint RNP holdout, which was not previously possible.
+
+\section{Conclusion}
+\label{sec:discussion:conclusion}
+
+Taken together, the cross-cargo contrast argues against treating LNP design as cargo-agnostic, though the evidence is narrower, and rests on more, than an unadjusted comparison alone would suggest. Because formulations cluster by source study rather than varying independently, accounting for that clustering is essential. Once source is modeled as a random effect, only particle size differs robustly between mRNA- and RNP-linked formulations: RNP-linked formulations are $1.67$-fold larger (95\% CI $1.10$ to $2.53$), or $1.39$-fold when the estimate is restricted to the two sources that characterise both cargo classes, consistent in direction and magnitude but not independently significant at that sample size. PDI and encapsulation efficiency are statistically indistinguishable between cargo classes under the same adjustment. Zeta potential is not: it is null across studies but shows a reversed, nominally significant difference within the single source able to test it, and we report it as unresolved rather than as settled either way. This size difference is not explained by the modest compositional differences between groups, which themselves do not survive the same source adjustment, and mixing method, itself largely a property of the contributing study, is substantially absorbed by the source term already. Formulation heuristics developed on mRNA cargo therefore do not transfer wholesale to RNP with respect to particle size specifically. Closing that gap, and resolving what this data leaves open, will require structure-activity data that treats RNP as a first-class cargo class rather than an afterthought, characterised alongside mRNA under matched conditions, which is the specific goal this database aimed to make possible.

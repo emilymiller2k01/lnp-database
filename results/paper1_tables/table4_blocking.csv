@@ -1,0 +1,6 @@
+block definition,blocks (grouped / loso),grouped rho,loso rho,gap
+Publication only,32 / 34,0.584,0.227,0.356
++ endpoint,35 / 39,0.564,0.223,0.341
++ model + cargo (used),44 / 52,0.546,0.261,0.285
++ delivery target,47 / 57,0.557,0.213,0.345
++ dose,47 / 57,0.557,0.213,0.345

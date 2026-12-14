@@ -1,0 +1,5 @@
+features,Random,Grouped by chemistry,Leave one study out
+Structure + formulation,+0.677 (34),+0.535 (32),+0.261 (34)
+Structure only,+0.692 (34),+0.520 (32),+0.294 (34)
+Formulation only,+0.320 (13),+0.216 (12),+0.212 (14)
+Formulation + context,+0.325 (14),+0.301 (13),+0.213 (15)

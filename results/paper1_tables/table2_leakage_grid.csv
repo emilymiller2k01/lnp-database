@@ -1,0 +1,7 @@
+model,split,folds,test rows,blocks scored,rho (median),IQR,rho scrambled
+Gradient boosting,Random,1,3682,46,0.677,+0.677 to +0.677,0.008
+Gradient boosting,Grouped by chemistry,1,3626,44,0.546,+0.546 to +0.546,0.047
+Gradient boosting,Leave one study out,34,24507,52,0.261,-0.039 to +0.732,-0.004
+Ridge,Random,1,3682,46,0.462,+0.462 to +0.462,
+Ridge,Grouped by chemistry,1,3626,44,0.383,+0.383 to +0.383,
+Ridge,Leave one study out,34,24507,52,0.223,-0.021 to +0.380,

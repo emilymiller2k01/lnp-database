@@ -1,0 +1,21 @@
+# Single unified environment for every analysis in the LNP database paper.
+#
+# The published numbers were originally produced under two environments (an
+# RDKit 2022.09.5 / Python 3.10.13 cheminformatics environment and a
+# statsmodels 0.15.0 / Python 3.11.17 statistics environment). This file
+# replaces both: it runs the loaders, the cheminformatics pipeline, the figure
+# generation and every statistical analysis. See repro/VERSIONS.md for the
+# cross-version verification of the cheminformatics layer.
+name: lnpdb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.17
+  - rdkit=2026.09.1   # this conda build reports rdBase.rdkitVersion == '2025.09.6'
+  - pandas=3.0.6
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - statsmodels=0.15.0
+  - matplotlib-base=3.11.2
+  - sqlite
+  - pip

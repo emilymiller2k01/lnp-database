@@ -1,0 +1,45 @@
+swisslipids|Swiss Lipids reference export||593626|0|0|0|593626
+lnpdb|LNPDB (molcube.com)||4133|19797|0|19797|43727
+lnp_ml|LNP_ML (jswitten/LNP_ML)|10.1038/s41587-024-02490-y|9200|13069|0|13069|35338
+agile_candidates|AGILE candidate virtual library (bowang-lab/AGILE)||11196|0|0|0|11196
+lnp_atlas|LNP Atlas|10.1002/adfm.202106727,10.1002/adma.201505822,10.1002/adma.201606944,10.1002/anie.201809056,10.1002/btm2.10580,10.1002/jbm.a.37705,10.1002/smll.201805097,10.1016/j.bbamem.2005.02.001,10.1016/j.jconrel.2005.06.014,10.1016/j.jconrel.2019.10.028,10.1021/acs.jpcb.5b02891,10.1021/acs.nanolett.5b02497,10.1021/acsmedchemlett.8b00652,10.1021/acsnano.8b01516,10.1021/acsnano.8b03640,10.1021/jacs.2c12893,10.1038/mtna.2014.61,10.1038/nbt.1602,10.1038/ncomms5277,10.1038/s41551-021-00786-x,10.1039/C9NR02004G,10.1039/c9nr09347h,10.1039/d0bm01609h,10.1039/d1bm01454d,10.1039/d1na00712b,10.1039/d5nr00433k,10.1073/pnas.0910603106,10.1073/pnas.1209367109,10.1073/pnas.1306529110,10.1073/pnas.1520244113,10.1126/sciadv.aba1028,10.1126/sciadv.abc2315,10.1126/sciadv.abf4398,http://dx.doi.org/10.1016/j.jconrel.2016.05.059,http://dx.doi.org/10.1016/j.nano.2012.05.019,http://dx.doi.org/10.1016/j.nano.2016.12.014,https://doi.org/10.1016/j.cej.2022.136310,https://doi.org/10.1016/j.ijpharm.2023.123050,https://doi.org/10.1016/j.jconrel.2021.11.022,https://doi.org/10.1016/j.jconrel.2025.01.071,https://doi.org/10.1016/j.jpha.2024.100996,https://doi.org/10.1016/j.omtn.2019.01.013,https://doi.org/10.1016/j.omtn.2020.01.018,https://doi.org/10.1016/j.ymthe.2018.03.010,https://doi.org/10.1021/acs.nanolett.1c01353,https://doi.org/10.1038/s41434-019-0095-2,https://doi.org/10.1038/s41434-022-00370-1,https://doi.org/10.1038/s41467-020-16248-y,https://doi.org/10.1038/s41467-022-33157-4,https://doi.org/10.1038/s41467-024-45422-9,https://doi.org/10.1038/s41467-024-50093-7,https://doi.org/10.1038/s41467-024-50619-z,https://doi.org/10.1038/s41563-020-00886-0,https://doi.org/10.1038/s41587-019-0247-3,https://doi.org/10.1073/pnas.2303567120,https://doi.org/10.1073/pnas.2409572122,https://doi.org/10.1101/2023.11.09.565872,https://doi.org/10.1101/2024.09.27.614859,https://doi.org/10.1248/cpb.c24-00089,https://doi.org/10.3390/pr11061718,https://doi.org/10.34133/bmr.0017,https://dx.doi.org/10.1021/acs.nanolett.0c01386|267|1092|1092|930|3381
+iphos_multiclass|iPhos multiclass (Ding et al.)||508|572|0|1144|2224
+xue2024_cad_lipids|Xue, Hamilton, Zhao et al. 2024 Nat Commun -- barcoded 180-CAD-lipid combinatorial library, lung-tropic mRNA delivery screen (LNP-CAD9 lead)|10.1038/s41467-024-45422-9|1|97|193|1263|1554
+crispr_cas13a_lnp|LNP-Mediated CRISPR-Cas13a Bacterial Delivery Dataset (Kim et al. 2024/2025)|10.1002/adhm.202403281|18|515|2|581|1116
+Pardi2017_ZikaVaccine_mRNA-LNP|Pardi, Hogan, Pelc et al. 2017 -- nucleoside-modified ZIKV prM-E mRNA-LNP vaccine (mouse + rhesus macaque immunogenicity and viral-challenge protection)|10.1038/nature21428|3|1|1|866|871
+smart_microfluidics_liposomes|Smart Microfluidics: a curated dataset of microfluidic liposome formulations with cross-laboratory validation for machine-learning applications|10.1016/j.dib.2026.112667|3|320|320|0|643
+moore_nanomedicine_production_log|Unleashing the power of machine learning in nanomedicine formulation development|10.26434/chemrxiv-2025-2lb14-v2|0|17|567|0|584
+iphos_targets|iPhos raw plate targets||0|0|0|572|572
+mrna_lnp_endothelial_htscreen|High-throughput in vivo screen of functional mRNA delivery identifies nanoparticles for endothelial cell gene editing|10.1073/pnas.1811276115|10|409|0|0|419
+lu2025_spleen_tropic_lnp|Lu et al. 2025 - Multistep platform identifies spleen-tropic LNPs for T cell RNP/Cre delivery|10.1126/sciadv.ady5579|3|29|32|195|259
+semple2010_dlinkc2dma|Semple, Akinc et al. 2010 DLin-KC2-DMA design paper (SAR series + KC2-SNALP)|10.1038/nbt.1602|12|18|14|182|226
+jayaraman2012_dlinmc3dma|Jayaraman, Ansell, Mui et al. 2012 DLin-MC3-DMA discovery paper (56-lipid pKa/ED50 SAR)|10.1002/anie.201203263|53|57|0|114|224
+akhter2026_hbv_rnp_lnp|Akhter et al. 2026 -- HBV/Cas9-RNP LNP (Virus Research)|10.1016/j.virusres.2025.199682|4|3|6|171|184
+sort_paper|SORT LNP dataset (Cheng et al. 2020, Nat Nanotechnol)|10.1038/s41565-020-0669-6|4|85|68|17|174
+haley2025_acsnano_lung_rnp|Haley et al. 2025 ACS Nano - Lung RNP LNP|10.1021/acsnano.4c16617|25|51|51|36|163
+akinc2008_lipidoids|Akinc et al. 2008 lipidoid library (98N12-5(1) in vivo formulation)|10.1038/nbt1402|1|1|1|145|148
+hts_lnp_purification_saxs|HTS ASO-LNP SAXS: Pre- vs Post-Purification Structure|10.1021/acsnano.3c01186|17|63|63|0|143
+onuma_2024_branched_rnp_lnp|Branched ionizable lipid SAR for hepatic Cas9 RNP delivery (Onuma et al. 2024, iScience)|10.1016/j.isci.2024.110928|13|22|34|59|128
+diant_vs_nano_saxs|LNP-ASO SAXS: Coaxial Turbulent Jet vs Microfluidic Mixing|10.1021/acs.molpharmaceut.3c00390|0|54|54|0|108
+walther2022_crispr_rnp_lnp|Walther et al. 2022 - Formulation conditions for LNP delivery of CRISPR/Cas9 RNP|10.3390/pharmaceutics14010213|1|48|6|53|108
+Bahl2017_H10N8-H7N9_mRNA-LNP-biodistribution|Bahl, Senn, Yuzhakov et al. 2017 -- Moderna/Valera H10N8/H7N9 mRNA-LNP influenza vaccine, mouse H10 mRNA biodistribution PK only (Table 1 IM + Table S1 ID)|10.1016/j.ymthe.2017.03.035|2|1|0|105|108
+agile_finetune|AGILE fine-tuning set (bowang-lab/AGILE)||100|0|0|0|100
+bend_lnp_padilla_2025|BEND ionizable lipids for mRNA/RNP LNP delivery (Padilla et al. 2025, Nat Commun)|10.1038/s41467-024-55137-6|29|28|28|0|85
+Oberli2017_C12200-LNP-library_LibraryA-formulation-screen|Oberli, Reichmuth, Dorkin et al. 2017 -- MIT (Langer/Anderson/Blankschtein) C12-200 LNP OVA-mRNA vaccine formulation-optimization screen, Table S1 'Library A' only, restricted to primary-source-certain ionizable lipids (18 of 33 rows)|10.1021/acs.nanolett.6b03329|11|18|18|36|83
+lyo_mrna_lnp_excipient_screen_saxs|Fresh vs Lyophilized mRNA-LNP Excipient/Buffer Screening SAXS|10.1016/j.jconrel.2024.07.052|0|78|0|0|78
+im2024_crispr_cas9_lnp|Im et al. 2024 - Finely tuned ionizable LNPs for CRISPR/Cas9 RNP delivery|10.1186/s12951-024-02427-2|8|16|10|42|76
+wei2020_rnp_crispr|Wei et al. 2020 Nat Commun - RNP-LNP delivery|10.1038/s41467-020-17029-3|2|12|13|31|58
+masarwy_2025_egfr_targeted_sox2_lnp|EGFR-targeted CRISPR/Cas9 mRNA-LNP for SOX2 knockout in head and neck cancer (Masarwy et al. 2025, Advanced Science)|10.1002/advs.202411032|5|7|8|26|46
+geocas9_rnp_lnp_2024|GeoCas9 RNP-LNP lung/liver editing SI (Nat Biotechnol 2024)|10.1038/s41587-024-02437-3|2|12|13|11|38
+nl6c00040|MSHTS Lung-Specific LNP Protein Delivery (Liu et al. 2026)|10.1021/acs.nanolett.6c00040|17|6|6|9|38
+lummerstorfer2026_cas9_lipidoids|Lummerstorfer et al. 2026 -- Cas9-RNP oligoamine-lipidoid screen (EJPS)|10.1016/j.ejps.2026.107596|19|18|0|0|37
+holubowicz2025_nbe|Holubowicz et al. 2025, Nat Biomed Eng - ABE/PE RNP LNP formulations|10.1038/s41551-024-01296-2|5|17|8|5|35
+walther_2024_rnp_vs_mrna|LNP-delivered Cas9 RNP vs mRNA/sgRNA for gene editing (Walther et al. 2024, EJPB)|10.1016/j.ejpb.2024.114207|0|4|2|21|27
+Li2024_119-23_4CR-MLlipid|Li, Raji, Gordon et al. 2024 -- ML/4CR ionizable lipid discovery paper (lead lipid 119-23)|10.1038/s41563-024-01867-3|10|6|6|0|22
+sato2026_sgrna_denaturation|Sato et al. 2026 - sgRNA thermal denaturation / RNP-LNP (RSC Pharm.)|10.1039/d5pm00189g|2|1|11|4|18
+mirjalili_mohanna_2022_cornea|Mirjalili Mohanna et al. 2022 - LNP-RNP CRISPR mouse cornea|10.1016/j.jconrel.2022.08.042|1|1|1|12|15
+pscas9_lnp_2024|Degtev & Bravo et al. 2024 - Engineered PsCas9 LNP paper|10.1038/s41467-024-53418-8|0|2|2|4|8
+hts1_concentration_series_saxs|HTS1 ASO-LNP SAXS: Total Lipid Concentration Series (1/2/4 mM)|10.1021/acsnano.3c01186|0|3|3|0|6
+lee2022_nanornp_cas9|Lee et al. 2022 NanoRNP Cas9 (Chem. Mater.)|10.1021/acs.chemmater.1c02844|2|1|0|2|5
+iphos_full_lipids|iPhos ionizable lipid head/tail||0|0|0|0|0
+iphos_smiles_pool|iPhos SMILES pool||0|0|0|0|

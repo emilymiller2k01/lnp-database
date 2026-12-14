@@ -1,0 +1,134 @@
+% ============================================================================
+% REVISED: replaces the "Source-adjusted contrast" subsubsection of
+% Section~\ref{sec:results:contrast}, and adds a new sensitivity subsubsection
+% after it. Everything before "Source-adjusted contrast" (overview, source
+% table, cargo table, unadjusted contrast) is unchanged.
+%
+% Numbers from matched_and_loso_sensitivity.py (SLURM job 1872183),
+% results/paper1_tables/sensitivity_matched.csv and _loso.csv.
+% ============================================================================
+
+\subsubsection*{Source-adjusted contrast}
+\label{sec:results:mixed}
+
+The tests above treat every record as an independent observation, which they are not: each inherits its source study's laboratory, instrument and calibration, dilution buffer, lipid library, and mixing protocol. This matters more here than in a typical pooled analysis because cargo class is close to confounded with source. Across the four measures, only two source datasets contribute both mRNA-linked and RNP-linked formulations (\texttt{onuma\_2024\_branched\_rnp\_lnp} and \texttt{walther\_2024\_rnp\_vs\_mrna}), and only one does so for encapsulation efficiency. Almost all of the cargo contrast is therefore carried between studies rather than within them, and a difference attributed to cargo could equally reflect differences between the laboratories that happen to work on each cargo class.
+
+Table~\ref{tab:results:mixed} repeats the four contrasts with \texttt{source\_dataset} as a random intercept (Methods, Section~\ref{sec:methodology:stats}), alongside a source-level test that collapses each source to a single median before comparing.
+
+It is worth being explicit about what these two estimates do and do not share, because the distinction governs how the rest of this section should be read. Both are predominantly \emph{cross-study}: both compare sources that contribute only mRNA-linked formulations against sources that contribute only RNP-linked ones, and both are therefore valid only under an exchangeability assumption --- that a source's own offset on a given measure is drawn from the same distribution irrespective of which cargo that source happens to study. That assumption is not testable from these data, and it fails if RNP-focused laboratories differ systematically from mRNA-focused ones in any respect other than cargo. The two estimates differ only in how they weight records within a source, not in the assumption they rest on, so their agreement is not independent corroboration. The one line of evidence that does not require the assumption is the contrast computed \emph{within} the sources that carry both cargo groups, which holds laboratory, instrument and protocol fixed; it is reported separately in Section~\ref{sec:results:sensitivity} rather than blended into the estimates below.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Source-adjusted cross-cargo contrast]{Cross-cargo contrasts with \texttt{source\_dataset} as a random intercept. $\beta$ is the RNP-versus-mRNA coefficient in the measure's own units, except particle size, which is modelled on $\log_{10}$ and reported additionally as a multiplicative factor. $p$ is a cluster-df $t$-test ($\text{df} = n_{\text{sources}} - 2$), used in place of the Wald $z$ because the latter is anticonservative with this few clusters. ICC is the proportion of residual variance attributable to source. The final column gives the $p$-value of a Mann--Whitney test on per-source medians; it is a second cross-study estimate resting on the same exchangeability assumption as the mixed model, not independent corroboration of it. Records are collapsed to one median value per formulation before fitting.}
+ \vspace{3mm}
+ \label{tab:results:mixed}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrrccrr@{}}
+  \toprule
+  Measure & Formulations & Sources & $\beta_{\text{unadj}}$ & $\beta_{\text{adj}}$ [95\% CI] & $p_{\text{adj.\ model}}$ & ICC & $p_{\text{source-level}}$ \\
+  \midrule
+  Particle size ($\log_{10}$ nm)  & 636 & 19 & $+0.508$ & $+0.222$ $[+0.040, +0.404]$ & $0.020$ & $0.776$ & $0.0011$ \\
+  PDI                             & 634 & 17 & $+0.053$ & $+0.047$ $[-0.044, +0.138]$ & $0.284$ & $0.406$ & $0.540$ \\
+  Zeta potential (mV)             & 262 & 12 & $-2.62$  & $+0.83$ $[-5.20, +6.85]$    & $0.766$ & $0.495$ & $0.902$ \\
+  Encapsulation efficiency (\%)   & 507 & 11 & $+1.25$  & $-0.75$ $[-12.07, +10.57]$  & $0.884$ & $0.029$ & $0.202$ \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+Only particle size survives adjustment. Its coefficient attenuates, from an unadjusted $+0.508$ to $+0.222$ on the $\log_{10}$ scale, but remains significant ($p = 0.020$) and corresponds to RNP-linked formulations being $1.67$-fold larger (95\% CI $1.10$ to $2.53$). The intraclass correlation is nevertheless $0.776$, meaning roughly three-quarters of residual variance in particle size sits between sources, and the wide confidence interval is a direct consequence.
+
+Neither PDI nor zeta potential survives. PDI's unadjusted difference ($p_{\text{adj}} = 1.04\times10^{-4}$) falls to $p = 0.284$ once source is accounted for, and is not significant at the source level ($p = 0.540$). Zeta potential's difference falls to $p = 0.766$ and the coefficient reverses sign, from mRNA-linked formulations appearing more positive in the unadjusted test to a small non-significant estimate in the other direction after adjustment; the source-level test gives $p = 0.902$. For PDI, the within-source analysis below agrees, and the apparent unadjusted difference is better explained by which laboratories contributed to each group than by cargo. For zeta potential the picture is less simple, and is taken up in Section~\ref{sec:results:sensitivity}.
+
+Encapsulation efficiency remains non-significant under every specification, and the reason is now stronger than a null result alone. Its intraclass correlation is $0.029$, the lowest of the four by an order of magnitude, meaning encapsulation efficiency is the measure that varies least between laboratories. Its null contrast therefore cannot be dismissed as between-study noise swamping a real effect: this is the measure where the data are most consistent across sources, and the two cargo classes are indistinguishable on it.
+
+\subsubsection*{Within-source estimates and leave-one-source-out sensitivity}
+\label{sec:results:sensitivity}
+
+Because the estimates above blend cross-study evidence with the small amount of within-study evidence available, and because the former rests on an assumption the data cannot check, two further analyses separate and stress-test them (Methods, Section~\ref{sec:methodology:stats}).
+
+\paragraph{The within-source (matched) estimate.}
+Table~\ref{tab:results:matched} reports the cargo contrast computed using only the sources that contain both cargo groups, under four specifications of increasing pooling. The matched evidence is thinner than the count of two sources suggests: for particle size, \texttt{onuma\_2024\_branched\_rnp\_lnp} contributes 4 mRNA-linked and 18 RNP-linked formulations, while \texttt{walther\_2024\_rnp\_vs\_mrna} contributes a single formulation of each, so it supplies a difference but no estimate of its variance. For encapsulation efficiency only the Onuma source qualifies at all. The confound-free evidence is therefore closer to one study than two, and no specification of it is well powered.
+
+Specification (d) deserves comment because it is the cleanest demonstration of how little of the published estimate is confound-free. Replacing the random intercept with a \emph{fixed} source effect, fitted to all records, mechanically discards every cross-source comparison while estimating residual variance from the full sample. Its point estimate is identical to the two-source model (d) to four decimal places on all four measures --- $+0.1440$ for $\log_{10}$ size, $+0.0123$ for PDI, $+2.98$~mV for zeta potential, $-7.00$\% for encapsulation efficiency --- confirming that the dual-cargo sources alone identify the cargo coefficient and that the remaining 17 sources contribute nothing to it but residual variance.
+
+\begin{table}[htbp]
+ \centering
+ \caption[Within-source cross-cargo contrast]{Cargo contrast estimated within sources only, which requires no exchangeability assumption. (a) Welch $t$-test within each dual-cargo source separately; \texttt{walther\_2024\_rnp\_vs\_mrna} contributes one formulation per group, so a difference is reported but no interval exists. (b) Dual-cargo sources only, source as a fixed effect, homoscedastic errors. (c) As (b) with HC3 heteroscedasticity-robust errors, appropriate given the strongly unbalanced arms and their unequal spread. (d) All records, source as a fixed effect: cross-source comparisons are discarded but residual variance is estimated from the full sample. $\beta$ is in the measure's own units; particle size is on $\log_{10}$ with the multiplicative factor in parentheses. All $\beta$ are differences in \emph{means}, which is what the models estimate and what the intervals attach to. The corresponding median differences, less sensitive to the unbalanced arms but carrying no interval, are $+0.170$ (Onuma) and $+0.213$ (Walther) $\log_{10}$ for particle size, $-0.015$ and $+0.140$ for PDI, $+2.50$ and $+1.60$~mV for zeta potential, and $-8.75$\% for encapsulation efficiency; the two estimators differ because both arms are skewed and strongly unbalanced.}
+ \vspace{3mm}
+ \label{tab:results:matched}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrcl@{}}
+  \toprule
+  Specification & $n_{\text{mRNA}}$ & $n_{\text{RNP}}$ & $\beta$ [95\% CI] & $p$ \\
+  \midrule
+  \multicolumn{5}{@{}l}{\textit{Particle size} ($\log_{10}$ nm; multiplicative factor in parentheses)} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $+0.134$ $[-0.131, +0.398]$ \ ($1.36\times$) & $0.218$ \\
+  \quad (a) Walther only, single pair  & 1   & 1  & $+0.213$ (no interval) \ ($1.63\times$)      & --- \\
+  \quad (b) matched sources, source FE & 5   & 19 & $+0.144$ $[+0.031, +0.257]$ \ ($1.39\times$) & $0.015$ \\
+  \quad (c) as (b), HC3 robust SE      & 5   & 19 & $+0.144$ $[-0.026, +0.314]$ \ ($1.39\times$) & $0.096$ \\
+  \quad (d) all sources, source FE     & 579 & 57 & $+0.144$ $[-0.043, +0.331]$ \ ($1.39\times$) & $0.131$ \\
+  \addlinespace
+  \multicolumn{5}{@{}l}{\textit{PDI}} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $-0.007$ $[-0.068, +0.054]$ & $0.778$ \\
+  \quad (a) Walther only, single pair  & 1   & 1  & $+0.140$ (no interval)      & --- \\
+  \quad (b)/(c) matched sources, source FE & 5 & 19 & $+0.012$ $[-0.060, +0.085]$\textsuperscript{\dag} & $0.740$ \\
+  \quad (d) all sources, source FE     & 563 & 71 & $+0.012$ $[-0.105, +0.129]$ & $0.837$ \\
+  \addlinespace
+  \multicolumn{5}{@{}l}{\textit{Zeta potential} (mV)} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $+3.19$ $[+0.73, +5.66]$   & $0.021$ \\
+  \quad (a) Walther only, single pair  & 1   & 1  & $+1.60$ (no interval)      & --- \\
+  \quad (b)/(c) matched sources, source FE & 5 & 19 & $+2.98$ $[+1.07, +4.89]$\textsuperscript{\dag} & $0.002$ \\
+  \quad (d) all sources, source FE     & 196 & 66 & $+2.98$ $[-3.42, +9.38]$   & $0.360$ \\
+  \addlinespace
+  \multicolumn{5}{@{}l}{\textit{Encapsulation efficiency} (\%); only one source carries both groups} \\
+  \quad (a) Onuma only, Welch          & 4   & 18 & $-7.00$ $[-21.08, +7.08]$  & $0.244$ \\
+  \quad (b)/(c) Onuma only, source FE  & 4   & 18 & $-7.00$ $[-18.49, +4.49]$\textsuperscript{\dag} & $0.232$ \\
+  \quad (d) all sources, source FE     & 466 & 41 & $-7.00$ $[-29.92, +15.92]$ & $0.549$ \\
+  \bottomrule
+ \end{tabular}%
+ }
+
+ \vspace{1mm}
+ \footnotesize\textsuperscript{\dag}HC3 interval and $p$ shown; the homoscedastic (b) variant gives $[-0.047, +0.072]$, $p=0.670$ for PDI, $[+0.86, +5.10]$, $p=0.008$ for zeta potential, and $[-17.10, +3.10]$, $p=0.164$ for encapsulation efficiency.
+\end{table}
+
+For particle size, the within-source estimate is $1.39$-fold, against the $1.67$-fold of the source-adjusted model. The direction is the same and the magnitudes are compatible, but the matched estimate is not independently significant: it clears $\alpha=0.05$ only in specification (b), which assumes homoscedastic errors across a 4-versus-18 imbalance whose arms differ in spread ($\mathrm{SD} = 0.17$ versus $0.09$ on $\log_{10}$). Under robust standard errors it gives $p=0.096$, against the full residual sample $p=0.131$, and the single best-powered source taken alone gives $p=0.218$. The honest summary is therefore that the within-source evidence is directionally consistent with the headline estimate and of similar magnitude, but is too small to support it on its own; the $1.67$-fold figure depends on cross-study exchangeability for its significance. That the matched estimate is the \emph{smaller} of the two is consistent with some part of the cross-study difference being a between-laboratory effect rather than a cargo effect.
+
+For zeta potential the within-source analysis does not simply reproduce the null. It gives $+2.98$~mV --- RNP-linked formulations \emph{more} positive --- which is significant in the matched sources ($p=0.002$ robust) and in the Onuma source alone ($+3.19$~mV, $p=0.021$), and which is opposite in sign to the unadjusted test that found mRNA-linked formulations more positive. Against the full residual sample the same estimate is not significant ($p=0.360$), and it rests on one laboratory's 4-versus-18 comparison, so no claim is made for it here. Its value is as a caution: the null in Table~\ref{tab:results:mixed} should be read as the absence of a detectable cross-study difference, not as positive evidence that cargo does not affect surface charge, and this is the one measure where the matched and cross-study analyses point different ways. Resolving it needs matched-condition data rather than reanalysis.
+
+For PDI and encapsulation efficiency the two analyses agree. Both give small, non-significant within-source estimates ($+0.012$ and $-7.00$\%, $p=0.740$ and $p=0.232$) in addition to their null cross-study estimates, and the direction disagreement between the two dual-cargo sources on PDI ($-0.007$ and $+0.140$) is itself consistent with noise.
+
+\paragraph{Leave-one-source-out sensitivity.}
+To test whether any single source carries the result, and to probe the stability of a REML fit over so few clusters, each mixed model was refitted once per source with that source withheld (Table~\ref{tab:results:loso}; per-source values in Table~\ref{tab:supp:loso}).
+
+\begin{table}[htbp]
+ \centering
+ \caption[Leave-one-source-out sensitivity]{Stability of the source-adjusted coefficient under withholding each source in turn. $\beta_{\text{full}}$ is the coefficient on all sources, as in Table~\ref{tab:results:mixed}; the range columns span the $n_{\text{sources}}$ refits. The final column counts refits significant at $\alpha=0.05$ by the cluster-df $t$-test. The jackknife tests influence and stability only; it does not bear on the exchangeability assumption discussed above.}
+ \vspace{3mm}
+ \label{tab:results:loso}
+ \resizebox{\textwidth}{!}{%
+ \footnotesize
+ \begin{tabular}{@{}lrrccr@{}}
+  \toprule
+  Measure & Refits & $\beta_{\text{full}}$ & $\beta$ range over drops & $p$ range over drops & $p<0.05$ \\
+  \midrule
+  Particle size ($\log_{10}$ nm)  & 19 & $+0.222$ & $[+0.203, +0.426]$   & $[0.010, 0.033]$ & 19/19 \\
+  PDI                             & 17 & $+0.047$ & $[+0.029, +0.100]$   & $[0.116, 0.439]$ & 0/17 \\
+  Zeta potential (mV)             & 12 & $+0.83$  & $[-1.91, +1.75]$     & $[0.507, 0.958]$ & 0/12 \\
+  Encapsulation efficiency (\%)   & 11 & $-0.75$  & $[-4.75, +1.54]$     & $[0.319, 0.984]$ & 0/11 \\
+  \bottomrule
+ \end{tabular}%
+ }
+\end{table}
+
+The particle-size result is stable. All 19 refits remain significant, with $p$ between $0.010$ and $0.033$ and the fold change between $1.60$ and $2.66$. No source is load-bearing. This includes the two sources flagged by outlier QA (Section~\ref{sec:methodology:qa}): withholding the Haley 2025 lung-RNP series gives $+0.214$ ($p=0.010$) and the Lu 2025 DOTAP series $+0.203$ ($p=0.022$), both close to the full-sample estimate. It also includes \texttt{lnp\_atlas}, which supplies 447 of the 579 mRNA-linked formulations (77\%); withholding it leaves 189 records across 18 sources and gives $+0.242$ ($p=0.033$), so the result is not an artefact of one dominant repository.
+
+Two features of the jackknife are worth drawing out. First, the largest single excursion comes from withholding \texttt{onuma\_2024\_branched\_rnp\_lnp}, which nearly doubles the coefficient to $+0.426$ ($2.66$-fold). The source that supplies almost all of the confound-free evidence is thus also the one that most restrains the cross-study estimate --- the matched evidence pulls the effect down, not up, which is the opposite of what a result manufactured by confounding would look like, though it is not evidence against confounding. Second, the three null results are null throughout: no refit of the PDI, zeta-potential or encapsulation-efficiency models approaches significance, so none of those nulls is produced by a single discrepant source.
+
+The jackknife should not be over-read. With 19 sources each contributing roughly a twentieth of the cross-study evidence, stability under single-source deletion is the expected outcome whether or not the cross-study comparison is confounded, and the analysis therefore speaks to influence and to small-cluster stability but not at all to exchangeability. The constraint it does remove is the concern that a REML fit over 11 to 19 clusters might be driven by one or two of them; on these data it is not.
+
+\medskip
+Taken together, mRNA- and RNP-linked formulations differ robustly on particle size alone, and that difference is stable to withholding any single source. Its magnitude is $1.67$-fold when cross-study evidence is used under an exchangeability assumption, and $1.39$-fold when restricted to the within-source evidence that needs no such assumption --- consistent in direction and magnitude, but significant only in the former. The PDI difference seen in the unadjusted tests does not survive adjustment and is not supported within sources either; encapsulation efficiency is indistinguishable between cargo classes on the measure that is most consistent across laboratories. Zeta potential is the one measure left genuinely open: null across studies, but with a reversed and nominally significant difference inside the single source able to test it. The binding constraint on all four is that only two sources in 43 characterise both cargo classes under common conditions, and Section~\ref{sec:discussion:future} accordingly identifies matched-condition characterisation as the resource's highest-value addition.

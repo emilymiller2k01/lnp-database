@@ -1,0 +1,4 @@
+features removed,remaining,paired folds,full rho,ablated rho,drop,full better in
+Formulation,Structure only,34,0.261,0.294,0.001,18/34
+Structure,Formulation only,14,0.353,0.212,0.164,9/14
+Structure,Formulation + context,15,0.458,0.213,0.136,9/15

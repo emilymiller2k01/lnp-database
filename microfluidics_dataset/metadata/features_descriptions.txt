@@ -1,0 +1,15 @@
+The default dataset contains the following features:
+
+ID: a unique identifier for each formulation.
+ML: the Main Lipid used.
+CHIP: the type of chip used in the microfluidic setup.
+ESM: the concentration (mg/mL) of the ESM lipid.
+HSPC: the concentration (mg/mL) of the HSPC lipid.
+CHOL: the concentration (mg/mL) of cholesterol used.
+PEG: the concentration (mg/mL) of DSPE-PEG2000 used.
+TFR: the Total Flow Rate (mL/min) in the microfluidic setup.
+FRR: the Flow Rate Ratio between the aqueous and organic streams.
+BUFFER: the aqueous medium used.
+OUTPUT: the result of liposome formation.
+SIZE: the size (nm) of the liposomes.
+PDI: the PolyDispersity Index.

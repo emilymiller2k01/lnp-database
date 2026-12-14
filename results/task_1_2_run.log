@@ -1,0 +1,89 @@
+======================================================================
+1. BLOCK CONNECTIVITY (tier A+B)
+======================================================================
+ n_blocks  min_shared  n_components  largest_blocks  covered  pct
+       98           1            22              51    20558 65.2
+       98           2            32              13     9292 29.5
+       98           3            36              13     9292 29.5
+
+======================================================================
+2. THE ENDPOINT-NAME ILLUSION
+======================================================================
+  distinct_endpoint_names                    273
+  in_exactly_one_publication                 269
+  pct_in_one_publication                     98.5
+  harmonised_endpoint_publications           31
+  harmonised_min_shared                      1
+  harmonised_n_components                    22
+  harmonised_largest_blocks                  8
+  harmonised_covered                         5231
+  harmonised_pct                             36.6
+  harmonised_min2_min_shared                 2
+  harmonised_min2_n_components               29
+  harmonised_min2_largest_blocks             2
+  harmonised_min2_covered                    2688
+  harmonised_min2_pct                        18.8
+
+======================================================================
+3. ANCHOR COVERAGE
+======================================================================
+ anchor_name                   inchi_key  blocks_present  blocks_anchored  rows_
+DLin-MC3-DMA NRLNQCOGCKAESA-KWXKLSQISA-N              12               11     24
+     5A2-SC8 BYWPQQOQVPVCTC-UHFFFAOYSA-N               5                4     19
+      SM-102 BGNVBNJYBVCBJH-UHFFFAOYSA-N               5                2     18
+     C12-200 RVHYPUORVDKRTM-UHFFFAOYSA-N               4                4     57
+     C12-200 WZJASPMKFTYOPC-UHFFFAOYSA-N               2                2      3
+     DLinDMA NFQBIAXADRDUGK-KWXKLSQISA-N               2                0      2
+DLin-KC2-DMA LRFJOIPOPUJUMI-KWXKLSQISA-N               2                1      2
+    ALC-0315 QGWBEETXHOVFQS-UHFFFAOYSA-N               2                0      2
+       DOTAP NJHBYXUFEQEVBO-YEUCEMRASA-N               1                0      1
+       DODAP WQUUDNXBDRRYDD-WRBBJXAJSA-N               1                0      1
+DLin-KC2-DMA LRFJOIPOPUJUMI-RQFKZPDSSA-N               1                0      1
+DLin-KC2-DMA LRFJOIPOPUJUMI-GESJKWTASA-N               1                0      1
+
+======================================================================
+4. CONNECTIVITY vs PREDICTABILITY  <- the mechanism test
+======================================================================
+  folds: 34
+  Spearman(fold rho, frac_lipids_shared    ) = +0.890
+  Spearman(fold rho, frac_rows_shared      ) = +0.891
+  Spearman(fold rho, n_shared_lipids       ) = +0.785
+
+  fold detail (sorted by overlap):
+                    fold  n_test  n_test_lipids  n_shared_lipids  frac_lipids_shared  spearman_median_block
+                   pub_2      50             50                0               0.000                 -0.412
+                  pub_18     248            176                0               0.000                  0.122
+                 pub_294     140            140                0               0.000                 -0.371
+                 pub_292     623            623                0               0.000                 -0.048
+                 pub_296     270            270                0               0.000                 -0.051
+                 pub_301      60             30                0               0.000                  0.247
+                 pub_300     180            180                0               0.000                 -0.188
+                 pub_297     252            252                0               0.000                 -0.063
+                 pub_311     500            500                0               0.000                  0.142
+                   pub_5      72             72                0               0.000                 -0.014
+                 pub_303     286            286                0               0.000                 -0.135
+                 pub_306      91             91                0               0.000                 -0.293
+                 pub_302     151            151                0               0.000                 -0.048
+                   pub_6    1538           1470                7               0.005                  0.107
+                 pub_310      36             18                1               0.056                  0.458
+                   pub_4    1182           1150              194               0.169                  0.276
+                  pub_15     285            285               60               0.211                  0.191
+                 pub_298     260            260               55               0.212                  0.218
+                   pub_1     497            487              139               0.285                  0.088
+                 pub_295     180            165               84               0.509                  0.436
+pub_src:iphos_multiclass     572            572              299               0.523                  0.336
+                 pub_304    2394           1197              979               0.818                  0.607
+                 pub_410    8748           5442             4755               0.874                  0.847
+                 pub_416      96             96               84               0.875                  0.791
+                 pub_293    1902            246              238               0.967                  0.868
+                  pub_21     325            161              161               1.000                  0.746
+                  pub_22     611            560              560               1.000                  0.641
+                  pub_20     131            101              101               1.000                  0.811
+                  pub_14     773            711              711               1.000                  0.640
+                  pub_13     144            144              144               1.000                  0.898
+                  pub_11     572            572              572               1.000                  0.817
+                  pub_19     119            119              119               1.000                  0.691
+                   pub_8    1128           1080             1080               1.000                  0.760
+                   pub_9      91             63               63               1.000                  0.884
+
+wrote 4 CSVs to results/task_1_2/

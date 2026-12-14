@@ -1,0 +1,27 @@
+confirm_yes_no,anchor_rank,anchor_name,formula,mw,expected_formula,expected_mw,formula_match,cas_to_check,inchi_key,chem_id,n_publications,n_experiments,names_seen,source_datasets,note
+yes,1,DLin-MC3-DMA,C43H79NO2,642.1,C43H79NO2,642.1,OK,1224606-06-7,NRLNQCOGCKAESA-KWXKLSQISA-N,3130,11,2247,MC3,lnp_ml,verified: formula matches published (CAS checked)
+yes,2,5A2-SC8,C93H173N5O20S5,1841.8,C93H173N5O20S5,1841.8,OK,1857341-90-2,BYWPQQOQVPVCTC-UHFFFAOYSA-N,5691,3,32,Zhou_dendrimer_5A2-SC8,lnp_ml,verified: formula matches published (CAS checked)
+yes,3,SM-102,C44H87NO5,710.2,C44H87NO5,710.2,OK,2089251-47-6,BGNVBNJYBVCBJH-UHFFFAOYSA-N,20886,3,16,SM-102,lnpdb,verified: formula matches published (CAS checked)
+yes,4,DLin-MC3-DMA,C42H77NO2,628.1,C43H79NO2,642.1,MISMATCH,1224606-06-7,JJYUKEKLTHGXTG-KWXKLSQISA-N,619148,2,201,DLin-MC3-DMA (MC3);MC3,im2024_crispr_cas9_lnp,"KEEP as anchor: bridges blocks, but stored structure disagrees with published formula - rename, do not drop"
+yes,5,DLin-KC2-DMA,C43H79NO2,642.1,C43H79NO2,642.1,OK,1190197-97-7,LRFJOIPOPUJUMI-KWXKLSQISA-N,25261,2,79,DLin-KC2-DMA (KC2),lnp_atlas,verified: formula matches published (CAS checked)
+yes,6,C12-200,C80H166N6O5,1292.2,C70H145N5O5,1137.0,MISMATCH,Love 2010 PNAS SI,WZJASPMKFTYOPC-UHFFFAOYSA-N,25250,2,24,C12-200,lnp_atlas,"KEEP as anchor: bridges blocks, but stored structure disagrees with published formula - rename, do not drop"
+yes,7,DLinDMA,C41H77NO2,616.1,C41H77NO2,616.1,OK,871258-12-7,NFQBIAXADRDUGK-KWXKLSQISA-N,25330,2,13,DLinDMA (1),lnp_atlas,verified: formula matches published (CAS checked)
+yes,8,C12-200,C70H145N5O5,1137.0,C70H145N5O5,1137.0,OK,Love 2010 PNAS SI,RVHYPUORVDKRTM-UHFFFAOYSA-N,7,1,49,C12-200,walther2022_crispr_rnp_lnp,verified: formula matches published (CAS checked)
+yes,9,OF-02,C84H152N4O6,1314.2,C84H152N4O6,1314.2,OK,1883431-67-1,UMSCHHWDFWCONK-RGLFHLPNSA-N,23972,1,8,OF-02,lnpdb,verified: formula matches published (CAS checked)
+,10,SM-102,C47H93NO5,752.3,C44H87NO5,710.2,MISMATCH,2089251-47-6,TXHUGRREFXHBKX-UHFFFAOYSA-N,619093,1,5,SM-102;SM102,holubowicz2025_nbe,
+yes,11,DOTAP,C42H80NO4+,663.1,C42H80NO4+,663.1,OK,132172-61-3,NJHBYXUFEQEVBO-YEUCEMRASA-N,619151,1,2,DOTAP,im2024_crispr_cas9_lnp,verified: formula matches published (CAS checked)
+yes,12,DLin-KC2-DMA,C43H79NO2,642.1,C43H79NO2,642.1,OK,1190197-97-7,LRFJOIPOPUJUMI-GESJKWTASA-N,619242,1,2,(R)-DLin-KC2-DMA-type dioxolane (single enantiomer) (Table 1 ID 4);Jayaraman2012-4,jayaraman2012_dlinmc3dma,verified: formula matches published (CAS checked)
+yes,13,DLin-KC2-DMA,C43H79NO2,642.1,C43H79NO2,642.1,OK,1190197-97-7,LRFJOIPOPUJUMI-RQFKZPDSSA-N,619243,1,2,(S)-DLin-KC2-DMA-type dioxolane (single enantiomer) (Table 1 ID 5);Jayaraman2012-5,jayaraman2012_dlinmc3dma,verified: formula matches published (CAS checked)
+,14,DLin-MC3-DMA,C45H83NO2,670.2,C43H79NO2,642.1,MISMATCH,1224606-06-7,DGHTZLQBZBHEEQ-MLLZQYMOSA-N,619267,1,2,DLin-MC3-Br + diethylamine adduct (Table 1 ID 30);Jayaraman2012-30,jayaraman2012_dlinmc3dma,
+,15,DLin-MC3-DMA,C47H87NO2,698.2,C43H79NO2,642.1,MISMATCH,1224606-06-7,NRMLMEXOZZQXAJ-MLLZQYMOSA-N,619268,1,2,DLin-MC3-Br + diisopropylamine adduct (Table 1 ID 31);Jayaraman2012-31,jayaraman2012_dlinmc3dma,
+,16,DLin-MC3-DMA,C43H79NO2,642.1,C43H79NO2,642.1,OK,1224606-06-7,DKDUEBPMDKBYBW-KWXKLSQISA-N,619274,1,2,DLin-MC3-Br + ethylamine adduct (Table 1 ID 37);Jayaraman2012-37,jayaraman2012_dlinmc3dma,"NO: MC3-Br ethylamine adduct, isomer of MC3, not MC3"
+,17,DLin-MC3-DMA,C44H81NO2,656.1,C43H79NO2,642.1,MISMATCH,1224606-06-7,OPILYTUETXTZDL-KWXKLSQISA-N,619275,1,2,DLin-MC3-Br + isopropylamine adduct (Table 1 ID 38);Jayaraman2012-38,jayaraman2012_dlinmc3dma,
+yes,18,DODAP,C41H77NO4,648.1,C41H77NO4,648.1,OK,127512-29-2,WQUUDNXBDRRYDD-WRBBJXAJSA-N,619310,1,2,DODAP,Oberli2017_C12200-LNP-library_LibraryA-formulation-screen,verified: formula matches published (CAS checked)
+yes,19,DOTAP,C42H80NO4+,663.1,C42H80NO4+,663.1,OK,132172-61-3,KWVJHCQQUFDPLU-YEUCEMRASA-N,2,0,0,DOTAP,lnp_ml,verified: formula matches published (CAS checked)
+,20,DODAP,C42H79NO4,662.1,C41H77NO4,648.1,MISMATCH,127512-29-2,OHGMBGAZJHQIMT-WRBBJXAJSA-N,25256,0,0,DODAP,lnp_atlas,
+,21,200Oi10,C49H96N4O6,837.3,,,,,BEESBXUBEWBXGN-UHFFFAOYSA-N,25301,0,0,200Oi10,lnp_atlas,
+,22,7C1,C66H147N13O3,1171.0,,,,,ZNBZOXITLOVORM-UHFFFAOYSA-N,25318,0,0,7C1,lnp_atlas,
+,23,306Oi10,C62H121N3O8,1036.7,,,,,GKAOOJGKHRVCNC-UHFFFAOYSA-N,25342,0,0,"306Oi10 (3,3'-diamino-N-methyldipropylamine + branched decyl acrylate with one-carbon branch)",lnp_atlas,
+,24,Lipid 5,C59H118N2O4S4,1047.9,,,,,DYDOGHPIYHDJDV-UHFFFAOYSA-N,25359,0,0,Lipid 5 (thiol-yne derived),lnp_atlas,
+yes,25,ALC-0315,C48H95NO5,766.3,C48H95NO5,766.3,OK,2036272-55-4,QGWBEETXHOVFQS-UHFFFAOYSA-N,21189,0,0,ALC-0315,im2024_crispr_cas9_lnp,verified: formula matches published (CAS checked)
+,26,SM-102,C43H85NO5,696.2,C44H87NO5,710.2,MISMATCH,2089251-47-6,PMSUVNGZJZBJGQ-UHFFFAOYSA-N,619150,0,0,SM-102,im2024_crispr_cas9_lnp,

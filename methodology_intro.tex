@@ -1,0 +1,441 @@
+\section{Methodology}
+\label{sec:methodology}
+
+Lipid nanoparticle (LNP) research generates a large volume of quantitative structure–property–activity data, yet the literature offers no way to compare it across studies. Narrative synthesis, reading each paper on its own terms and summarising its conclusions, cannot resolve this for three related reasons. First, the literature is fragmented by cargo: siRNA work established the four-component ionizable-lipid paradigm \cite{Akinc2008Combinatorial}, mRNA vaccine work has since dominated both the screening literature and the ML datasets derived from it \cite{Pardi2018mRNA,Hou2021LNPmRNA}, and ASO, plasmid DNA, and CRISPR RNP delivery, the last a folded, net-charged protein complexed with a guide RNA rather than a flexible polyanion, have developed as further, largely separate bodies of work \cite{Chen2025LungLiver}; this skew is reflected in the assembled data (29{,}668 mRNA and 3{,}869 siRNA experiments against 541 RNP and 89 non-RNP protein experiments, of 39{,}502 total), so that formulation heuristics developed for nucleic-acid cargo have been carried across to protein cargo largely by assumption rather than evidence, a head-to-head comparison under matched conditions found the same LNP composition performs markedly worse for Cas9 RNP than for the equivalent mRNA/sgRNA cargo \cite{Walther2024RNPvsmRNA}. Second, even the same quantity is reported inconsistently: composition, lipid identity, delivery target, and efficacy are each recorded on incommensurable scales and in incompatible vocabularies across studies \cite{Sharifi2022Standardizing}, so aggregating them requires a schema that separates what was measured from how it happened to be named. Third, testing whether formulation principles genuinely transfer across cargo classes requires pooled data, since no single study screens both cargo classes across a comparable formulation space, and that pooling is trustworthy only if provenance, deduplication, and cargo classification are handled explicitly rather than left implicit \cite{Song2026LNPAtlas}. These three problems motivate the methodology adopted here: a unified, provenance-preserving database of LNP formulations, their physicochemical characterisation, and their measured biological activity, built specifically to support the kind of cross-cargo, cross-study comparison that no individual source study is powered to make.
+
+\subsection{Design goals}
+\label{sec:methodology:designgoals}
+
+These three problems set the following requirements, which shaped every
+implementation choice described below.
+\begin{enumerate}
+  \item \label{goal:mlfit} \textbf{Fitness for ML-aided screening.} Every field a
+    structure-property model would consume, component identities as canonical structures, mole/mass ratios, process parameters, physicochemical readouts, and both a raw and a normalised efficacy value, so a feature matrix can be produced by query rather than re-parsing.
+  \item \label{goal:provenance} \textbf{Full provenance.} Every row traces back to the file and
+    publication it came from via a \texttt{source\_dataset} foreign key,
+    following standard FAIR data-stewardship practice
+    \cite{Wilkinson2016FAIR}.
+  \item \label{goal:printedonly} \textbf{No interpolated or estimated values.} Only printed numbers are input; a value read off a bar or point
+    in a figure is left out. This reduces coverage for some studies but keeps every stored number directly
+    checkable.
+  \item \label{goal:dedup} \textbf{Entity-level deduplication.} Lipids are deduplicated on
+    canonical SMILES and cross-matched on InChIKey, publications on DOI,
+    and candidate formulation-level duplicates flagged with a stated match
+    confidence rather than merged silently. Naive pooling would otherwise
+    double-count popular formulations and leak near-identical entries
+    across train/test splits, inflating apparent benchmark performance
+    \cite{Wallach2018Memorization}.
+  \item \label{goal:cargo} \textbf{Balanced cargo representation.} RNP and protein
+    studies were curated by hand from primary literature, alongside the
+    large mRNA aggregates, specifically to bring cross-cargo comparison to
+    a usable sample size. The database is therefore not a representative
+    census of the field, but one in which the under-represented cargo
+    class remains analysable.
+\end{enumerate}
+
+\subsection{Scope of the resulting resource}
+
+Applying this methodology yielded a database of 45 source datasets, spanning
+large formulation repositories, ML screening sets, SAXS structural series,
+sequencing metadata, and hand-curated primary studies: $36{,}551$
+formulations, $39{,}502$ bioactivity experiments, $2{,}633$ physicochemical
+records, and $619{,}313$ lipid entities (cross-referenced against a
+$593{,}626$-entry SwissLipids set, with generated 3D conformers for most
+ionizable lipids). A direct mRNA-versus-RNP contrast
+(Section~\ref{sec:methodology:stats}) demonstrates a large difference in
+particle size, a smaller but still statistically significant difference in
+surface charge, and statistically indistinguishable encapsulation efficiency
+between cargo classes.
+
+%,------------------------------------------------------------------
+\subsection{Literature curation and source selection}
+\label{sec:methodology:sources}
+
+\subsubsection*{Eligibility criteria}
+
+A candidate source was included only if it reported at least one of two
+kinds of record: (i) \textbf{physicochemical characterisation}, particle
+size, PDI, zeta potential, or encapsulation efficiency, for a formulation
+whose lipid components and ratios were identifiable; or (ii)
+\textbf{efficacy data} from an \emph{in vitro} or \emph{in vivo} delivery
+experiment, expression, knockdown, editing frequency, biodistribution, tied
+to an identifiable formulation. Both are subject throughout to the
+printed-values-only rule (goal~\ref{goal:printedonly}). A source was
+excluded if its formulations could not be resolved to component lipids, if
+all its quantitative values existed only in figures, or if it duplicated a
+dataset already ingested from a more primary source.
+
+\subsubsection*{Source datasets}
+
+Table~\ref{tab:source-dataset-coverage} lists every source dataset alongside its cargo coverage and record counts. Counts are reported per table (\texttt{lipids}, \texttt{formulations}, \texttt{experiments}) rather than collapsed into a single total, because the tables are not interchangeable: the cross-cargo benchmarking analysis in this thesis is built on \texttt{formulations}- and \texttt{experiments}-level records, and several sources contribute to lipid structural coverage only. SwissLipids is the largest single case, it supplies 593{,}626 of the database's 619{,}313 lipid entries but zero formulations and zero experiments, so its inclusion inflates any naive sum of "total records" without adding to the formulation- or experiment-level coverage the benchmarking results are drawn from. The cargo column gives the payload(s) studied, hand-assigned from the study and verified against the dominant \texttt{cargo\_class} of the linked experiments; sources contributing no experiments (structural reference libraries, virtual candidate sets) are marked accordingly rather
+than assigned a cargo type. Aggregated repositories (LNP\_ML, LNPDB, LNP Atlas) span multiple cargo types and are marked 'mixed'.
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{} p{2cm} p{5.5cm} r r r r r @{}}
+\caption{Coverage of source datasets underlying the unified LNP formulation database. Counts are entries contributed by each source dataset to the lipids, formulations, physicochemical-measurement, and experiment tables; totals are row sums. Citations after each dataset name reference the originating publication or resource.}
+\label{tab:source-dataset-coverage} \\
+\toprule
+\textbf{Dataset ID} & \textbf{Dataset} & \textbf{Lipids} & \textbf{Formulations} & \textbf{Phys.\ Meas.} & \textbf{Experiments} & \textbf{Total} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\textit{(continued from previous page)}} \\
+\toprule
+\textbf{Dataset ID} & \textbf{Dataset} & \textbf{Lipids} & \textbf{Formulations} & \textbf{Phys.\ Meas.} & \textbf{Experiments} & \textbf{Total} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\textit{continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{swisslipids} & Swiss Lipids reference export~\cite{aimo2015} & \num{593626} & \num{0} & \num{0} & \num{0} & \textbf{\num{593626}} \\
+\texttt{lnpdb} & LNPDB (molcube.com)~\cite{collins2026} & \num{4133} & \num{19797} & \num{0} & \num{19797} & \textbf{\num{43727}} \\
+\texttt{lnp\_\allowbreak{}ml} & LNP\_ML (jswitten/LNP\_ML)~\cite{witten2024} & \num{9200} & \num{13069} & \num{0} & \num{13069} & \textbf{\num{35338}} \\
+\texttt{agile\_\allowbreak{}candidates} & AGILE candidate virtual library (bowang-lab/AGILE)~\cite{xu2024} & \num{11196} & \num{0} & \num{0} & \num{0} & \textbf{\num{11196}} \\
+\texttt{lnp\_\allowbreak{}atlas} & LNP Atlas~\footnotemark[1]\cite{song2025} & \num{267} & \num{1092} & \num{1092} & \num{930} & \textbf{\num{3381}} \\
+\texttt{iphos\_\allowbreak{}multiclass} & iPhos multiclass (Ding et al.)~\cite{moayedpour2024} & \num{508} & \num{572} & \num{0} & \num{1144} & \textbf{\num{2224}} \\
+\texttt{xue2024\_\allowbreak{}cad\_\allowbreak{}lipids} & Xue, Hamilton, Zhao et al. 2024 Nat Commun -- barcoded 180-CAD-lipid combinatorial library, lung-tropic mRNA delivery screen (LNP-CAD9 lead)~\cite{xue2024} & \num{1} & \num{97} & \num{193} & \num{1263} & \textbf{\num{1554}} \\
+\texttt{crispr\_\allowbreak{}cas13a\_\allowbreak{}lnp} & LNP-Mediated CRISPR-Cas13a Bacterial Delivery Dataset (Kim et al. 2024/2025)~\cite{kim2025} & \num{18} & \num{515} & \num{2} & \num{581} & \textbf{\num{1116}} \\
+\texttt{Pardi2017\_\allowbreak{}ZikaVaccine\_\allowbreak{}mRNA-\allowbreak{}LNP} & Pardi, Hogan, Pelc et al. 2017 -- nucleoside-modified ZIKV prM-E mRNA-LNP vaccine (mouse + rhesus macaque immunogenicity and viral-challenge protection)~\cite{pardi2017} & \num{3} & \num{1} & \num{1} & \num{866} & \textbf{\num{871}} \\
+\texttt{smart\_\allowbreak{}microfluidics\_\allowbreak{}liposomes} & Smart Microfluidics: a curated dataset of microfluidic liposome formulations with cross-laboratory validation for machine-learning applications~\cite{lavagna2026} & \num{3} & \num{320} & \num{320} & \num{0} & \textbf{\num{643}} \\
+\texttt{moore\_\allowbreak{}nanomedicine\_\allowbreak{}production\_\allowbreak{}log} & Unleashing the power of machine learning in nanomedicine formulation development~\cite{moore2025} & \num{0} & \num{17} & \num{567} & \num{0} & \textbf{\num{584}} \\
+\texttt{iphos\_\allowbreak{}targets} & iPhos raw plate targets~\cite{moayedpour2024} & \num{0} & \num{0} & \num{0} & \num{572} & \textbf{\num{572}} \\
+\texttt{mrna\_\allowbreak{}lnp\_\allowbreak{}endothelial\_\allowbreak{}htscreen} & High-throughput in vivo screen of functional mRNA delivery identifies nanoparticles for endothelial cell gene editing~\cite{sago2018} & \num{10} & \num{409} & \num{0} & \num{0} & \textbf{\num{419}} \\
+\texttt{lu2025\_\allowbreak{}spleen\_\allowbreak{}tropic\_\allowbreak{}lnp} & Lu et al. 2025 - Multistep platform identifies spleen-tropic LNPs for T cell RNP/Cre delivery~\cite{lu2025} & \num{3} & \num{29} & \num{32} & \num{195} & \textbf{\num{259}} \\
+\texttt{semple2010\_\allowbreak{}dlinkc2dma} & Semple, Akinc et al. 2010 DLin-KC2-DMA design paper (SAR series + KC2-SNALP)~\cite{semple2010} & \num{12} & \num{18} & \num{14} & \num{182} & \textbf{\num{226}} \\
+\texttt{jayaraman2012\_\allowbreak{}dlinmc3dma} & Jayaraman, Ansell, Mui et al. 2012 DLin-MC3-DMA discovery paper (56-lipid pKa/ED50 SAR)~\cite{jayaraman2012} & \num{53} & \num{57} & \num{0} & \num{114} & \textbf{\num{224}} \\
+\texttt{akhter2026\_\allowbreak{}hbv\_\allowbreak{}rnp\_\allowbreak{}lnp} & Akhter et al. 2026 -- HBV/Cas9-RNP LNP (Virus Research)~\cite{akhter2026} & \num{4} & \num{3} & \num{6} & \num{171} & \textbf{\num{184}} \\
+\texttt{sort\_\allowbreak{}paper} & SORT LNP dataset (Cheng et al. 2020, Nat Nanotechnol)~\cite{cheng2020} & \num{4} & \num{85} & \num{68} & \num{17} & \textbf{\num{174}} \\
+\texttt{haley2025\_\allowbreak{}acsnano\_\allowbreak{}lung\_\allowbreak{}rnp} & Haley et al. 2025 ACS Nano - Lung RNP LNP~\cite{haley2025} & \num{25} & \num{51} & \num{51} & \num{36} & \textbf{\num{163}} \\
+\texttt{akinc2008\_\allowbreak{}lipidoids} & Akinc et al. 2008 lipidoid library (98N12-5(1) in vivo formulation)~\cite{akinc2008} & \num{1} & \num{1} & \num{1} & \num{145} & \textbf{\num{148}} \\
+\texttt{hts\_\allowbreak{}lnp\_\allowbreak{}purification\_\allowbreak{}saxs} & HTS ASO-LNP SAXS: Pre- vs Post-Purification Structure~\cite{hammel2023} & \num{17} & \num{63} & \num{63} & \num{0} & \textbf{\num{143}} \\
+\texttt{onuma\_\allowbreak{}2024\_\allowbreak{}branched\_\allowbreak{}rnp\_\allowbreak{}lnp} & Branched ionizable lipid SAR for hepatic Cas9 RNP delivery (Onuma et al. 2024, iScience)~\cite{onuma2024} & \num{13} & \num{22} & \num{34} & \num{59} & \textbf{\num{128}} \\
+\texttt{diant\_\allowbreak{}vs\_\allowbreak{}nano\_\allowbreak{}saxs} & LNP-ASO SAXS: Coaxial Turbulent Jet vs Microfluidic Mixing~\cite{obrien2023} & \num{0} & \num{54} & \num{54} & \num{0} & \textbf{\num{108}} \\
+\texttt{walther2022\_\allowbreak{}crispr\_\allowbreak{}rnp\_\allowbreak{}lnp} & Walther et al. 2022 - Formulation conditions for LNP delivery of CRISPR/Cas9 RNP~\cite{walther2022} & \num{1} & \num{48} & \num{6} & \num{53} & \textbf{\num{108}} \\
+\texttt{Bahl2017\_\allowbreak{}H10N8-\allowbreak{}H7N9\_\allowbreak{}mRNA-\allowbreak{}LNP-\allowbreak{}biodistribution} & Bahl, Senn, Yuzhakov et al. 2017 -- Moderna/Valera H10N8/H7N9 mRNA-LNP influenza vaccine, mouse H10 mRNA biodistribution PK only (Table 1 IM + Table S1 ID)~\cite{bahl2017} & \num{2} & \num{1} & \num{0} & \num{105} & \textbf{\num{108}} \\
+\texttt{agile\_\allowbreak{}finetune} & AGILE fine-tuning set (bowang-lab/AGILE)~\cite{xu2024} & \num{100} & \num{0} & \num{0} & \num{0} & \textbf{\num{100}} \\
+\texttt{bend\_\allowbreak{}lnp\_\allowbreak{}padilla\_\allowbreak{}2025} & BEND ionizable lipids for mRNA/RNP LNP delivery (Padilla et al. 2025, Nat Commun)~\cite{padilla2025} & \num{29} & \num{28} & \num{28} & \num{0} & \textbf{\num{85}} \\
+\texttt{Oberli2017\_\allowbreak{}C12200-\allowbreak{}LNP-\allowbreak{}library\_\allowbreak{}LibraryA-\allowbreak{}formulation-\allowbreak{}screen} & Oberli, Reichmuth, Dorkin et al. 2017 -- MIT (Langer/Anderson/Blankschtein) C12-200 LNP OVA-mRNA vaccine formulation-optimization screen, Table S1 'Library A' only, restricted to primary-source-certain ionizable lipids (18 of 33 rows)~\cite{oberli2016} & \num{11} & \num{18} & \num{18} & \num{36} & \textbf{\num{83}} \\
+\texttt{lyo\_\allowbreak{}mrna\_\allowbreak{}lnp\_\allowbreak{}excipient\_\allowbreak{}screen\_\allowbreak{}saxs} & Fresh vs Lyophilized mRNA-LNP Excipient/Buffer Screening SAXS~\cite{fan2024} & \num{0} & \num{78} & \num{0} & \num{0} & \textbf{\num{78}} \\
+\texttt{im2024\_\allowbreak{}crispr\_\allowbreak{}cas9\_\allowbreak{}lnp} & Im et al. 2024 - Finely tuned ionizable LNPs for CRISPR/Cas9 RNP delivery~\cite{im2024} & \num{8} & \num{16} & \num{10} & \num{42} & \textbf{\num{76}} \\
+\texttt{wei2020\_\allowbreak{}rnp\_\allowbreak{}crispr} & Wei et al. 2020 Nat Commun - RNP-LNP delivery~\cite{wei2020} & \num{2} & \num{12} & \num{13} & \num{31} & \textbf{\num{58}} \\
+\texttt{masarwy\_\allowbreak{}2025\_\allowbreak{}egfr\_\allowbreak{}targeted\_\allowbreak{}sox2\_\allowbreak{}lnp} & EGFR-targeted CRISPR/Cas9 mRNA-LNP for SOX2 knockout in head and neck cancer (Masarwy et al. 2025, Advanced Science)~\cite{masarwy2025} & \num{5} & \num{7} & \num{8} & \num{26} & \textbf{\num{46}} \\
+\texttt{geocas9\_\allowbreak{}rnp\_\allowbreak{}lnp\_\allowbreak{}2024} & GeoCas9 RNP-LNP lung/liver editing SI (Nat Biotechnol 2024)~\cite{chen2024} & \num{2} & \num{12} & \num{13} & \num{11} & \textbf{\num{38}} \\
+\texttt{nl6c00040} & MSHTS Lung-Specific LNP Protein Delivery (Liu et al. 2026)~\cite{liu2026} & \num{17} & \num{6} & \num{6} & \num{9} & \textbf{\num{38}} \\
+\texttt{lummerstorfer2026\_\allowbreak{}cas9\_\allowbreak{}lipidoids} & Lummerstorfer et al. 2026 -- Cas9-RNP oligoamine-lipidoid screen (EJPS)~\cite{lummerstorfer2026} & \num{19} & \num{18} & \num{0} & \num{0} & \textbf{\num{37}} \\
+\texttt{holubowicz2025\_\allowbreak{}nbe} & Holubowicz et al. 2025, Nat Biomed Eng - ABE/PE RNP LNP formulations~\cite{holubowicz2024} & \num{5} & \num{17} & \num{8} & \num{5} & \textbf{\num{35}} \\
+\texttt{walther\_\allowbreak{}2024\_\allowbreak{}rnp\_\allowbreak{}vs\_\allowbreak{}mrna} & LNP-delivered Cas9 RNP vs mRNA/sgRNA for gene editing (Walther et al. 2024, EJPB)~\cite{walther2024} & \num{0} & \num{4} & \num{2} & \num{21} & \textbf{\num{27}} \\
+\texttt{Li2024\_\allowbreak{}119-\allowbreak{}23\_\allowbreak{}4CR-\allowbreak{}MLlipid} & Li, Raji, Gordon et al. 2024 -- ML/4CR ionizable lipid discovery paper (lead lipid 119-23)~\cite{li2024} & \num{10} & \num{6} & \num{6} & \num{0} & \textbf{\num{22}} \\
+\texttt{sato2026\_\allowbreak{}sgrna\_\allowbreak{}denaturation} & Sato et al. 2026 - sgRNA thermal denaturation / RNP-LNP (RSC Pharm.)~\cite{shimizu2026} & \num{2} & \num{1} & \num{11} & \num{4} & \textbf{\num{18}} \\
+\texttt{mirjalili\_\allowbreak{}mohanna\_\allowbreak{}2022\_\allowbreak{}cornea} & Mirjalili Mohanna et al. 2022 - LNP-RNP CRISPR mouse cornea~\cite{mirjalili2022} & \num{1} & \num{1} & \num{1} & \num{12} & \textbf{\num{15}} \\
+\texttt{pscas9\_\allowbreak{}lnp\_\allowbreak{}2024} & Degtev \& Bravo et al. 2024 - Engineered PsCas9 LNP paper~\cite{degtev2024} & \num{0} & \num{2} & \num{2} & \num{4} & \textbf{\num{8}} \\
+\texttt{hts1\_\allowbreak{}concentration\_\allowbreak{}series\_\allowbreak{}saxs} & HTS1 ASO-LNP SAXS: Total Lipid Concentration Series (1/2/4 mM)~\cite{hammel2023} & \num{0} & \num{3} & \num{3} & \num{0} & \textbf{\num{6}} \\
+\texttt{lee2022\_\allowbreak{}nanornp\_\allowbreak{}cas9} & Lee et al. 2022 NanoRNP Cas9 (Chem. Mater.)~\cite{lee2022} & \num{2} & \num{1} & \num{0} & \num{2} & \textbf{\num{5}} \\
+\texttt{iphos\_\allowbreak{}full\_\allowbreak{}lipids} & iPhos ionizable lipid head/tail~\cite{moayedpour2024} & \num{0} & \num{0} & \num{0} & \num{0} & \textbf{\num{0}} \\
+\texttt{iphos\_\allowbreak{}smiles\_\allowbreak{}pool} & iPhos SMILES pool~\cite{moayedpour2024} & \num{0} & \num{0} & \num{0} & \num{0} & \textbf{\num{0}} \\
+\midrule
+\textbf{Total} & & \textbf{\num{619313}} & \textbf{\num{36551}} & \textbf{\num{2633}} & \textbf{\num{39502}} & \textbf{\num{697999}} \\
+\end{longtable}
+\footnotetext[1]{LNP Atlas aggregates records from 62 underlying source publications; only the resource paper itself is cited here for brevity.}
+\footnotetext{Reference and virtual-library sources (SwissLipids; the AGILE
+and iPhos candidate pools; the structure-only portion of LNPDB) contribute
+lipid entities only, no experiments, and are marked accordingly.
+SwissLipids additionally serves as the standing reference against which
+every newly ingested lipid is InChIKey-matched, backfilling common names
+for new entries rather than being a one-off import. Sequencing-run
+metadata records (ENA/SRA accessions, RNP editing studies) are included
+only to keep editing readouts traceable to raw data.}
+%,------------------------------------------------------------------
+\subsection{Database schema}
+\label{sec:methodology:schema}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/er_lnp_db.png}
+  \caption[Unified LNP database schema]{Entity-relationship diagram of the
+   unified LNP database. Deduplicated entity tables (\texttt{lipids},
+   \texttt{publications}) are referenced by \texttt{formulations};
+   \texttt{physicochemical\_measurements} and \texttt{experiments} reference
+   \texttt{formulations}. Every table carries a \texttt{source\_dataset} key
+   into \texttt{source\_datasets}. }
+  \label{fig:methodology:schema}
+\end{figure}
+
+The schema (Figure~\ref{fig:methodology:schema}) is a normalised relational design with a single organising principle: \emph{lipids and publications are deduplicated entities; formulations reference lipids; measurements and
+experiments reference formulations; every row carries a
+\texttt{source\_dataset} tag}.
+
+\paragraph{Deduplication.}
+Lipids carry a \texttt{UNIQUE} constraint on \texttt{canonical\_smiles}, so
+the same structure is never stored twice regardless of how many
+formulations or source files reference it; formulations name their
+components by foreign key, so correcting a lipid propagates automatically
+to every formulation that uses it. Publications are deduplicated on
+\texttt{doi}. Formulations from different sources whose ionizable lipid
+shares a full InChIKey are automatically flagged as candidate duplicates in
+a \texttt{formulation\_crossref} table rather than merged; formulations
+suspected identical on other grounds (matching ratio, manual inspection)
+are added to the same table by a separate manual-review step, so
+downstream code can choose how aggressively to collapse duplicates without
+losing information at ingest.
+
+\paragraph{Why this schema.}
+Three properties of the source material drove the design. First,
+\emph{heterogeneity of readouts}: no two studies report the same set of
+measurements, so \texttt{physicochemical\_measurements} and \texttt{experiments}
+are single wide tables with nullable typed columns (size, PDI, zeta, EE\%,
+dose, route, value/unnormalised value, model, delivery target, \ldots) rather
+than a proliferation of per-assay tables, a new study populates whichever
+columns it reports and leaves the rest null. Second, \emph{one formulation, many
+measurements}: separating measurements and experiments from the formulation
+recipe lets a single recipe carry multiple batches, replicates, and
+``initial vs.\ validation'' runs without duplication. Third, \emph{wide ML
+feature blocks do not belong in the relational core}: AGILE-style descriptor
+tables ($\sim$400 columns) are held in a separate \texttt{lipid\_descriptors\_*}
+table keyed by \texttt{lipid\_id}, with the long tail of descriptors stored as
+JSON, so the core schema stays legible. SAXS curves (millions of $(q, I)$
+points) are kept as files with only metadata in the database, for the same
+reason. A new study is therefore added by writing one loader; no existing
+table is ever altered.
+
+%,------------------------------------------------------------------
+\subsection{Data extraction and loading pipeline}
+\label{sec:methodology:ingestion}
+
+\paragraph{Per-paper loaders.}
+Because the sources share no common format, ingestion is not a single parser but
+one small loader script per source (\texttt{populate\_scripts/NN\_*.py}). Each
+loader is responsible for reading its source file(s), resolving each lipid to a
+canonical SMILES and inserting or looking it up in \texttt{lipids}, creating the
+\texttt{formulations} rows with the correct foreign keys, and attaching
+\texttt{physicochemical\_measurements} and \texttt{experiments} rows. Free-text
+fields (\texttt{model\_type}, \texttt{delivery\_target}, \texttt{mixing\_method},
+\texttt{cargo\_type}) are inserted verbatim at this stage; harmonisation happens
+later (Section~\ref{sec:methodology:curation}).
+
+\paragraph{Idempotency.}
+Every loader is idempotent: it registers its \texttt{source\_dataset} row with
+an upsert and guards its inserts so that re-running it does not create duplicate
+formulations, measurements, or experiments. This is enforced two ways, a
+\texttt{delete-before-insert} guard keyed on \texttt{source\_dataset} in the
+loaders, and an independent content-level duplicate check
+(\texttt{check\_and\_dedupe.py}) that groups \texttt{experiments},
+\texttt{physicochemical\_measurements}, and \texttt{pcr\_primers} on every column
+except their surrogate key and reports (or, with \texttt{-{}-apply}, removes)
+any group of size $>1$, keeping the lowest id.
+
+\paragraph{Printed values only, a stated limitation.}
+Per goal~\ref{goal:printedonly}, a loader ingests a number only if it appears in
+the source as text or in a machine-readable table (CSV, XLSX, a PDF table
+extracted with \texttt{extract\_lnp\_tables.py}). Values that exist only as a
+bar height or a plotted point are left null. This is a real limitation: for
+studies that report key efficacy or physicochemical results only
+graphically, the database under-represents their content, and the
+cross-cargo sample sizes in Section~\ref{sec:methodology:stats} are
+correspondingly smaller than the published literature would in principle
+support. The alternative, digitising plot pixels, was rejected because it
+would introduce values that cannot be checked against the source,
+contaminating exactly the comparisons this resource exists to make.
+
+%,------------------------------------------------------------------
+\subsection{Cargo-type classification}
+\label{sec:methodology:cargo}
+
+The verbatim \texttt{cargo\_type} strings ($>150$ distinct values, e.g.\
+``RNP (Cas9 protein + sgAi9 sgRNA)'', ``Cas9 RNP + Cy5.5-sgTOM'') are mapped by a
+single rule-based function, \texttt{classify\_cargo()}, onto a controlled
+taxonomy. The same function is used by every downstream script
+(\texttt{export\_figure\_data.py}, \texttt{export\_mrna\_vs\_rnp\_data.py},
+\texttt{explore\_lnp.py}) and its output is persisted to a \texttt{cargo\_class}
+column (\texttt{migrate\_add\_cargo\_class.py}) so the classification cannot
+drift between figures. The taxonomy and current counts are:
+
+\begin{table}[htbp]
+  \centering
+  \caption[Cargo-type taxonomy]{Controlled cargo-class taxonomy and experiment
+   counts. Counts from \texttt{figure\_data/experiments\_cargo\_class.csv}.}
+  \label{tab:methodology:cargo}
+  \begin{tabular}{@{}llr@{}}
+   \toprule
+   Class & Definition & Experiments \\
+   \midrule
+   mRNA         & Messenger RNA, incl.\ Cas9/base-editor mRNA, self-amplifying RNA & 29668 \\
+   siRNA        & Small interfering RNA                      & 3869 \\
+   unlabeled      & Cargo not stated in the source                  & 2092 \\
+   Barcode/tracer    & DNA barcode or fluorophore tracer, no therapeutic intent    & 2036 \\
+   pDNA/plasmid     & Plasmid or other double-stranded DNA               & 909 \\
+   RNP         & CRISPR ribonucleoprotein (Cas9/Cas12/Cas13/GeoCas9 $+$ guide)  & 541 \\
+   AMBIGUOUS      & Description matches more than one class; excluded from contrasts & 262 \\
+   Protein (non-RNP)  & Protein cargo not complexed with a guide RNA           & 89 \\
+   ASO         & Antisense oligonucleotide / gapmer                & 36 \\
+   \bottomrule
+  \end{tabular}
+\end{table}
+
+%,------------------------------------------------------------------
+\subsection{Data quality assurance and provenance verification}
+\label{sec:methodology:qa}
+
+\paragraph{Systematic outlier spot-checking.}
+After loading, each physicochemical variable was screened for values outside
+physically plausible ranges and for study-level clusters of extreme values. Every
+flagged record (\texttt{rnp\_outlier\_candidates.csv},
+\texttt{spot\_check\_rnp\_outliers.py}) was traced back through its
+\texttt{source\_dataset} and \texttt{formulation\_id} to the originating table or
+publication and either confirmed against the source or corrected. This
+distinguished genuine physical outliers that must be kept, the Haley 2025 C16
+ionizable-lipid formulations that aggregate to $>$1{\micro}m, the Lu 2025 DOTAP
+cationic series with strongly positive zeta potential, from transcription
+errors, which were fixed. The confirmed outliers are retained precisely because
+the rank-based statistics in Section~\ref{sec:methodology:stats} are robust to
+them and excluding them would misrepresent the RNP formulation space.
+
+\paragraph{Provenance verification.}
+Because every row carries a \texttt{source\_dataset} key, the aggregate
+distributions can be decomposed by source as a consistency check, so where
+one source drives a mode or a tail in a pooled distribution, that is
+visible and attributable rather than hidden.
+
+%,------------------------------------------------------------------
+\subsection{Cheminformatics processing}
+\label{sec:methodology:cheminformatics}
+
+All structure handling uses RDKit (\texttt{enrich\_lipids.py},
+\texttt{generate\_3d\_parallel.py}).
+
+\paragraph{Canonical SMILES standardisation and cross-dataset deduplication.}
+Each incoming lipid SMILES is parsed, run through RDKit's
+\texttt{MolStandardize} normaliser and uncharger, and re-serialised to a
+canonical SMILES. This canonical form is the \texttt{UNIQUE} key on
+\texttt{lipids}, so lipids that differ only in salt form, protonation, or atom
+ordering across sources collapse to one entity at ingest.
+
+\paragraph{InChIKey generation and cross-dataset matching.}
+A full InChIKey is computed for every standardised structure. Cross-dataset
+identity is then established on the full InChIKey, and near-identity (same
+skeleton, differing stereochemistry or isotopes) on the 14-character skeleton
+InChIKey. These matches populate the lipid-level cross-reference used both to
+prevent lipid leakage across benchmark splits and to backfill
+\texttt{common\_name} against the SwissLipids reference set, which every
+newly ingested lipid is matched against as a standing external reference
+rather than a one-off import.
+
+\paragraph{Molecular property handling.}
+RDKit descriptors, molecular weight, \texttt{MolLogP}, topological polar
+surface area, hydrogen-bond donor and acceptor counts, rotatable bond
+count, ring count, and formal charge, are computed from the standardised
+structure and written to \texttt{lipids}. A \emph{measured} molecular weight
+is stored only where the source itself reports mass-spectrometry
+characterisation of that lipid; structure-derived and measured values are
+kept distinguishable rather than conflated, so that no property field mixes
+computed and experimental numbers.
+
+\paragraph{Three-dimensional conformer generation.}
+A single 3D conformer is generated per lipid with the ETKDGv3 distance-geometry
+method, with a fallback re-embed (random coordinates) for molecules that fail
+the first attempt, and the resulting \texttt{.mol} file registered in
+\texttt{lipid\_structure\_files} with \texttt{generated\_by = 'RDKit\_ETKDG'}.
+Because the ionizable-lipid set is large, embedding is run as a sharded SLURM
+array job (\texttt{generate\_3d\_parallel.py}, driven by \texttt{run.sh}) over a
+one-off TSV export of pending structures, so that parallel workers never open
+the live SQLite database concurrently. Coverage reached $25{,}250/25{,}464$
+ionizable lipids and near-complete coverage of helper, PEG, and sterol lipids.
+
+%,------------------------------------------------------------------
+\subsection{Statistical analysis}
+\label{sec:methodology:stats}
+
+The primary analysis is the mRNA-versus-RNP physicochemical contrast across four
+measures: particle size, PDI, zeta potential, and encapsulation efficiency.
+
+\paragraph{Mutually exclusive formulation-level grouping.}
+Grouping is at the formulation level, using the persisted \texttt{cargo\_class}
+column. A formulation is assigned to the \emph{RNP} group if it is linked to at
+least one RNP-classified experiment, and to the \emph{mRNA} group if linked to at
+least one mRNA-classified experiment. A formulation linked to \emph{both} is
+genuine information (a cargo-versatile formulation), so it is excluded from both
+groups and reported separately as ``overlap'' rather than assigned to one or
+counted in both, which would contaminate a two-group contrast. Using
+``not RNP'' as the comparison baseline was rejected because it would fold siRNA,
+ASO, plasmid, and tracer formulations into the ``mRNA'' side and dilute the
+comparison.
+
+\paragraph{Mann-Whitney $U$ with a rank-based effect size.}
+Each of the four measures is compared between groups with the Mann--Whitney $U$
+test. A $t$-test is not appropriate here: none of the four measures is
+approximately normal, PDI is visibly bimodal, size is heavily right-skewed
+(including the confirmed real aggregation and DOTAP outliers from
+Section~\ref{sec:methodology:qa}), and zeta potential is split across a
+cationic/near-neutral divide, and the groups differ in variance and by orders
+of magnitude in $n$. Mann--Whitney $U$ is rank-based and distribution-free,
+assuming neither normality nor equal variance, and is the standard choice in the
+LNP literature for this kind of two-group physicochemical comparison. Each test
+is accompanied by the rank-biserial correlation $r = 2U/(n_1 n_2) - 1$
+(equivalent to Cliff's $\delta$), reported because a $p$-value alone does not
+convey magnitude when $n$ is in the hundreds to thousands; $|r|$ is read with the
+conventional $0.1/0.3/0.5$ small/medium/large bands, treated as a guide rather
+than a verdict.
+
+\paragraph{Multiple-comparison correction.}
+The four tests are run as a family, so each raw $p$-value is reported alongside a
+Bonferroni-adjusted value ($p \times 4$, capped at 1), and ``significant'' is
+judged at $\alpha = 0.05$ on the adjusted value.
+
+The test is read-only over the database (\texttt{stat\_test\_cargo\_contrast.py})
+and its output table (\texttt{cargo\_contrast\_stats.csv}) is reported alongside
+the overlay-histogram figures below in Chapter~\ref{chap:results}.
+
+%,------------------------------------------------------------------
+\subsection{Software and computational environment}
+\label{sec:methodology:software}
+
+Database ingestion and curation (\texttt{populate\_scripts/}, export and
+figure scripts) ran under Python 3.12.2 with pandas 3.0.3, numpy 2.4.4, and
+matplotlib 3.10.1. Cheminformatics processing, standardisation, InChIKey
+generation, descriptor calculation, and 3D conformer embedding
+(\texttt{enrich\_lipids.py}, \texttt{generate\_3d\_parallel.py}), required
+RDKit and ran under a separate Python 3.10.13 environment with RDKit
+2022.09.5, pandas 1.5.3, and numpy 1.26.4, since RDKit was not available in
+the primary environment; 3D embedding was additionally distributed across a
+SLURM array job (Section~\ref{sec:methodology:cheminformatics}). The
+Mann--Whitney contrast (\texttt{stat\_test\_cargo\_contrast.py}) used SciPy
+1.15.3. The database itself is a single SQLite 3 file (schema in
+\texttt{lnp\_schema.sql}).
+
+\subsection{Data and code availability}
+\label{sec:methodology:availability}
+
+All ingestion, curation, cheminformatics, statistical, and figure-generation
+code is available at \texttt{[repository URL to be added]}, released under
+the \texttt{[license to be added]} license. The unified database (SQLite
+file, schema in \texttt{lnp\_schema.sql}) is deposited at
+\texttt{[data repository / DOI to be added]}. Per-source raw inputs remain
+subject to the licensing terms of their original publications or
+repositories (Table~\ref{tab:source-dataset-coverage}); this work
+redistributes only the curated, resolved records derived from them, not the
+original files.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figs/4_panel_contrast.png}
+  \caption[mRNA vs.\ RNP physicochemical contrast]{Overlay histograms of
+   particle size, PDI, zeta potential, and encapsulation efficiency for
+   mRNA-linked vs.\ RNP-linked formulations, with Mann--Whitney $U$,
+   rank-biserial $r$, and Bonferroni-adjusted $p$ from
+   \texttt{cargo\_contrast\_stats.csv}.}
+  \label{fig:methodology:contrast}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.48\textwidth]{../cargo_contrast_data_figures/23_contrast_composition.png}\hfill
+  % \includegraphics[width=0.48\textwidth]{../cargo_contrast_data_figures/24_contrast_delivery_target.png}
+  \caption[mRNA vs.\ RNP composition and delivery target]{Lipid composition
+   (ionizable/helper/sterol/PEG mol\%) and top delivery targets for mRNA-linked
+   vs.\ RNP-linked formulations. \emph{Sources:}
+   \texttt{cargo\_contrast\_data\_figures/23\_contrast\_composition.png},
+   \texttt{24\_contrast\_delivery\_target.png}.}
+  \label{fig:methodology:contrast_context}
+\end{figure}

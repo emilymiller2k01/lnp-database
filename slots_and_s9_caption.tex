@@ -1,0 +1,63 @@
+% ============================================================================
+% Fills [SLOT A] and [SLOT B] in paper_discussion_full.tex, adds the two
+% Methods paragraphs these analyses require, and gives the corrected caption
+% for the regenerated Figure S9.
+%
+% Numbers from permutation_and_coverage.py (SLURM job 1877182, 5000
+% permutations, seed 20261016) and make_supp_S9.py (job 1877269).
+% CSVs: results/paper1_tables/checks_*.csv
+% ============================================================================
+
+
+% ---------------------------------------------------------------------------
+% [SLOT B] -- §4.5. Replaces the sentence ending "On these data it is not."
+% ---------------------------------------------------------------------------
+
+What it does remove is the narrower concern that a mixed model fitted over 11 to 19 clusters might be driven by one or two of them. On these data it is not. A cluster permutation test addresses the related worry that the cluster-df $t$-test is itself unreliable at this cluster count: permuting the cargo assignment among the single-cargo sources, holding the dual-cargo sources fixed, and refitting 5{,}000 times places the observed coefficient well outside the resulting null ($p=0.0008$ against the $t$-test's $0.020$), so the reported significance is if anything conservative rather than optimistic. The permuted null is centred at $+0.117$ rather than zero, because the within-source evidence survives any relabelling of the single-cargo sources; the test therefore asks whether the cross-study comparison adds more than the matched sources alone would supply, and it does. None of the three null contrasts approaches significance under the same test ($p=0.15$, $0.79$ and $0.86$). This bears only on the adequacy of the asymptotic approximation. It does not test exchangeability, and a systematic difference between the laboratories that study each cargo would produce exactly this result.
+
+
+% ---------------------------------------------------------------------------
+% [SLOT A] -- §4.4, after the first paragraph (cargo-class imbalance) and
+% before "Another restriction is design principle 3."
+% ---------------------------------------------------------------------------
+
+A second, less visible selection operates on top of that curation. Physicochemical characterisation is reported for only $1{,}928$ of $36{,}551$ formulations ($5.3\%$), and it is not reported at random. It is overwhelmingly a property of the contributing source: of the 39 sources contributing formulations, 9 characterise none and 19 characterise all, and the two largest repositories, LNPDB and LNP\_ML, together supply $90\%$ of the database's formulations with no physicochemical records at all. The consequence for the cross-cargo contrast is an asymmetry: $59.8\%$ of RNP-linked formulations carry at least one physicochemical measurement against $2.7\%$ of mRNA-linked ones, a 22-fold difference, so the mRNA arm of every contrast in Section~\ref{sec:results:contrast} is a thin and source-selected slice of the mRNA formulations the database holds, while the RNP arm is most of its group.
+
+That selection is not composition-neutral. Characterised formulations differ from uncharacterised ones on helper-lipid mol\% with a medium effect size (median $10$ against $16$ mol\%; $r=+0.366$, $p=1.7\times10^{-130}$) and on PEG-lipid mol\% with a smaller one ($r=-0.252$), the ionizable and sterol differences being negligible ($r=-0.082$ and $+0.055$) despite nominal significance at this sample size. Because characterisation is a source-level property, the source random intercept absorbs this selection as far as the cargo coefficient is concerned, and the contrasts themselves are not biased by it. What it does bound is generalisation: the physicochemical results describe the characterised corner of the resource, which is compositionally distinguishable from the database at large, and the composition--property correlations of Table~\ref{tab:results:contrast_composition_corr} are estimated on that corner rather than on the full compositional space of Figure~\ref{fig:supp:composition_overall}. Users fitting models to the physicochemical tables should treat them as a characterised subsample rather than as a sample of the database.
+
+
+% ---------------------------------------------------------------------------
+% METHODS -- two additions to §2.8 (sec:methodology:stats).
+% The first goes after the "Leave-one-source-out sensitivity" paragraph; the
+% second after it, before the closing "Sample sizes, statistics..." sentence.
+% ---------------------------------------------------------------------------
+
+\paragraph{Cluster permutation test.}
+The cluster-df $t$-test is a small-sample correction to an asymptotic result, and its adequacy at 11 to 19 clusters is not guaranteed. An empirical null was therefore constructed by permutation. Cargo is a property of the source rather than of the record, so the label was permuted at source level: permuting record-wise would destroy the clustering the analysis exists to respect and yield a null far too narrow. The sources carrying both cargo groups were held fixed, since their within-source structure is evidence rather than part of the cross-study comparison under test, and the cargo assignment was permuted among the single-cargo sources with the number of mRNA-only and RNP-only sources preserved. The model was refitted on each of $5{,}000$ permutations (seed $20261016$) and the two-sided $p$-value taken as the proportion of permuted $|\beta|$ at least as large as the observed, with the usual $+1$ correction for the observed labelling. Because the dual-cargo sources are held fixed, this null is centred on the within-source effect rather than on zero, and the test is accordingly a test of whether the cross-study comparison contributes beyond the matched evidence, not of whether the total effect differs from zero.
+
+\paragraph{Characterised versus uncharacterised formulations.}
+Because physicochemical characterisation is reported for a minority of formulations, formulations carrying at least one physicochemical record were compared against those carrying none, on contributing source, cargo class, and the four lipid-composition measures. Composition was compared by Mann--Whitney $U$ with rank-biserial effect size, as elsewhere. The source comparison is close to tautological, characterisation being largely a property of the source, and is reported for the magnitude of the effect rather than its significance; the composition comparison tests whether the characterised subset is compositionally representative of the database, which nothing in the curation procedure guarantees.
+
+
+% ---------------------------------------------------------------------------
+% FIGURE S9 -- corrected caption for the regenerated figure.
+% Replaces the caption of fig:supp:rnp_deep_dive in full.
+% The figure file is figs/supp_S9_rnp_deep_dive.png, regenerated by
+% make_supp_S9.py; upload it to Overleaf in place of the existing one.
+% ---------------------------------------------------------------------------
+
+\caption[RNP-linked formulations: size and delivery target]{Left: particle-size
+ distribution for mRNA-linked ($n=676$ records from 579 formulations) versus
+ RNP-linked ($n=97$ records from 57 formulations) formulations, using the same
+ mutually exclusive grouping as Table~\ref{tab:results:contrast} but shown as
+ raw overlaid counts rather than rank statistics. The axis is logarithmic
+ because particle size is strongly right-skewed and the RNP arm contains
+ QA-confirmed aggregates above 1~$\mu$m (Section~\ref{sec:methodology:qa});
+ this panel therefore shows the full range, including the tail that
+ Figure~\ref{fig:results:contrast_context} omits. Dashed lines mark group
+ medians, $123$ and $160$~nm. Right: RNP experiments by delivery target; after
+ the large ``unclassified'' bucket, \emph{in vitro} and unspecified \emph{in
+ vivo} dominate, with liver, spleen and tumour the largest named \emph{in vivo}
+ targets and lung, kidney, heart, eye and CNS in low single or double digits.
+ RNP-LNP delivery-target coverage in this database is comparatively broad in
+ intent but shallow in per-target sample size.}
